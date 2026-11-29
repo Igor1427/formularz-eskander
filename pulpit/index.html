@@ -402,12 +402,8 @@ body{transition:background-color .35s,color .35s}
 .qtools .search input{background:var(--surface)}
 .qtools select{width:auto;flex:none;border-radius:99px}
 .qsec{margin-bottom:18px}
-.qsec h2,.qdone summary{font-family:var(--f-body);font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:8px;margin:0 0 8px}
+.qsec h2{font-family:var(--f-body);font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:8px;margin:0 0 8px}
 .qn{background:var(--surface);border:1px solid var(--line);border-radius:99px;padding:0 8px;font-size:12px;letter-spacing:0;color:var(--fg)}
-.qdone summary{cursor:pointer;list-style:none;padding:6px 0}
-.qdone summary::-webkit-details-marker{display:none}
-.qdone summary::before{content:"▸";font-size:11px;transition:transform .15s}
-.qdone[open] summary::before{transform:rotate(90deg)}
 .qlist{list-style:none;margin:0;padding:0;display:grid;gap:6px}
 .qrow{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:flex;gap:12px;align-items:flex-start;justify-content:space-between;padding:12px 14px 12px 16px;background:var(--surface);border:1px solid var(--line);border-radius:var(--rs);position:relative;transition:border-color .15s,box-shadow .15s,background-color .15s}
 .qrow::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:3px;border-radius:0 3px 3px 0;background:var(--line2)}
@@ -513,7 +509,6 @@ mark.miss{background:var(--err-soft);color:var(--err);font-family:var(--f-body);
 .kind h3{font-size:16px}
 .kind small{color:var(--muted);font-size:12.5px}
 .kind.sel{border-color:var(--action);box-shadow:inset 0 0 0 1px var(--action);background:var(--action-soft)}
-.kind.sel h3::before{content:"✓ ";color:var(--action)}
 .kind.dis{cursor:default;border-style:dashed;opacity:.75}
 .kind:focus-visible{outline:3px solid var(--action);outline-offset:2px}
 .nform .vbar{max-width:860px}
@@ -571,6 +566,89 @@ mark.miss{background:var(--err-soft);color:var(--err);font-family:var(--f-body);
   .qtools{flex-wrap:wrap} .qtools .search{flex-basis:100%} .qtools select{flex:1}
   .dash-actions{width:100%} .dash-actions .btn.action{flex:1;justify-content:center}
   .tour{left:16px;right:16px;width:auto}
+}
+
+/* ===== iteracja 9: grupy w kolejce, spokojne statusy, czytelne wiersze ===== */
+.si{width:15px;height:15px;flex:none;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.st{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:600;color:var(--fg);white-space:nowrap}
+.st .si{color:var(--muted)}
+.st-err,.st-err .si{color:var(--err)} .st-warn,.st-warn .si{color:var(--warn)} .st-ok .si{color:var(--ok)}
+.st-muted{color:var(--fg)}
+/* kolejka: jedna karta na grupę, wiersze rozdzielone linią */
+.qgroup{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);margin-bottom:14px;overflow:hidden}
+.qgroup h2,.qgroup>summary{font-family:var(--f-body);font-weight:700;font-size:12.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--fg);display:flex;align-items:center;gap:8px;margin:0;padding:12px 16px 10px;border-bottom:1px solid var(--line);background:var(--surface)}
+.qgroup.muted h2,.qgroup.muted>summary{color:var(--muted)}
+.qgroup>summary{cursor:pointer;list-style:none;border-bottom:0}
+.qgroup[open]>summary{border-bottom:1px solid var(--line)}
+.qgroup>summary::-webkit-details-marker{display:none}
+.qgroup>summary::before{content:"";width:6px;height:6px;border-right:1.8px solid currentColor;border-bottom:1.8px solid currentColor;transform:rotate(-45deg);margin-right:2px;transition:transform .15s}
+.qgroup[open]>summary::before{transform:rotate(45deg)}
+.qn{background:var(--bg);border:0;border-radius:99px;padding:1px 8px;font-size:12px;letter-spacing:0;color:var(--muted);font-weight:700}
+.qlist{gap:0}
+.qlist li+li .qrow{border-top:1px solid var(--line)}
+.qrow{border:0;border-radius:0;background:transparent;padding:12px 16px 12px 14px;gap:10px;align-items:flex-start}
+.qrow::before{display:none}
+.qrow:hover{background:#FAFCFC}
+.qrow[aria-current="true"]{background:var(--action-soft);box-shadow:inset 3px 0 0 var(--action)}
+.qrow:focus-visible{outline:3px solid var(--action);outline-offset:-3px}
+.qdot{width:8px;height:8px;border-radius:50%;flex:none;margin-top:7px}
+.qdot.d-err{background:var(--err)} .qdot.d-warn{background:#C98A00}
+.qmain{flex:1;gap:1px}
+.qtop{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.qtop b{font-size:15px}
+.qtime{font-size:12.5px;color:var(--muted);white-space:nowrap}
+.qhint{font-size:13.5px;color:var(--muted)}
+.qgroup.muted .qtop b{font-weight:600}
+.qstate{margin-bottom:14px}
+/* szczegóły */
+.detail{gap:20px}
+.dhead{gap:6px}
+.dmeta{margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;font-size:13.5px;color:var(--muted)}
+.dmeta>span+span{padding-left:14px;border-left:1px solid var(--line2)}
+.dnext{border:1px solid var(--line);background:#FAFCFC}
+.dnext.n-err{border-color:color-mix(in srgb,var(--err) 35%,var(--line));background:#FFF9F8}
+.dnext.n-warn{border-color:color-mix(in srgb,var(--warn) 30%,var(--line));background:#FFFCF5}
+.dwhy{margin:0;font-size:13.5px;line-height:1.5;color:var(--fg)}
+.dsec h3{margin-bottom:4px}
+.rows{display:grid;grid-template-columns:150px minmax(0,1fr);margin:0;font-size:14.5px}
+.rows dt,.rows dd{margin:0;padding:11px 0;border-top:1px solid var(--line)}
+.rows dt{color:var(--muted);font-size:13.5px;padding-right:14px}
+.rows dd{overflow-wrap:anywhere}
+.rows dd .sub{margin-top:2px}
+.dsec+.dsec{padding-top:2px}
+/* wszystkie umowy */
+.ltabs{display:flex;gap:4px;padding:14px 18px 0;border-bottom:1px solid var(--line);overflow-x:auto}
+.ltab{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;padding:9px 12px 11px;font-size:14px;font-weight:600;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap}
+.ltab .n{background:var(--bg);border-radius:99px;padding:0 7px;font-size:12px}
+.ltab:hover{color:var(--fg)}
+.ltab[aria-pressed="true"]{color:var(--fg);border-bottom-color:var(--fg)}
+.ltab:focus-visible{outline:3px solid var(--action);outline-offset:-2px;border-radius:6px}
+.toolbar select.inp{width:auto;border-radius:99px}
+.ltable td{padding:14px 16px;vertical-align:top}
+.ltable th{padding:10px 16px;background:#FAFCFC}
+.ltable tbody tr:nth-child(even) td{background:#FAFCFC}
+.ltable tbody tr:hover td{background:var(--action-soft)}
+.ltable td .sub{margin-top:2px}
+@media (max-width:860px){
+  .rows{grid-template-columns:120px minmax(0,1fr)}
+}
+@media (max-width:560px){
+  .rows{grid-template-columns:minmax(0,1fr)}
+  .rows dt{padding-bottom:0;border-top:1px solid var(--line)}
+  .rows dd{border-top:0;padding-top:2px}
+  .ltable thead{display:none}
+  .ltable,.ltable tbody,.ltable tr,.ltable td{display:block;width:100%}
+  .ltable tr{padding:12px 16px;border-top:1px solid var(--line)}
+  .ltable td{padding:2px 0;border:0;background:transparent!important}
+  .ltable td:nth-child(2){display:none}
+  .toolbar select.inp{flex:1}
+}
+@media (max-width:560px){
+  .qrow{flex-direction:row;gap:10px}
+  .qmain{width:100%}
+  .toolbar .search{flex-basis:100%}
+  .toolbar select.inp{flex:1 1 0;min-width:0}
 }
 </style>
 </head>
@@ -803,21 +881,36 @@ const TEMPLATES=[
 const tplById=id=>TEMPLATES.find(t=>t.id===id)||TEMPLATES[0];
 const FIRMA={nazwa:"[Eskander – pełna nazwa firmy]",nip:"[NIP]",adres:"[adres siedziby]"};
 const OWNER={name:"Anna Kowal",email:"anna.kowal@eskander.example",tel:"+48 600 100 200"};
-/* status sprawy: etykieta, ikona (zawsze z tekstem), ton koloru, kto ma ruch */
+/* status sprawy: etykieta, ikona SVG (zawsze z tekstem), ton koloru, kto ma ruch */
 const CS={
-  szkic:{l:"Szkic",ic:"✎",tone:"muted",who:"emp"},
-  dane:{l:"Czekamy na dane",ic:"⏳",tone:"info",who:"client"},
-  wygaslo:{l:"Zaproszenie wygasło",ic:"⌛",tone:"warn",who:"emp"},
-  weryf:{l:"Do weryfikacji",ic:"☑",tone:"act",who:"emp"},
-  niepewne:{l:"Sprawdzamy stan wysyłki",ic:"↻",tone:"warn",who:"emp"},
-  blad:{l:"Błąd wysyłki",ic:"!",tone:"err",who:"emp"},
-  podpisy:{l:"Oczekuje na podpisy",ic:"✍",tone:"info",who:"signer"},
-  podpisana:{l:"Podpisana",ic:"✓",tone:"ok",who:"none"},
-  odrzucona:{l:"Odrzucona przez podpisującego",ic:"✕",tone:"err",who:"emp"},
-  zatw_demo:{l:"Zatwierdzona (podgląd)",ic:"◐",tone:"muted",who:"none"},
+  szkic:{l:"Szkic",ic:"pen",tone:"muted",who:"emp"},
+  dane:{l:"Czekamy na dane",ic:"clock",tone:"muted",who:"client"},
+  wygaslo:{l:"Zaproszenie wygasło",ic:"clockx",tone:"muted",who:"emp"},
+  weryf:{l:"Do weryfikacji",ic:"doc",tone:"muted",who:"emp"},
+  niepewne:{l:"Sprawdzamy stan wysyłki",ic:"sync",tone:"warn",who:"emp"},
+  blad:{l:"Błąd wysyłki",ic:"alert",tone:"err",who:"emp"},
+  podpisy:{l:"Oczekuje na podpisy",ic:"sign",tone:"muted",who:"signer"},
+  podpisana:{l:"Podpisana",ic:"check",tone:"ok",who:"none"},
+  odrzucona:{l:"Odrzucona przez podpisującego",ic:"x",tone:"err",who:"emp"},
+  zatw_demo:{l:"Zatwierdzona (podgląd)",ic:"half",tone:"muted",who:"none"},
 };
+const SICO={
+  pen:'<path d="M4 20h4L19 9l-4-4L4 16z"/>',
+  clock:'<circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/>',
+  clockx:'<circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/><path d="M4.5 19.5l15-15"/>',
+  doc:'<rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M9 12.5l2 2 4-4.5"/>',
+  sync:'<path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3"/><path d="M19.5 4.5v4h-4"/>',
+  alert:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v5.5"/><path d="M12 16.4v.1"/>',
+  sign:'<path d="M3 17c2.5 0 3.5-7 5.5-7s1 7 3 7 2.5-3.5 4-3.5 1.5 3.5 5.5 3.5"/>',
+  check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+  x:'<path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/>',
+  half:'<circle cx="12" cy="12" r="8"/><path d="M12 4v16"/>',
+  lock:'<rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/>',
+  dot:'<circle cx="12" cy="12" r="4.5" fill="currentColor" stroke="none"/>',
+};
+const sico=n=>`<svg class="si" viewBox="0 0 24 24" aria-hidden="true">${SICO[CS[n]?CS[n].ic:n]||""}</svg>`;
 const PRIORITY=["blad","niepewne","odrzucona","weryf","wygaslo","szkic"];
-const badge=st=>`<span class="sbadge t-${CS[st].tone}"><span class="si" aria-hidden="true">${CS[st].ic}</span>${esc(CS[st].l)}</span>`;
+const badge=st=>`<span class="st st-${CS[st].tone}">${sico(st)}${esc(CS[st].l)}</span>`;
 const mk=(o)=>({log:[],...o});
 let CASES=[
   mk({id:"um-2026-0048",nr:"UM/2026/0048",p:"p1",kind:"zl",tpl:"zl-std",st:"szkic",since:"2026-11-28 09:50",changed:"2026-11-28 09:50",changedWhat:"Anna Kowal utworzyła szkic",
@@ -832,7 +925,7 @@ let CASES=[
     t:{zakres:"Projekt graficzny katalogu produktów (24 strony)",kwota:"3200",od:"2026-12-02",do:"2026-12-20",miejsce:"praca zdalna"},
     log:[["2026-11-27 11:00","Wysłano formularz do klientki (Anna Kowal)"],["2026-11-28 08:40","Klientka przesłała dane"]]}),
   mk({id:"um-2026-0045",nr:"UM/2026/0045",p:"n2",kind:"dz",tpl:"dz-std",st:"blad",since:"2026-11-28 09:31",changed:"2026-11-28 09:31",changedWhat:"Autenti odrzuciło wysyłkę",
-    err:"Autenti odrzuciło numer telefonu podpisującego: „+48 600 12 34” ma za mało cyfr. Nic nie zostało wysłane do klientki.",
+    err:"Autenti odrzuciło numer telefonu „+48 600 12 34” – ma za mało cyfr. Do klientki nic nie wysłano.",errShort:"Popraw numer telefonu klientki",
     c:{imie:"Ewa",nazwisko:"Lis",pesel:"88041207736",adres:"ul. Ogrodowa 3, 32-020 Wieliczka",email:"ewa.lis@example.com",tel:"+48 600 12 34",konto:"61 1090 1014 0000 0712 1981 2874"},
     t:{zakres:"Opracowanie instrukcji stanowiskowych (10 sztuk)",kwota:"2500",od:"2026-12-01",do:"2026-12-15",miejsce:"praca zdalna"},
     log:[["2026-11-27 16:20","Klientka przesłała dane"],["2026-11-28 09:30","Zatwierdzono i wysłano do podpisu (Anna Kowal)"],["2026-11-28 09:31","Błąd wysyłki: nieprawidłowy numer telefonu"]]}),
@@ -864,7 +957,7 @@ let CASES=[
     signed:{firma:"2026-11-25 14:00",client:"2026-11-25 16:45"},
     log:[["2026-11-25 13:50","Zatwierdzono i wysłano do podpisu (Anna Kowal)"],["2026-11-25 14:00","Podpisała: Anna Kowal (Eskander)"],["2026-11-25 16:45","Podpisała: Katarzyna Zielińska · umowa podpisana"]]}),
   mk({id:"um-2026-0038",nr:"UM/2026/0038",p:"p6",kind:"zl",tpl:"zl-std",st:"odrzucona",since:"2026-11-27 18:30",changed:"2026-11-27 18:30",changedWhat:"Klient odrzucił dokument",
-    reject:"„Okres umowy jest błędny, pracuję od 1 grudnia, nie od 1 listopada.”",
+    reject:"„Okres umowy jest błędny, pracuję od 1 grudnia, nie od 1 listopada.”",rejectShort:"zły okres umowy",
     c:{imie:"Paweł",nazwisko:"Lewandowski",pesel:"92061509875",adres:"ul. Zielona 7, 30-002 Kraków",email:"pawel.l@example.com",tel:"+48 505 666 777",konto:"61 1090 1014 0000 0712 1981 2874"},
     t:{zakres:"Kierowanie wózkiem widłowym",kwota:"4200",od:"2026-11-01",do:"2026-12-31",miejsce:"Magazyn Eskander, Jaworzno"},
     log:[["2026-11-27 09:00","Zatwierdzono i wysłano do podpisu (Anna Kowal)"],["2026-11-27 18:30","Odrzucił: Paweł Lewandowski"]]}),
@@ -883,28 +976,15 @@ function nextLine(c){
     case "dane": return c.demoInv?`Czekamy na dane od klienta od ${dLong(c.since)}. Podgląd: e-mail z linkiem nie został wysłany przez system — przekaż link samodzielnie.`:`Czekamy na dane od klienta od ${dLong(c.since)}. Link ważny do ${dLong(c.invUntil)}.`;
     case "wygaslo": return `Link wygasł ${dLong(c.invUntil)}, klient nie przesłał danych. Wyślij nowy link.`;
     case "weryf": return `Klient przesłał dane ${rel(c.since)}, ${hm(c.since)}. Sprawdź je przed wysłaniem do podpisu.`;
-    case "niepewne": return "Autenti nie potwierdziło przyjęcia umowy. Najpierw sprawdzamy, czy dotarła — nic nie wyślemy ponownie bez tego.";
+    case "niepewne": return "Autenti nie potwierdziło przyjęcia umowy.";
     case "blad": return "Wysyłka do Autenti nie powiodła się. Popraw dane i wyślij ponownie.";
     case "podpisy": { const pend=signers(c).filter(s=>!s.at);
       if(pend.length===2) return `Czekamy na podpisy obu stron od ${dLong(c.since)}.`;
       return pend[0].who==="client"?`Czekamy na podpis klienta od ${dLong(c.since)}.`:`Czekamy na podpis: ${pend[0].name} od ${dLong(c.since)}.`; }
     case "podpisana": return `Podpisana przez wszystkich ${dLong(c.since)}.`;
     case "odrzucona": return "Klient odrzucił umowę. Popraw dane i wyślij nową wersję do podpisu.";
-    case "zatw_demo": return "Zatwierdzona w podglądzie. Nic nie zostało wysłane (integracja z Autenti jeszcze nie działa).";
+    case "zatw_demo": return "Zatwierdzona w podglądzie. Integracja z Autenti jeszcze nie działa.";
   } return ""; }
-/* krótka informacja do wiersza kolejki */
-function rowHint(c){
-  switch(c.st){
-    case "dane": return `od ${dLong(c.since)} · link do ${dShort(c.invUntil)}`;
-    case "podpisy": { const pend=signers(c).filter(s=>!s.at); return pend.length===2?`podpisy obu stron · od ${dShort(c.since)}`:pend[0].who==="client"?`podpis klienta · od ${dShort(c.since)}`:`podpis ${OWNER.name} · od ${dShort(c.since)}`; }
-    case "weryf": return `dane od klienta ${rel(c.since)}, ${hm(c.since)}`;
-    case "blad": return "nieprawidłowy numer telefonu";
-    case "niepewne": return `brak potwierdzenia od ${hm(c.since)}`;
-    case "wygaslo": return `wygasł ${dShort(c.invUntil)}`;
-    case "odrzucona": return `odrzucona ${rel(c.since)}`;
-    case "szkic": return "brak wynagrodzenia";
-    default: return `${dShort(c.since)}`;
-  } }
 /* jedna główna akcja na status (+ pomocnicze o niższej wadze) */
 function primaryFor(c){
   switch(c.st){
@@ -924,70 +1004,103 @@ function secondaryFor(c){
     case "weryf": return [{act:"preview",label:"Podgląd umowy"}];
   } return []; }
 const bucket=c=>CS[c.st].who==="emp"?"todo":(CS[c.st].who==="client"||CS[c.st].who==="signer")?"wait":"done";
-let selId=null, qF={q:"",kind:"all"}, listF={q:"",st:"all",kind:"all",who:"all"}, loadError=false, pendingScroll=null, pulpitScroll=0;
+let selId=null, qF={q:"",kind:"all"}, listF={q:"",grp:"all",st:"all",kind:"all"}, loadError=false, pendingScroll=null, pulpitScroll=0;
 const isMobile=()=>matchMedia("(max-width:860px)").matches;
 let demoState="normal"; // makieta: podgląd stanów ekranu (normalny / pusta kolejka / błąd wczytania)
 function qMatch(c){ const q=qF.q.trim().toLowerCase(); if(demoState==="empty"&&bucket(c)==="todo") return false; return (qF.kind==="all"||c.kind===qF.kind)&&(!q||(cname(c)+" "+c.nr+" "+(c.c.email||"")+" "+c.t.zakres).toLowerCase().includes(q)); }
 function sortTodo(a,b){ return PRIORITY.indexOf(a.st)-PRIORITY.indexOf(b.st)||a.since.localeCompare(b.since); }
 
 /* ---------- widok: pulpit ---------- */
-function qRow(c){
-  return `<li><button type="button" class="qrow tone-${CS[c.st].tone}" data-case="${c.id}" aria-current="${c.id===selId}">
-    <span class="qmain"><b>${esc(cname(c))}</b><span class="qhint">${esc(rowHint(c))}</span><span class="qmeta">${esc(KIND[c.kind])} · ${esc(c.nr)}</span></span>
-    ${badge(c.st)}</button></li>`; }
+const GROUPS=[
+  {id:"fix",t:"Do naprawy",sts:["blad","niepewne","odrzucona"]},
+  {id:"check",t:"Do sprawdzenia",sts:["weryf"]},
+  {id:"send",t:"Do wysłania",sts:["wygaslo","szkic"]},
+];
+const pl=(n,a,b,c)=>n===1?a:(n%10>=2&&n%10<=4&&(n%100<12||n%100>14))?b:c;
+const KSHORT={zl:"zlecenie",dz:"dzieło"};
+function when(s){ const r=rel(s); return r==="dziś"?`dziś ${hm(s)}`:r==="wczoraj"?"wczoraj":dShort(s); }
+/* jedno zdanie-czynność do wiersza kolejki */
+function rowLine(c){
+  switch(c.st){
+    case "blad": return c.errShort||"Popraw dane i wyślij ponownie";
+    case "niepewne": return "Sprawdź stan wysyłki do Autenti";
+    case "odrzucona": return "Klient odrzucił: "+(c.rejectShort||"sprawdź powód");
+    case "weryf": return "Dane od klienta · "+KSHORT[c.kind];
+    case "wygaslo": return "Link wygasł – wyślij nowy";
+    case "szkic": return c.t.kwota?"Dokończ szkic i wyślij formularz":"Dokończ szkic: brak wynagrodzenia";
+    case "dane": return "Czekamy na dane klienta";
+    case "podpisy": { const pend=signers(c).filter(s=>!s.at); return pend.length===2?"Czekamy na podpisy obu stron":pend[0].who==="client"?"Czekamy na podpis klienta":`Czekamy na podpis: ${OWNER.name}`; }
+    case "podpisana": return "Podpisana przez wszystkich";
+    case "zatw_demo": return "Zatwierdzona w podglądzie – nic nie wysłano";
+  } return ""; }
+function qRow(c,urgent){
+  const tone=CS[c.st].tone, t=bucket(c)==="wait"?`od ${dShort(c.since)}`:when(c.changed);
+  return `<li><button type="button" class="qrow" data-case="${c.id}" aria-current="${c.id===selId}">
+    <span class="qdot ${urgent?"d-"+tone:""}" aria-hidden="true"></span>
+    <span class="qmain"><span class="qtop"><b>${esc(cname(c))}</b><span class="qtime">${esc(t)}</span></span><span class="qhint">${esc(rowLine(c))}</span></span>
+    <span class="vh">Status: ${esc(CS[c.st].l)}.</span></button></li>`; }
+function qGroup(id,title,list,opts={}){
+  return `<section class="qgroup${opts.muted?" muted":""}" aria-labelledby="h-${id}"><h2 id="h-${id}">${esc(title)} <span class="qn">${list.length}</span></h2><ul class="qlist">${list.map(c=>qRow(c,opts.urgent)).join("")}</ul></section>`; }
 function queueHTML(){
   if(loadError) return `<div class="qstate" role="alert"><b>Nie udało się wczytać spraw.</b><p>Sprawdź połączenie z internetem i spróbuj ponownie. Twoje dane są bezpieczne.</p><button class="btn action" type="button" data-act="retryLoad">Spróbuj ponownie</button></div>`;
   const list=CASES.filter(qMatch);
-  const todo=list.filter(c=>bucket(c)==="todo").sort(sortTodo), wait=list.filter(c=>bucket(c)==="wait").sort((a,b)=>a.since.localeCompare(b.since)), done=list.filter(c=>bucket(c)==="done");
   if(!list.length) return `<div class="qstate"><b>Brak spraw dla „${esc(qF.q||KIND[qF.kind]||"")}”.</b><p>Sprawdź pisownię albo poszukaj w pełnej liście umów.</p><div class="qbtns"><button class="btn sm" type="button" data-act="clearQ">Wyczyść wyszukiwanie</button><a class="btn ghost sm" href="#umowy">Wszystkie umowy</a></div></div>`;
-  return `<section class="qsec" aria-labelledby="hTodo"><h2 id="hTodo">Do zrobienia <span class="qn">${todo.length}</span></h2>
-      ${todo.length?`<ul class="qlist">${todo.map(qRow).join("")}</ul>`:`<div class="qstate calm"><b>Nic na Ciebie nie czeka.</b><p>${wait.length?`${wait.length} ${wait.length===1?"sprawa jest":"sprawy są"} po stronie klientów lub podpisujących.`:"Wszystkie sprawy są zakończone."}</p><button class="btn action sm" type="button" data-act="openNew">+ Nowa umowa</button></div>`}</section>
-    <section class="qsec" aria-labelledby="hWait"><h2 id="hWait">Czekamy na innych <span class="qn">${wait.length}</span></h2>
-      ${wait.length?`<ul class="qlist">${wait.map(qRow).join("")}</ul>`:`<p class="qempty">Nikt nie ma teraz ruchu po swojej stronie.</p>`}</section>
-    ${done.length?`<details class="qsec qdone"><summary>Ostatnio zakończone <span class="qn">${done.length}</span></summary><ul class="qlist">${done.map(qRow).join("")}</ul></details>`:""}`;
+  const todo=list.filter(c=>bucket(c)==="todo"), wait=list.filter(c=>bucket(c)==="wait").sort((a,b)=>a.since.localeCompare(b.since)), done=list.filter(c=>bucket(c)==="done");
+  const groups=GROUPS.map(g=>[g,todo.filter(c=>g.sts.includes(c.st)).sort(sortTodo)]).filter(([,l])=>l.length);
+  return `<div id="qTodo">${groups.length?groups.map(([g,l])=>qGroup(g.id,g.t,l,{urgent:g.id==="fix"})).join("")
+      :`<div class="qstate calm"><b>Nic na Ciebie nie czeka.</b><p>${wait.length?`${wait.length} ${pl(wait.length,"sprawa jest","sprawy są","spraw jest")} po stronie klientów lub podpisujących.`:"Wszystkie sprawy są zakończone."}</p><button class="btn action sm" type="button" data-act="openNew">+ Nowa umowa</button></div>`}</div>
+    ${wait.length?qGroup("wait","Czekamy na innych",wait,{muted:true}):""}
+    ${done.length?`<details class="qgroup qdone muted"><summary>Ostatnio zakończone <span class="qn">${done.length}</span></summary><ul class="qlist">${done.map(c=>qRow(c,false)).join("")}</ul></details>`:""}`;
 }
+function period(a,b){ if(!a||!b) return `${a?dFull(a):"—"} – ${b?dFull(b):"—"}`; const x=toD(a), y=toD(b);
+  if(x.getFullYear()===y.getFullYear()&&x.getMonth()===y.getMonth()) return `${x.getDate()}–${y.getDate()} ${MON[y.getMonth()]} ${y.getFullYear()}`;
+  if(x.getFullYear()===y.getFullYear()) return `${dLong(a)} – ${dLong(b)} ${y.getFullYear()}`; return `${dFull(a)} – ${dFull(b)}`; }
 function factsHTML(c){
   const tp=tplById(c.tpl);
-  return `<dl class="facts">
-    <dt>Kontrahent</dt><dd>${esc(cname(c))}${c.c.email?`<span class="sub">${esc(c.c.email)}</span>`:""}</dd>
-    <dt>Dokument</dt><dd>${esc(KIND[c.kind])}<span class="sub">${esc(tp.name)} · wersja ${tp.ver}</span></dd>
+  return `<dl class="rows">
+    <dt>E-mail</dt><dd>${esc(c.c.email||"—")}</dd>
+    <dt>Szablon</dt><dd>${esc(tp.name.replace(KIND[c.kind]+" – ","").replace(KIND[c.kind]+" ",""))}, wersja ${tp.ver}</dd>
     <dt>Zakres</dt><dd>${esc(c.t.zakres||"—")}</dd>
     <dt>Wynagrodzenie</dt><dd>${c.t.kwota?esc(money(c.t.kwota))+" brutto":`<span class="miss-t">nie podano</span>`}</dd>
-    <dt>Okres</dt><dd>${c.t.od?esc(dFull(c.t.od)):"—"} – ${c.t.do?esc(dFull(c.t.do)):"—"}</dd>
+    <dt>Okres</dt><dd>${esc(period(c.t.od,c.t.do))}</dd>
     <dt>Opiekun</dt><dd>${esc(OWNER.name)}</dd></dl>`; }
 function signersHTML(c){
   if(!["podpisy","podpisana","odrzucona","niepewne","blad","zatw_demo"].includes(c.st)) return "";
-  return `<div class="dsec"><h3>Podpisujący</h3><ul class="sgn">${signers(c).map(s=>`<li><span class="sgn-st ${s.at?"ok":c.st==="odrzucona"&&s.who==="client"?"err":"wait"}" aria-hidden="true">${s.at?"✓":c.st==="odrzucona"&&s.who==="client"?"✕":"…"}</span><span><b>${esc(s.name)}</b><small>${s.at?`podpisał(a) ${esc(dShort(s.at))}, ${esc(hm(s.at))}`:c.st==="odrzucona"&&s.who==="client"?"odrzucił(a) dokument":c.st==="podpisy"?"jeszcze nie podpisał(a)":"podpis po wysłaniu"} · podpis ${esc(s.type)}</small></span></li>`).join("")}</ul></div>`; }
+  return `<section class="dsec"><h3>Podpisujący</h3><dl class="rows">${signers(c).map(s=>{ const rej=c.st==="odrzucona"&&s.who==="client";
+    const st=s.at?`<span class="st st-ok">${sico("check")}podpisał(a) ${esc(dShort(s.at))}, ${esc(hm(s.at))}</span>`:rej?`<span class="st st-err">${sico("x")}odrzucił(a) dokument</span>`:c.st==="podpisy"?`<span class="st st-muted">${sico("clock")}jeszcze nie podpisał(a)</span>`:`<span class="st st-muted">podpisze po wysłaniu</span>`;
+    return `<dt>${esc(s.name)}</dt><dd>${st}<span class="sub">podpis ${esc(s.type)}</span></dd>`; }).join("")}</dl></section>`; }
 function actionsHTML(c,sticky){
   const p=primaryFor(c), sec=secondaryFor(c);
   return `<div class="dact${sticky?" sticky":""}">
     ${p?`<button class="btn action big" type="button" data-act="${p.act}" data-id="${c.id}">${esc(p.label)}${p.demo?` <span class="demo-tag">podgląd</span>`:""}</button>`:CS[c.st].who!=="emp"&&c.st!=="podpisana"?`<p class="noact">Nic nie musisz teraz robić.</p>`:""}
     ${sec.length?`<div class="dsecbtn">${sec.map(s=>`<button class="btn ${s.danger?"ghost danger":"ghost"} sm" type="button" data-act="${s.act}" data-id="${c.id}">${esc(s.label)}${s.demo?` <span class="demo-tag">podgląd</span>`:""}</button>`).join("")}</div>`:""}
   </div>`; }
+function whyHTML(c){
+  switch(c.st){
+    case "blad": return `<b>Co się stało:</b> ${esc(c.err)}`;
+    case "niepewne": return `<b>Co się dzieje:</b> wysłaliśmy umowę o ${esc(hm(c.since))}, Autenti nie odpowiedziało. Jeśli umowa dotarła, sprawa sama przejdzie dalej. Ponowna wysyłka będzie możliwa dopiero, gdy potwierdzimy, że nic nie dotarło.`;
+    case "odrzucona": return `<b>Powód od klienta:</b> ${esc(c.reject||"nie podano")}`;
+    case "zatw_demo": return `PDF nie powstał i nic nie trafiło do Autenti.`;
+  } return ""; }
 function detailHTML(c,mobile){
   if(!c) return `<div class="dempty"><b>Wybierz sprawę z kolejki</b><p>Tutaj zobaczysz szczegóły umowy i następny krok.</p></div>`;
-  const extra=c.st==="blad"?`<div class="callout err" role="alert"><b>Co się stało:</b> ${esc(c.err)}<br><b>Co zrobić:</b> popraw numer telefonu na ekranie weryfikacji i wyślij ponownie.</div>`
-    :c.st==="niepewne"?`<div class="callout warn"><b>Co się stało:</b> wysłaliśmy umowę o ${esc(hm(c.since))}, ale Autenti nie odpowiedziało w wyznaczonym czasie.<br><b>Co dalej:</b> system sprawdza stan w Autenti. Jeśli umowa dotarła, sprawa sama przejdzie do „Oczekuje na podpisy”. Ponowna wysyłka będzie możliwa dopiero, gdy potwierdzimy, że nic nie dotarło.</div>`
-    :c.st==="odrzucona"?`<div class="callout err"><b>Powód podany przez klienta:</b> ${esc(c.reject||"brak")}</div>`
-    :c.st==="zatw_demo"?`<div class="callout"><b>Tryb podglądu.</b> Dane zostały zatwierdzone na ekranie, ale PDF nie powstał i nic nie trafiło do Autenti.</div>`:"";
+  const why=whyHTML(c), tone=CS[c.st].tone;
   return `<article class="detail" aria-labelledby="dName">
     ${mobile?`<button class="btn ghost sm back" type="button" data-act="backToQueue">← Kolejka</button>`:""}
-    <header class="dhead"><span class="dnr">${esc(c.nr)} · ${esc(KIND[c.kind])}</span><h2 id="dName">${esc(cname(c))}</h2>${badge(c.st)}</header>
-    <div class="dnext"><p class="dnext-l">${CS[c.st].who==="emp"?"Twój następny krok":CS[c.st].who==="none"?"Stan":"Na co czekamy"}</p><p class="dnext-t">${esc(nextLine(c))}</p>${actionsHTML(c,mobile)}</div>
-    ${extra}
-    <p class="dchg">Ostatnia zmiana: <b>${esc(c.changedWhat)}</b> · ${esc(dShort(c.changed))}, ${esc(hm(c.changed))}</p>
-    <div class="dsec"><h3>Umowa</h3>${factsHTML(c)}</div>
+    <header class="dhead"><h2 id="dName">${esc(cname(c))}</h2><p class="dmeta"><span>${esc(KIND[c.kind])}</span><span class="mono">${esc(c.nr)}</span>${badge(c.st)}</p></header>
+    <div class="dnext${tone==="err"||tone==="warn"?" n-"+tone:""}"><p class="dnext-l">${CS[c.st].who==="emp"?"Twój następny krok":CS[c.st].who==="none"?"Stan":"Na co czekamy"}</p><p class="dnext-t">${esc(nextLine(c))}</p>${why?`<p class="dwhy"${tone==="err"?' role="alert"':""}>${why}</p>`:""}${actionsHTML(c,mobile)}</div>
+    <section class="dsec"><h3>Umowa</h3>${factsHTML(c)}</section>
     ${signersHTML(c)}
-    <div class="dsec"><h3>Historia</h3><ul class="timeline">${c.log.slice().reverse().map(([d,t])=>`<li>${esc(t)}<small>${esc(dShort(d))}, ${esc(hm(d))}</small></li>`).join("")}</ul></div>
+    <section class="dsec"><h3>Historia</h3><ul class="timeline">${c.log.slice().reverse().map(([d,t])=>`<li>${esc(t)}<small>${esc(dShort(d))}, ${esc(hm(d))}</small></li>`).join("")}</ul></section>
   </article>`; }
 function vPulpit(r){
   if(r.id&&isMobile()) return detailHTML(caseById(r.id),true);
   if(r.id&&caseById(r.id)) selId=r.id;
   const vis=CASES.filter(qMatch);
   if(!selId||!caseById(selId)){ const t=vis.filter(c=>bucket(c)==="todo").sort(sortTodo); selId=(t[0]||vis[0]||{}).id||null; }
-  const todoN=CASES.filter(c=>bucket(c)==="todo").length;
+  const todo=CASES.filter(c=>bucket(c)==="todo"), fix=todo.filter(c=>GROUPS[0].sts.includes(c.st)).length, n=todo.length;
   return `<div class="dash-h">
-      <div><p class="eyebrow">Sobota, 28 listopada 2026</p><h1>Dzień dobry, Anna</h1><p class="lead">${todoN?`<b>${todoN} ${todoN===1?"sprawa czeka":"sprawy czekają"} na Twój ruch.</b> Zacznij od góry kolejki.`:"Nic na Ciebie nie czeka."}</p></div>
+      <div><p class="eyebrow">Sobota, 28 listopada 2026</p><h1>Dzień dobry, Anna</h1><p class="lead">${n?`${n} ${pl(n,"sprawa czeka","sprawy czekają","spraw czeka")} na Ciebie${fix?`, w tym <b>${fix} do naprawy</b>`:""}.`:"Nic na Ciebie nie czeka."}</p></div>
       <div class="dash-actions"><button class="btn action big" type="button" data-act="openNew" data-tour="new">+ Nowa umowa</button><a class="btn ghost sm" href="#umowy">Wszystkie umowy →</a></div>
     </div>
     <div class="ws">
@@ -1001,20 +1114,22 @@ function vPulpit(r){
 }
 
 /* ---------- widok: wszystkie umowy ---------- */
-const WHO={emp:"Pracownik",client:"Klient",signer:"Podpisujący",none:"—"};
+const LGRP=[["all","Wszystkie"],["todo","Twój ruch"],["wait","Czekamy na innych"],["done","Zakończone"]];
 function vUmowy(){
   const q=listF.q.trim().toLowerCase();
-  const list=CASES.filter(c=>(listF.st==="all"||c.st===listF.st)&&(listF.kind==="all"||c.kind===listF.kind)&&(listF.who==="all"||CS[c.st].who===listF.who)&&(!q||(cname(c)+" "+c.nr+" "+(c.c.email||"")+" "+c.t.zakres).toLowerCase().includes(q))).sort((a,b)=>b.changed.localeCompare(a.changed));
-  return `<div class="page-h"><div><h1>Wszystkie umowy</h1><p>Pełna lista spraw. Kliknij wiersz, aby otworzyć sprawę na pulpicie.</p></div><button class="btn action" type="button" data-act="openNew">+ Nowa umowa</button></div>
+  const base=CASES.filter(c=>(listF.kind==="all"||c.kind===listF.kind)&&(!q||(cname(c)+" "+c.nr+" "+(c.c.email||"")+" "+c.t.zakres).toLowerCase().includes(q)));
+  const list=base.filter(c=>(listF.grp==="all"||bucket(c)===listF.grp)&&(listF.st==="all"||c.st===listF.st)).sort((a,b)=>b.changed.localeCompare(a.changed));
+  const sts=Object.keys(CS).filter(k=>CASES.some(c=>c.st===k));
+  return `<div class="page-h"><div><h1>Wszystkie umowy</h1><p>Pełna lista spraw. Kliknij wiersz, aby otworzyć sprawę.</p></div><button class="btn action" type="button" data-act="openNew">+ Nowa umowa</button></div>
   <section class="card">
-    <div class="stchips" role="group" aria-label="Filtr statusu">${[["all","Wszystkie",CASES.length],...Object.entries(CS).map(([k,v])=>[k,v.l,CASES.filter(c=>c.st===k).length]).filter(x=>x[2])].map(([k,l,n])=>`<button type="button" class="stchip" data-lst="${k}" aria-pressed="${listF.st===k}">${k!=="all"?`<span aria-hidden="true">${CS[k].ic}</span>`:""}${esc(l)} <span class="n">${n}</span></button>`).join("")}</div>
+    <div class="ltabs" role="group" aria-label="Czyj ruch">${LGRP.map(([k,l])=>`<button type="button" class="ltab" data-lst="${k}" aria-pressed="${listF.grp===k}">${esc(l)} <span class="n">${base.filter(c=>k==="all"||bucket(c)===k).length}</span></button>`).join("")}</div>
     <div class="toolbar">
       <div class="search">${ico("search")}<input id="lQ" type="search" placeholder="Szukaj: klient, numer, e-mail, zakres" value="${esc(listF.q)}" aria-label="Szukaj umów"></div>
-      <select class="inp" id="lKind" style="width:auto" aria-label="Typ"><option value="all">Każdy typ</option>${Object.entries(KIND).map(([k,v])=>`<option value="${k}" ${listF.kind===k?"selected":""}>${esc(v)}</option>`).join("")}</select>
-      <select class="inp" id="lWho" style="width:auto" aria-label="Czyj ruch"><option value="all">Czyj ruch: każdy</option>${["emp","client","signer"].map(k=>`<option value="${k}" ${listF.who===k?"selected":""}>${esc(WHO[k])}</option>`).join("")}</select>
+      <select class="inp" id="lSt" aria-label="Status"><option value="all">Każdy status</option>${sts.map(k=>`<option value="${k}" ${listF.st===k?"selected":""}>${esc(CS[k].l)}</option>`).join("")}</select>
+      <select class="inp" id="lKind" aria-label="Typ umowy"><option value="all">Każdy typ</option>${Object.entries(KIND).map(([k,v])=>`<option value="${k}" ${listF.kind===k?"selected":""}>${esc(v)}</option>`).join("")}</select>
     </div>
-    ${list.length?`<div class="tbl-wrap"><table><thead><tr><th>Kontrahent</th><th>Dokument</th><th>Status</th><th>Czyj ruch</th><th>Ostatnia zmiana</th></tr></thead><tbody>
-      ${list.map(c=>`<tr data-open="${c.id}" tabindex="0"><td><b>${esc(cname(c))}</b><span class="sub mono">${esc(c.nr)}</span></td><td>${esc(KIND[c.kind])}<span class="sub">${esc(tplById(c.tpl).name)}</span></td><td>${badge(c.st)}</td><td>${esc(WHO[CS[c.st].who])}</td><td>${esc(dShort(c.changed))}, ${esc(hm(c.changed))}<span class="sub">${esc(c.changedWhat)}</span></td></tr>`).join("")}
+    ${list.length?`<div class="tbl-wrap"><table class="ltable"><thead><tr><th>Kontrahent</th><th>Umowa</th><th>Status</th><th>Ostatnia zmiana</th></tr></thead><tbody>
+      ${list.map(c=>`<tr data-open="${c.id}" tabindex="0"><td><b>${esc(cname(c))}</b><span class="sub mono">${esc(c.nr)}</span></td><td>${esc(KIND[c.kind])}</td><td>${badge(c.st)}</td><td>${esc(when(c.changed))}<span class="sub">${esc(c.changedWhat)}</span></td></tr>`).join("")}
     </tbody></table></div>`:`<div class="empty"><p style="margin:0 0 10px">Nie znaleziono umów dla tych filtrów.</p><button class="btn sm" type="button" data-act="clearList">Wyczyść filtry</button></div>`}
   </section>`;
 }
@@ -1099,7 +1214,7 @@ function vWeryf(r){
       <div class="vleft">
         <div id="vSum">${vSummaryHTML(d,errs)}</div>
         <div class="vfirm"><b>Strona firmy:</b> ${esc(FIRMA.nazwa)}, NIP ${esc(FIRMA.nip)}, ${esc(FIRMA.adres)} · podpisuje <b>${esc(d.fs.name)}</b> <span class="sub">Dane firmy zmienisz w Ustawieniach.</span></div>
-        ${VFIELDS.map(s=>{ const n=s.fields.filter(f=>errs[f.k]).length; return `<section class="vsec" data-vsec="${s.sec}"><h2>${esc(s.title)} <span class="vb ${n?"bad":"ok"}" data-vb="${s.sec}">${n?`${n} do poprawy`:"✓ kompletne"}</span></h2><div class="vfields">${s.fields.map(f=>vfieldHTML(d,f,errs)).join("")}</div></section>`; }).join("")}
+        ${VFIELDS.map(s=>{ const n=s.fields.filter(f=>errs[f.k]).length; return `<section class="vsec" data-vsec="${s.sec}"><h2>${esc(s.title)} <span class="vb ${n?"bad":"ok"}" data-vb="${s.sec}">${n?`${n} do poprawy`:"kompletne"}</span></h2><div class="vfields">${s.fields.map(f=>vfieldHTML(d,f,errs)).join("")}</div></section>`; }).join("")}
       </div>
       <div class="vright"><div class="vprev" id="vPrev">${contractHTML(c,d)}</div></div>
     </div>
@@ -1116,7 +1231,7 @@ function refreshVerify(id){ // odświeża błędy, podgląd i przycisk bez przer
   allF().forEach(f=>{ const w=document.querySelector(`[data-vf="${f.k}"]`); if(!w) return; const e=errs[f.k], inp=w.querySelector("[data-vk]");
     w.classList.toggle("bad",!!e); w.querySelector(".ferr").textContent=e||""; if(e){ inp.setAttribute("aria-invalid","true"); inp.setAttribute("aria-describedby",inp.id+"-e"); } else { inp.removeAttribute("aria-invalid"); inp.removeAttribute("aria-describedby"); }
     const ch=String(getP(d,f.k)??"")!==String(getP(d.orig,f.k)??""), lab=w.querySelector("label"), tagEl=lab.querySelector(".chg"); if(ch&&!tagEl) lab.insertAdjacentHTML("beforeend",'<span class="chg">zmieniono</span>'); if(!ch&&tagEl) tagEl.remove(); });
-  VFIELDS.forEach(s=>{ const b=document.querySelector(`[data-vb="${s.sec}"]`), k=s.fields.filter(f=>errs[f.k]).length; if(b){ b.className="vb "+(k?"bad":"ok"); b.textContent=k?`${k} do poprawy`:"✓ kompletne"; } });
+  VFIELDS.forEach(s=>{ const b=document.querySelector(`[data-vb="${s.sec}"]`), k=s.fields.filter(f=>errs[f.k]).length; if(b){ b.className="vb "+(k?"bad":"ok"); b.textContent=k?`${k} do poprawy`:"kompletne"; } });
   $("#vSum").innerHTML=vSummaryHTML(d,errs); $("#vPrev").innerHTML=contractHTML(c,d); $("#vCons").innerHTML=consequence(c,d);
   const go=$("#vGo"); go.disabled=!!n; if(n) go.setAttribute("aria-describedby","vWhy"); else go.removeAttribute("aria-describedby");
   $("#vWhy").textContent=n?`Uzupełnij ${n===1?"1 pole":`${n} pola`} oznaczone na czerwono, aby zatwierdzić.`:"";
@@ -1166,7 +1281,7 @@ function vPeople(){
     <span style="color:var(--muted);font-size:13px">${PEOPLE.length} osób · ${PEOPLE.reduce((a,p)=>a+p.flags.length,0)} alerty</span></div>
   <div class="people">${list.map(p=>`<button type="button" class="card person" data-person="${p.id}"><div class="top"><div class="av">${esc(ini(p.n))}</div><div><b>${esc(p.n)}</b><small>${esc(p.city)} · ${p.umowy} ${p.umowy===1?"umowa":p.umowy<5?"umowy":"umów"}</small></div></div>
     <div class="meta">${p.student?`<span class="tag">Student</span>`:""}${p.emeryt?`<span class="tag">Emeryt</span>`:""}${!p.pesel&&!p.demo?`<span class="tag">Obcokrajowiec</span>`:""}${p.demo?`<span class="tag" style="background:var(--blush)">Z formularza (pokaz)</span>`:""}<span class="tag" style="background:var(--bg)">dane z ${fmtD(p.last)}</span></div>
-    ${p.flags.map(f=>`<span class="flag ${f.l==="e"?"e":""}">${f.l==="e"?"!":"⏱"} ${esc(f.t)}</span>`).join("")}</button>`).join("")||`<div class="empty">Nikogo nie znaleziono.</div>`}</div></section>`;
+    ${p.flags.map(f=>`<span class="flag ${f.l==="e"?"e":""}">${sico(f.l==="e"?"alert":"clock")}${esc(f.t)}</span>`).join("")}</button>`).join("")||`<div class="empty">Nikogo nie znaleziono.</div>`}</div></section>`;
 }
 function personDrawer(id){
   const p=person(id), cs=CASES.filter(c=>c.p===id);
@@ -1190,7 +1305,7 @@ function vBuilder(){
     <div class="b-tpl"><div class="tpl-tools"><div class="search">${ico("search")}<input id="tplQ" type="search" placeholder="Szukaj formularza" value="${esc(tplQ)}" aria-label="Szukaj formularza"></div><div class="chips" role="group" aria-label="Rodzaj">${[["all","Wszystkie"],["pub","Opublikowane"],["draft","Szkice"],["built","Wbudowane"]].map(([k,v])=>`<button type="button" class="chip" data-tf="${k}" aria-pressed="${tplF===k}">${v}</button>`).join("")}</div></div><div class="tpl-list">${tplVisible().length?"":`<p class="muted-s">Brak formularzy dla tego filtra.</p>`}${tplVisible().map(x=>`<button type="button" class="tpl" data-tpl="${x.id}" aria-current="${x.id===tplSel}"><span class="row"><b>${esc(x.name)}</b>${x.status==="szkic"?`<span class="pill st-otwarte">Szkic</span>`:`<span class="pill st-wypelnione">v${x.ver}</span>`}</span><small>${x.builtIn?"Wbudowany · generuje oficjalne PDF-y":"Własny · PDF „karta zgłoszenia”"}</small><small>${x.used} zgłoszeń</small></button>`).join("")}</div></div>
     <section class="card"><div class="card-h"><h2>${esc(t.name)}</h2><span style="color:var(--muted);font-size:13px">${t.sections.reduce((a,s)=>a+s.f.length,0)} pól w ${t.sections.length} sekcjach</span></div>
       <div class="card-b fields">${t.sections.map((s,si)=>`<div class="fsec"><header><span>${esc(s.t)}</span><button class="btn ghost sm" type="button" data-act="addField" data-s="${si}">${ico("plus")}Pole</button></header>
-        ${s.f.map((f,fi)=>`<div class="fld" data-fld="${si}:${fi}" aria-current="${fldSel&&fldSel[0]===si&&fldSel[1]===fi}" tabindex="0" role="button"><span class="t">${esc(f[0])}${f[2]?' <span style="color:var(--err)">*</span>':""}</span>${f[4]?`<span class="ty" style="color:var(--info)">warunek</span>`:""}<span class="ty">${esc(f[1])}</span>${f[3]?`<span class="lock" title="Pole używane w oficjalnym PDF, nie można go usunąć">🔒</span>`:""}<button class="mv" type="button" data-mv="${si}:${fi}:-1" aria-label="Przesuń w górę">↑</button><button class="mv" type="button" data-mv="${si}:${fi}:1" aria-label="Przesuń w dół">↓</button></div>`).join("")}</div>`).join("")}
+        ${s.f.map((f,fi)=>`<div class="fld" data-fld="${si}:${fi}" aria-current="${fldSel&&fldSel[0]===si&&fldSel[1]===fi}" tabindex="0" role="button"><span class="t">${esc(f[0])}${f[2]?' <span style="color:var(--err)">*</span>':""}</span>${f[4]?`<span class="ty" style="color:var(--info)">warunek</span>`:""}<span class="ty">${esc(f[1])}</span>${f[3]?`<span class="lock" title="Pole używane w oficjalnym PDF, nie można go usunąć" aria-label="Pole zablokowane">${sico("lock")}</span>`:""}<button class="mv" type="button" data-mv="${si}:${fi}:-1" aria-label="Przesuń w górę">↑</button><button class="mv" type="button" data-mv="${si}:${fi}:1" aria-label="Przesuń w dół">↓</button></div>`).join("")}</div>`).join("")}
         <button class="btn sm" type="button" data-act="addSection">${ico("plus")}Dodaj sekcję</button>
         <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:6px"><button class="btn" type="button" data-act="preview">Podgląd jak u klienta</button><button class="btn primary" type="button" data-act="publish">Opublikuj wersję ${t.ver+1}</button></div>
       </div></section>
@@ -1227,7 +1342,7 @@ function vSettings(){
     <section class="card"><div class="card-h"><h2>RODO i przechowywanie</h2></div><div class="card-b" style="display:grid;gap:12px">
       <label class="lbl">Usuwaj dane osobowe po<select class="inp"><option>5 latach od końca roku ostatniej umowy</option><option>10 latach</option></select></label>
       <label class="lbl">Klauzula informacyjna<textarea class="inp">Administratorem danych jest [Eskander]… (treść dostarczy Dział Kadr)</textarea></label></div></section>
-    <section class="card" style="grid-column:1/-1"><div class="card-h"><h2>Podpis elektroniczny (Autenti)</h2><span class="sbadge t-warn"><span class="si" aria-hidden="true">!</span>Niepołączone</span></div><div class="card-b fgrid">
+    <section class="card" style="grid-column:1/-1"><div class="card-h"><h2>Podpis elektroniczny (Autenti)</h2><span class="st st-warn">${sico("alert")}Niepołączone</span></div><div class="card-b fgrid">
       <p class="full" style="margin:0;font-size:13.5px;color:var(--muted)">Umowa trafia do Autenti dopiero po sprawdzeniu danych i kliknięciu „Zatwierdź i wyślij do podpisu”. Połączenie wymaga planu Autenti z dostępem do API. Do czasu połączenia zatwierdzenie działa tylko jako podgląd.</p>
       <p class="lbl" style="margin:0">Klucz API Autenti<small>Klucz wpisze administrator po stronie serwera – nigdy w przeglądarce ani w e-mailu.</small></p>
       <label class="lbl">Rodzaj podpisu<select class="inp"><option>Zwykły / zaawansowany (kod SMS)</option><option>Kwalifikowany (płatny dodatek)</option></select></label>
@@ -1321,7 +1436,7 @@ document.addEventListener("click",e=>{
     else { history.replaceState(null,"","#sprawa-"+id); selectCase(id); }
     return; }
   const op=t.closest("[data-open]"); if(op){ location.hash="sprawa-"+op.dataset.open; return; }
-  const ls=t.closest("[data-lst]"); if(ls){ listF.st=ls.dataset.lst; render(); const b=$(`[data-lst="${ls.dataset.lst}"]`); b&&b.focus(); return; }
+  const ls=t.closest("[data-lst]"); if(ls){ listF.grp=ls.dataset.lst; listF.st="all"; render(); const b=$(`[data-lst="${ls.dataset.lst}"]`); b&&b.focus(); return; }
   const vt=t.closest("[data-vtab]"); if(vt){ vTab=vt.dataset.vtab; const g=$(".vgrid"); g.dataset.tab=vTab; document.querySelectorAll("[data-vtab]").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.vtab===vTab))); window.scrollTo({top:$(".vtabs").offsetTop-70}); return; }
   const jp=t.closest("[data-jump]"); if(jp){ e.preventDefault(); if(vTab!=="dane"){ vTab="dane"; $(".vgrid").dataset.tab="dane"; document.querySelectorAll("[data-vtab]").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.vtab==="dane"))); }
     const f=document.getElementById(jp.dataset.jump); if(f){ f.scrollIntoView({block:"center",behavior:REDUCED?"auto":"smooth"}); f.focus({preventScroll:true}); } return; }
@@ -1344,7 +1459,7 @@ document.addEventListener("click",e=>{
   if(act==="copyLink"){ copyText(a.dataset.url,"Skopiowano link do formularza"); return; }
   if(act==="retryLoad"){ loadError=false; demoState="normal"; render(); toast("Wczytano sprawy"); return; }
   if(act==="clearQ"){ qF={q:"",kind:"all"}; render(); return; }
-  if(act==="clearList"){ listF={q:"",st:"all",kind:"all",who:"all"}; render(); return; }
+  if(act==="clearList"){ listF={q:"",grp:"all",st:"all",kind:"all"}; render(); return; }
   if(DEMO_MSG[act]){ toast(DEMO_MSG[act]); return; }
   if(act==="approve"){ approve(c); return; }
   if(act==="skipForm"){ skipForm(); return; }
@@ -1419,7 +1534,7 @@ document.addEventListener("input",e=>{ const el=e.target, id=el.id;
 document.addEventListener("change",e=>{ const el=e.target, id=el.id;
   if(id==="qKind"){ qF.kind=el.value; $("#queue").innerHTML=queueHTML(); return; }
   if(id==="lKind"){ listF.kind=el.value; render(); $("#lKind").focus(); return; }
-  if(id==="lWho"){ listF.who=el.value; render(); $("#lWho").focus(); return; }
+  if(id==="lSt"){ listF.st=el.value; render(); $("#lSt").focus(); return; }
   if(id==="nTpl"){ NF.tpl=el.value; return; }
   if(id==="nPerson"){ syncNF(); NF.person=el.value; if(NF.person) fillFromPerson(); const y=scrollY; render(); window.scrollTo(0,y); $("#nPerson").focus(); return; }
   if(id==="demoState"){ demoState=el.value; loadError=el.value==="error"; if(route().v!=="pulpit") location.hash="pulpit"; else render(); return; }
@@ -1431,9 +1546,9 @@ document.addEventListener("keydown",e=>{ if(e.target.id==="lQ"&&e.key==="Escape"
 const TOUR_KEY="eskander-pulpit-przewodnik";
 const TOUR=[
   {sel:"[data-tour=new]",t:"Nowa umowa",p:"Tu zaczynasz każdą umowę: wybierasz typ i szablon, kontrahenta i warunki. Klient dostaje link do formularza."},
-  {sel:"#hTodo",t:"Do zrobienia",p:"Sprawy, w których ruch należy do Ciebie. Najpilniejsze są na górze: błędy wysyłki, potem dane do sprawdzenia."},
-  {sel:"#hWait",t:"Czekamy na innych",p:"Tu nic nie musisz robić – widzisz, na kogo czekamy i od kiedy (klient z danymi, podpisujący w Autenti)."},
-  {sel:"#detail .dnext, .qlist .qrow",t:"Jeden następny krok",p:"Każda sprawa ma jedno zdanie, co dalej, i jeden główny przycisk. Dane przed podpisem zawsze sprawdzasz na ekranie weryfikacji."},
+  {sel:"#qTodo",t:"Twoja kolejka",p:"Sprawy, w których ruch należy do Ciebie, w trzech grupach: do naprawy (kropka = pilne), do sprawdzenia i do wysłania."},
+  {sel:"#h-wait",t:"Czekamy na innych",p:"Tu nic nie musisz robić – widzisz, na kogo czekamy i od kiedy (klient z danymi, podpisujący w Autenti)."},
+  {sel:"#detail .dnext, #qTodo .qrow",t:"Jeden następny krok",p:"Każda sprawa ma jedno zdanie, co dalej, i jeden główny przycisk. Dane przed podpisem zawsze sprawdzasz na ekranie weryfikacji."},
 ];
 let tourStep=0;
 function tourDone(){ try{ return localStorage.getItem(TOUR_KEY)==="1"; }catch(_){ return true; } }
