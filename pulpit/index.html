@@ -880,7 +880,9 @@ const TEMPLATES=[
 ];
 const tplById=id=>TEMPLATES.find(t=>t.id===id)||TEMPLATES[0];
 const FIRMA={nazwa:"[Eskander – pełna nazwa firmy]",nip:"[NIP]",adres:"[adres siedziby]"};
-const OWNER={name:"Anna Kowal",email:"anna.kowal@eskander.example",tel:"+48 600 100 200"};
+/* zalogowana osoba (w makiecie stała; w wersji docelowej z logowania) – jest też opiekunem spraw i podpisuje po stronie firmy */
+const ME={first:"Igor",name:"Igor T.",email:"igor@eskander.example",tel:"+48 600 100 200"};
+const OWNER=ME;
 /* status sprawy: etykieta, ikona SVG (zawsze z tekstem), ton koloru, kto ma ruch */
 const CS={
   szkic:{l:"Szkic",ic:"pen",tone:"muted",who:"emp"},
@@ -913,54 +915,54 @@ const PRIORITY=["blad","niepewne","odrzucona","weryf","wygaslo","szkic"];
 const badge=st=>`<span class="st st-${CS[st].tone}">${sico(st)}${esc(CS[st].l)}</span>`;
 const mk=(o)=>({log:[],...o});
 let CASES=[
-  mk({id:"um-2026-0048",nr:"UM/2026/0048",p:"p1",kind:"zl",tpl:"zl-std",st:"szkic",since:"2026-11-28 09:50",changed:"2026-11-28 09:50",changedWhat:"Anna Kowal utworzyła szkic",
+  mk({id:"um-2026-0048",nr:"UM/2026/0048",p:"p1",kind:"zl",tpl:"zl-std",st:"szkic",since:"2026-11-28 09:50",changed:"2026-11-28 09:50",changedWhat:"Utworzono szkic",
     c:{imie:"Anna",nazwisko:"Kowalska",pesel:"03221504120",adres:"ul. Długa 12/4, 31-147 Kraków",email:"anna.kowalska@example.com",tel:"+48 600 111 222",konto:"61 1090 1014 0000 0712 1981 2874"},
-    t:{zakres:"Prowadzenie warsztatów dla klientów",kwota:"",od:"2026-12-08",do:"2026-12-19",miejsce:"Kraków"},log:[["2026-11-28 09:50","Utworzono szkic (Anna Kowal)"]]}),
+    t:{zakres:"Prowadzenie warsztatów dla klientów",kwota:"",od:"2026-12-08",do:"2026-12-19",miejsce:"Kraków"},log:[["2026-11-28 09:50","Utworzono szkic (Igor T.)"]]}),
   mk({id:"um-2026-0047",nr:"UM/2026/0047",p:"n1",kind:"zl",tpl:"zl-std",st:"weryf",since:"2026-11-27 14:05",changed:"2026-11-27 14:05",changedWhat:"Klient przesłał dane",
     c:{imie:"Jan",nazwisko:"Nowak",pesel:"92061509875",adres:"ul. Polna 5, 43-600 Jaworzno",email:"jan.nowak@example.com",tel:"",konto:"61 1090 1014 0000 0712 1981 2874"},
     t:{zakres:"Obsługa magazynu i kompletacja zamówień",kwota:"4000",od:"2026-12-01",do:"2026-12-31",miejsce:"Magazyn Eskander, Jaworzno"},
-    log:[["2026-11-26 09:10","Wysłano formularz do klienta (Anna Kowal)"],["2026-11-27 14:05","Klient przesłał dane"]]}),
+    log:[["2026-11-26 09:10","Wysłano formularz do klienta (Igor T.)"],["2026-11-27 14:05","Klient przesłał dane"]]}),
   mk({id:"um-2026-0046",nr:"UM/2026/0046",p:"p3",kind:"dz",tpl:"dz-std",st:"weryf",since:"2026-11-28 08:40",changed:"2026-11-28 08:40",changedWhat:"Klientka przesłała dane",
     c:{imie:"Olena",nazwisko:"Bondarenko",pesel:"94090312349",adres:"ul. Krakowska 8/2, 30-001 Kraków",email:"olena.b@example.com",tel:"+48 511 222 333",konto:"PL 27 1140 2004 0000 3002 0135 5387"},
     t:{zakres:"Projekt graficzny katalogu produktów (24 strony)",kwota:"3200",od:"2026-12-02",do:"2026-12-20",miejsce:"praca zdalna"},
-    log:[["2026-11-27 11:00","Wysłano formularz do klientki (Anna Kowal)"],["2026-11-28 08:40","Klientka przesłała dane"]]}),
+    log:[["2026-11-27 11:00","Wysłano formularz do klientki (Igor T.)"],["2026-11-28 08:40","Klientka przesłała dane"]]}),
   mk({id:"um-2026-0045",nr:"UM/2026/0045",p:"n2",kind:"dz",tpl:"dz-std",st:"blad",since:"2026-11-28 09:31",changed:"2026-11-28 09:31",changedWhat:"Autenti odrzuciło wysyłkę",
     err:"Autenti odrzuciło numer telefonu „+48 600 12 34” – ma za mało cyfr. Do klientki nic nie wysłano.",errShort:"Popraw numer telefonu klientki",
     c:{imie:"Ewa",nazwisko:"Lis",pesel:"88041207736",adres:"ul. Ogrodowa 3, 32-020 Wieliczka",email:"ewa.lis@example.com",tel:"+48 600 12 34",konto:"61 1090 1014 0000 0712 1981 2874"},
     t:{zakres:"Opracowanie instrukcji stanowiskowych (10 sztuk)",kwota:"2500",od:"2026-12-01",do:"2026-12-15",miejsce:"praca zdalna"},
-    log:[["2026-11-27 16:20","Klientka przesłała dane"],["2026-11-28 09:30","Zatwierdzono i wysłano do podpisu (Anna Kowal)"],["2026-11-28 09:31","Błąd wysyłki: nieprawidłowy numer telefonu"]]}),
+    log:[["2026-11-27 16:20","Klientka przesłała dane"],["2026-11-28 09:30","Zatwierdzono i wysłano do podpisu (Igor T.)"],["2026-11-28 09:31","Błąd wysyłki: nieprawidłowy numer telefonu"]]}),
   mk({id:"um-2026-0044",nr:"UM/2026/0044",p:"p4",kind:"zl",tpl:"zl-std",st:"niepewne",since:"2026-11-28 09:12",changed:"2026-11-28 09:12",changedWhat:"Brak potwierdzenia od Autenti",
     c:{imie:"Michał",nazwisko:"Wiśniewski",pesel:"01301804517",adres:"ul. Słoneczna 9, 32-050 Skawina",email:"m.wisniewski@example.com",tel:"+48 503 444 555",konto:"61 1090 1014 0000 0712 1981 2874"},
     t:{zakres:"Obsługa stoiska na targach",kwota:"1800",od:"2026-12-05",do:"2026-12-07",miejsce:"Kraków, EXPO"},
-    log:[["2026-11-28 09:11","Zatwierdzono i wysłano do podpisu (Anna Kowal)"],["2026-11-28 09:12","Autenti nie potwierdziło przyjęcia w czasie 30 s"]]}),
+    log:[["2026-11-28 09:11","Zatwierdzono i wysłano do podpisu (Igor T.)"],["2026-11-28 09:12","Autenti nie potwierdziło przyjęcia w czasie 30 s"]]}),
   mk({id:"um-2026-0043",nr:"UM/2026/0043",p:"n3",kind:"zl",tpl:"zl-std",st:"dane",since:"2026-11-26 11:20",changed:"2026-11-26 11:20",changedWhat:"Wysłano formularz",invUntil:"2026-12-10",
     c:{imie:"Piotr",nazwisko:"Kamiński",pesel:"",adres:"",email:"p.kaminski@example.com",tel:"",konto:""},
     t:{zakres:"Inwentaryzacja magazynu",kwota:"2200",od:"2026-12-14",do:"2026-12-18",miejsce:"Magazyn Eskander, Jaworzno"},
-    log:[["2026-11-26 11:20","Wysłano formularz do klienta (Anna Kowal)"]]}),
+    log:[["2026-11-26 11:20","Wysłano formularz do klienta (Igor T.)"]]}),
   mk({id:"um-2026-0042",nr:"UM/2026/0042",p:"n4",kind:"zl",tpl:"zl-zdal",st:"wygaslo",since:"2026-11-27 23:59",changed:"2026-11-27 23:59",changedWhat:"Link do formularza wygasł",invUntil:"2026-11-27",
     c:{imie:"Natalia",nazwisko:"Wójcik",pesel:"",adres:"",email:"n.wojcik@example.com",tel:"",konto:""},
     t:{zakres:"Obsługa infolinii (zdalnie)",kwota:"3000",od:"2026-12-01",do:"2026-12-31",miejsce:"praca zdalna"},
-    log:[["2026-11-13 10:00","Wysłano formularz do klientki (Anna Kowal)"],["2026-11-20 10:00","Przypomnienie wysłane automatycznie"],["2026-11-27 23:59","Link wygasł, klientka nie przesłała danych"]]}),
-  mk({id:"um-2026-0041",nr:"UM/2026/0041",p:"p2",kind:"zl",tpl:"zl-std",st:"podpisy",since:"2026-11-27 15:20",changed:"2026-11-27 15:20",changedWhat:"Anna Kowal podpisała",
+    log:[["2026-11-13 10:00","Wysłano formularz do klientki (Igor T.)"],["2026-11-20 10:00","Przypomnienie wysłane automatycznie"],["2026-11-27 23:59","Link wygasł, klientka nie przesłała danych"]]}),
+  mk({id:"um-2026-0041",nr:"UM/2026/0041",p:"p2",kind:"zl",tpl:"zl-std",st:"podpisy",since:"2026-11-27 15:20",changed:"2026-11-27 15:20",changedWhat:"Podpisano po stronie firmy",
     c:{imie:"Tomasz",nazwisko:"Nowak",pesel:"88041207736",adres:"ul. Lipowa 2, 32-020 Wieliczka",email:"t.nowak@example.com",tel:"+48 501 222 111",konto:"61 1090 1014 0000 0712 1981 2874"},
     t:{zakres:"Rozładunek dostaw",kwota:"2800",od:"2026-12-01",do:"2026-12-31",miejsce:"Magazyn Eskander, Jaworzno"},
     signed:{firma:"2026-11-27 15:20"},
-    log:[["2026-11-27 15:02","Zatwierdzono i wysłano do podpisu (Anna Kowal)"],["2026-11-27 15:03","Autenti przyjęło dokument"],["2026-11-27 15:20","Podpisała: Anna Kowal (Eskander)"]]}),
+    log:[["2026-11-27 15:02","Zatwierdzono i wysłano do podpisu (Igor T.)"],["2026-11-27 15:03","Autenti przyjęło dokument"],["2026-11-27 15:20","Podpisano po stronie firmy: Igor T."]]}),
   mk({id:"um-2026-0040",nr:"UM/2026/0040",p:"p7",kind:"dz",tpl:"dz-std",st:"podpisy",since:"2026-11-26 12:10",changed:"2026-11-26 12:10",changedWhat:"Klientka podpisała",
     c:{imie:"Zofia",nazwisko:"Dąbrowska",pesel:"55030212347",adres:"ul. Rynek 4, 32-400 Myślenice",email:"zofia.d@example.com",tel:"+48 502 333 444",konto:"61 1090 1014 0000 0712 1981 2874"},
     t:{zakres:"Tłumaczenie regulaminu na język angielski",kwota:"1500",od:"2026-11-27",do:"2026-12-05",miejsce:"praca zdalna"},
     signed:{client:"2026-11-26 12:10"},
-    log:[["2026-11-26 10:40","Zatwierdzono i wysłano do podpisu (Anna Kowal)"],["2026-11-26 12:10","Podpisała: Zofia Dąbrowska"]]}),
+    log:[["2026-11-26 10:40","Zatwierdzono i wysłano do podpisu (Igor T.)"],["2026-11-26 12:10","Podpisała: Zofia Dąbrowska"]]}),
   mk({id:"um-2026-0039",nr:"UM/2026/0039",p:"p5",kind:"zl",tpl:"zl-std",st:"podpisana",since:"2026-11-25 16:45",changed:"2026-11-25 16:45",changedWhat:"Podpisana przez wszystkich",
     c:{imie:"Katarzyna",nazwisko:"Zielińska",pesel:"79112301284",adres:"ul. Kościuszki 1, 32-005 Niepołomice",email:"k.zielinska@example.com",tel:"+48 504 555 666",konto:"61 1090 1014 0000 0712 1981 2874"},
     t:{zakres:"Szkolenie BHP dla nowych pracowników",kwota:"1200",od:"2026-11-26",do:"2026-11-27",miejsce:"Jaworzno"},
     signed:{firma:"2026-11-25 14:00",client:"2026-11-25 16:45"},
-    log:[["2026-11-25 13:50","Zatwierdzono i wysłano do podpisu (Anna Kowal)"],["2026-11-25 14:00","Podpisała: Anna Kowal (Eskander)"],["2026-11-25 16:45","Podpisała: Katarzyna Zielińska · umowa podpisana"]]}),
+    log:[["2026-11-25 13:50","Zatwierdzono i wysłano do podpisu (Igor T.)"],["2026-11-25 14:00","Podpisano po stronie firmy: Igor T."],["2026-11-25 16:45","Podpisała: Katarzyna Zielińska · umowa podpisana"]]}),
   mk({id:"um-2026-0038",nr:"UM/2026/0038",p:"p6",kind:"zl",tpl:"zl-std",st:"odrzucona",since:"2026-11-27 18:30",changed:"2026-11-27 18:30",changedWhat:"Klient odrzucił dokument",
     reject:"„Okres umowy jest błędny, pracuję od 1 grudnia, nie od 1 listopada.”",rejectShort:"zły okres umowy",
     c:{imie:"Paweł",nazwisko:"Lewandowski",pesel:"92061509875",adres:"ul. Zielona 7, 30-002 Kraków",email:"pawel.l@example.com",tel:"+48 505 666 777",konto:"61 1090 1014 0000 0712 1981 2874"},
     t:{zakres:"Kierowanie wózkiem widłowym",kwota:"4200",od:"2026-11-01",do:"2026-12-31",miejsce:"Magazyn Eskander, Jaworzno"},
-    log:[["2026-11-27 09:00","Zatwierdzono i wysłano do podpisu (Anna Kowal)"],["2026-11-27 18:30","Odrzucił: Paweł Lewandowski"]]}),
+    log:[["2026-11-27 09:00","Zatwierdzono i wysłano do podpisu (Igor T.)"],["2026-11-27 18:30","Odrzucił: Paweł Lewandowski"]]}),
 ];
 const NEWPEOPLE=[{id:"n1",n:"Jan Nowak",em:"jan.nowak@example.com"},{id:"n2",n:"Ewa Lis",em:"ewa.lis@example.com"},{id:"n3",n:"Piotr Kamiński",em:"p.kaminski@example.com"},{id:"n4",n:"Natalia Wójcik",em:"n.wojcik@example.com"}];
 const caseById=id=>CASES.find(c=>c.id===id);
@@ -980,7 +982,7 @@ function nextLine(c){
     case "blad": return "Wysyłka do Autenti nie powiodła się. Popraw dane i wyślij ponownie.";
     case "podpisy": { const pend=signers(c).filter(s=>!s.at);
       if(pend.length===2) return `Czekamy na podpisy obu stron od ${dLong(c.since)}.`;
-      return pend[0].who==="client"?`Czekamy na podpis klienta od ${dLong(c.since)}.`:`Czekamy na podpis: ${pend[0].name} od ${dLong(c.since)}.`; }
+      return pend[0].who==="client"?`Czekamy na podpis klienta od ${dLong(c.since)}.`:`Klient już podpisał. Czekamy na Twój podpis w Autenti (od ${dLong(c.since)}).`; }
     case "podpisana": return `Podpisana przez wszystkich ${dLong(c.since)}.`;
     case "odrzucona": return "Klient odrzucił umowę. Popraw dane i wyślij nową wersję do podpisu.";
     case "zatw_demo": return "Zatwierdzona w podglądzie. Integracja z Autenti jeszcze nie działa.";
@@ -1029,7 +1031,7 @@ function rowLine(c){
     case "wygaslo": return "Link wygasł – wyślij nowy";
     case "szkic": return c.t.kwota?"Dokończ szkic i wyślij formularz":"Dokończ szkic: brak wynagrodzenia";
     case "dane": return "Czekamy na dane klienta";
-    case "podpisy": { const pend=signers(c).filter(s=>!s.at); return pend.length===2?"Czekamy na podpisy obu stron":pend[0].who==="client"?"Czekamy na podpis klienta":`Czekamy na podpis: ${OWNER.name}`; }
+    case "podpisy": { const pend=signers(c).filter(s=>!s.at); return pend.length===2?"Czekamy na podpisy obu stron":pend[0].who==="client"?"Czekamy na podpis klienta":"Czekamy na Twój podpis w Autenti"; }
     case "podpisana": return "Podpisana przez wszystkich";
     case "zatw_demo": return "Zatwierdzona w podglądzie – nic nie wysłano";
   } return ""; }
@@ -1100,7 +1102,7 @@ function vPulpit(r){
   if(!selId||!caseById(selId)){ const t=vis.filter(c=>bucket(c)==="todo").sort(sortTodo); selId=(t[0]||vis[0]||{}).id||null; }
   const todo=CASES.filter(c=>bucket(c)==="todo"), fix=todo.filter(c=>GROUPS[0].sts.includes(c.st)).length, n=todo.length;
   return `<div class="dash-h">
-      <div><p class="eyebrow">Sobota, 28 listopada 2026</p><h1>Dzień dobry, Anna</h1><p class="lead">${n?`${n} ${pl(n,"sprawa czeka","sprawy czekają","spraw czeka")} na Ciebie${fix?`, w tym <b>${fix} do naprawy</b>`:""}.`:"Nic na Ciebie nie czeka."}</p></div>
+      <div><p class="eyebrow">Sobota, 28 listopada 2026</p><h1>Dzień dobry, ${esc(ME.first)}</h1><p class="lead">${n?`${n} ${pl(n,"sprawa czeka","sprawy czekają","spraw czeka")} na Ciebie${fix?`, w tym <b>${fix} do naprawy</b>`:""}.`:"Nic na Ciebie nie czeka."}</p></div>
       <div class="dash-actions"><button class="btn action big" type="button" data-act="openNew" data-tour="new">+ Nowa umowa</button><a class="btn ghost sm" href="#umowy">Wszystkie umowy →</a></div>
     </div>
     <div class="ws">
@@ -1473,8 +1475,8 @@ function approve(c){
   const d=draftOf(c); if(Object.keys(vErrors(d)).length){ toast("Najpierw uzupełnij braki."); return; }
   const ch=vChanges(d), ts=stamp();
   Object.assign(c,{kind:d.kind,tpl:d.tpl,c:{...d.c},t:{...d.t},st:"zatw_demo",since:ts,changed:ts,changedWhat:"Zatwierdzono w podglądzie (nic nie wysłano)",err:null});
-  if(ch.length) c.log.push([ts,"Poprawiono przed zatwierdzeniem: "+ch.map(x=>x.l.toLowerCase()).join(", ")+" (Anna Kowal)"]);
-  c.log.push([ts,"Zatwierdzono dane w podglądzie (Anna Kowal). PDF nie powstał, nic nie trafiło do Autenti."]);
+  if(ch.length) c.log.push([ts,"Poprawiono przed zatwierdzeniem: "+ch.map(x=>x.l.toLowerCase()).join(", ")+` (${ME.name})`]);
+  c.log.push([ts,`Zatwierdzono dane w podglądzie (${ME.name}). PDF nie powstał, nic nie trafiło do Autenti.`]);
   delete VD[c.id];
   openModal("Zatwierdzono w podglądzie",`<p class="mlead"><b>Nic nie zostało wysłane.</b> Integracja z Autenti jeszcze nie działa, więc PDF nie powstał i nikt nie dostał wiadomości.</p>
     <div class="callout"><b>W wersji docelowej w tym momencie:</b><ol><li>zapisalibyśmy zatwierdzoną wersję danych (kto, kiedy, wersja szablonu),</li><li>powstałby PDF z tej wersji,</li><li>Autenti wysłałoby zaproszenie do podpisu: ${esc(cname(c))} oraz ${esc(OWNER.name)} (Eskander),</li><li>sprawa przeszłaby do „Oczekuje na podpisy”.</li></ol></div>
@@ -1500,7 +1502,7 @@ function caseFromNF(st,extra){
   if(!base) CASES.unshift(c);
   return c; }
 function skipForm(){ syncNF(); const e=nfErrors(); delete e.email; NF.err=e; if(Object.keys(e).length){ render(); focusFirstErr(); return; }
-  const p=person(NF.person), c=caseFromNF("weryf",{changedWhat:"Dane z kartoteki"}); c.log.push([c.since,`Utworzono sprawę z danymi z kartoteki (potwierdzone ${dFull(p.last)}) – bez formularza (Anna Kowal)`]);
+  const p=person(NF.person), c=caseFromNF("weryf",{changedWhat:"Dane z kartoteki"}); c.log.push([c.since,`Utworzono sprawę z danymi z kartoteki (potwierdzone ${dFull(p.last)}) – bez formularza (${ME.name})`]);
   NF=null; location.hash="weryfikacja-"+c.id; }
 function focusFirstErr(){ const f=$("#nForm [aria-invalid=true]"); f&&(f.scrollIntoView({block:"center"}),f.focus({preventScroll:true})); }
 document.addEventListener("submit",e=>{
@@ -1508,7 +1510,7 @@ document.addEventListener("submit",e=>{
   NF.err=nfErrors(); if(Object.keys(NF.err).length){ const y=scrollY; render(); window.scrollTo(0,y); focusFirstErr(); return; }
   const until=new Date(Date.now()+14*864e5);
   const c=caseFromNF("dane",{invUntil:isoDay(until),demoInv:true,changedWhat:"Utworzono sprawę (podgląd)"});
-  c.log.push([c.since,"Utworzono sprawę i link do formularza (Anna Kowal). Podgląd: e-mail NIE został wysłany przez system."]);
+  c.log.push([c.since,`Utworzono sprawę i link do formularza (${ME.name}). Podgląd: e-mail NIE został wysłany przez system.`]);
   // POKAZ: zapamiętaj zaproszenie w tej przeglądarce, żeby zgłoszenie z formularza (GitHub) trafiło do tej sprawy
   const arr=readLS(INV_KEY); arr.unshift({id:c.id,nr:c.nr,n:cname(c),em:c.c.email,tpl:c.kind,kind:c.kind,tplId:c.tpl,sent:c.since.slice(0,10),exp:c.invUntil,t:c.t,p:c.p}); writeLS(INV_KEY,arr.slice(0,30));
   NF=null; selId=c.id;
