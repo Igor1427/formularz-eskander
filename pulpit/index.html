@@ -39,7 +39,7 @@ a{color:var(--accent-text,var(--accent))}
 .seg button[aria-pressed="true"]{background:var(--surface);color:var(--fg);box-shadow:0 1px 2px rgba(0,0,0,.08);font-weight:600}
 .seg button:focus-visible{outline:2px solid var(--accent)}
 /* układ */
-.app{display:grid;grid-template-columns:240px minmax(0,1fr);min-height:calc(100% - 44px)}
+.app{display:grid;grid-template-columns:240px minmax(0,1fr);min-height:100%}
 aside.nav{background:var(--surface);border-right:1px solid var(--line);padding:20px 14px;display:flex;flex-direction:column;gap:18px;position:sticky;top:0;height:100vh;height:100dvh;overflow:auto}
 .brand{display:flex;align-items:center;gap:10px;padding:2px 8px}
 .logo{width:36px;height:36px;border-radius:10px;border:1.5px dashed var(--line2);display:grid;place-items:center;font-size:8.5px;color:var(--muted);text-align:center;line-height:1.05}
@@ -701,11 +701,7 @@ body[data-auth="1"] .app{grid-template-columns:minmax(0,1fr)}
 </head>
 <body>
 
-<div class="mock" role="region" aria-label="Informacja o makiecie">
-  <div><span class="dot">Pokaz</span>Dane fikcyjne. Akcje oznaczone „podgląd” niczego nie wysyłają. Formularz wysłany z linku w „Nowa umowa” trafia do tej sprawy w tej przeglądarce.</div>
-  <label style="display:inline-flex;gap:6px;align-items:center;color:var(--muted)">Stan ekranu:<select id="demoState"><option value="normal">zwykły</option><option value="empty">pusta kolejka</option><option value="error">błąd wczytania</option></select></label>
-  <div class="pv-wrap"><span style="color:var(--muted)">Kolorystyka:</span><div class="pv" id="pvSeg" role="radiogroup" aria-label="Kolorystyka pulpitu"></div></div>
-</div>
+<div hidden><div id="pvSeg"></div></div>
 
 <div class="app">
   <aside class="nav" aria-label="Menu">
@@ -775,7 +771,7 @@ const ACT={1:["#4338CA","#3730A3"],2:["#C2410C","#9A3412"],3:["#146A6E","#0F5457
   }
   const st=document.createElement("style"); st.textContent=css; document.head.appendChild(st);
 })();
-let pv="6"; try{ const x=localStorage.getItem("eskander-pulpit-kolory"); if(PV[x]) pv=x; }catch(e){}
+let pv="6"; // stała kolorystyka Mgła · Peridot
 function setPv(n,announce){
   pv=String(n); document.documentElement.dataset.pv=pv;
   try{ localStorage.setItem("eskander-pulpit-kolory",pv); }catch(e){}
