@@ -99,7 +99,51 @@ input::placeholder{color:color-mix(in srgb,var(--muted) 70%,transparent)}
 input:focus,select:focus{outline:none;border-color:var(--sel);box-shadow:0 0 0 3px color-mix(in srgb,var(--sel) 25%,transparent)}
 input[readonly]{background:var(--accent-soft);color:var(--muted)}
 .f.bad input,.f.bad select{border-color:var(--err)}
+.q.bad .opt-card{border-color:var(--err)}
 .hint{margin:0;color:var(--muted);font-size:12.5px}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.fdesc{margin:0;color:var(--muted);font-size:12.5px;line-height:1.45}
+.fdesc .fex{font-style:italic}
+.fmore{font-size:12.5px;color:var(--muted)}
+.fmore summary{cursor:pointer;color:var(--accent);font-weight:600;width:max-content}
+.fmore p{margin:4px 0 0}
+.ask,.why{font:inherit;font-size:12.5px;font-weight:600;background:none;border:0;padding:0;color:var(--accent);cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+.ask:focus-visible,.why:focus-visible{outline:2px solid var(--sel);outline-offset:2px;border-radius:4px}
+.ask{justify-self:start;text-align:left;width:max-content}
+.why{display:none;justify-self:start;width:max-content}
+@media (min-width:701px){ body.chat-open{padding-right:400px} }
+.f.bad .why,.q.bad .why{display:inline-block}
+.okm{margin:0;color:#1F6B45;font-size:12.5px;font-weight:600}
+.okm:empty{display:none}
+.helpbtn{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:60;display:inline-flex;gap:8px;align-items:center;font:inherit;font-weight:600;padding:12px 18px;border-radius:999px;border:0;background:var(--accent);color:var(--accent-fg);box-shadow:0 6px 20px rgba(0,0,0,.18);cursor:pointer}
+.helpbtn:focus-visible{outline:3px solid var(--sel);outline-offset:2px}
+.chat{position:fixed;top:0;right:0;bottom:0;width:min(400px,100%);z-index:70;background:var(--surface);border-left:1px solid var(--line);box-shadow:-8px 0 30px rgba(0,0,0,.08);display:flex;flex-direction:column}
+.chat[hidden]{display:none}
+.chat-h{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.chat-h h2{margin:0;font-size:17px}
+.chat-h p{margin:2px 0 0;font-size:12px;color:var(--muted)}
+.chat-back{display:none}
+.chat-x{font:inherit;font-size:22px;line-height:1;background:none;border:0;cursor:pointer;color:var(--muted);padding:2px 6px}
+.chat-log{flex:1;overflow:auto;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:88%;padding:9px 12px;border-radius:14px;font-size:14px;line-height:1.45;white-space:pre-line}
+.msg.u{align-self:flex-end;background:var(--accent);color:var(--accent-fg);border-bottom-right-radius:4px}
+.msg.b{align-self:flex-start;background:var(--bg);border-bottom-left-radius:4px}
+.msg.sys{align-self:stretch;max-width:none;background:var(--warn-soft);color:var(--warn);font-size:13px}
+.msg .btn{margin-top:8px}
+.chat-sug{display:flex;flex-wrap:wrap;gap:6px;padding:0 16px 10px}
+.chat-sug button{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 12px;cursor:pointer}
+.chat-f{display:flex;gap:8px;padding:12px 16px;border-top:1px solid var(--line)}
+.chat-f input{flex:1;min-width:0}
+.chat-n{padding:0 16px 10px;margin:0;font-size:12px;color:var(--muted)}
+.chat-ctx{padding:8px 16px 0;margin:0;font-size:12.5px;color:var(--muted)}
+.demo-t{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;background:var(--warn-soft);color:var(--warn);border-radius:6px;padding:1px 6px;margin-left:4px;vertical-align:1px}
+@media (max-width:700px){
+  .chat{width:100%;border-left:0}
+  .chat-back{display:inline-flex}
+  .chat-x{display:none}
+  body.chat-open{overflow:hidden}
+  body.chat-open .helpbtn{display:none}
+}
 .err{margin:0;color:var(--err);font-size:12.5px;font-weight:600}
 .err:empty{display:none}
 .hsec{grid-column:1/-1;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:12px;padding-top:16px;border-top:1px solid var(--line)}
@@ -267,7 +311,7 @@ details.rodo summary{cursor:pointer;color:var(--accent)}
       <div id="view"></div>
     </main>
   </div>
-  <p class="foot"><b>Wersja pokazowa: dane nie są sprawdzane, możesz wpisać cokolwiek.</b> Połączenie szyfrowane. Wersja robocza zapisuje się w tej przeglądarce, możesz wrócić później. Po wysłaniu zgłoszenia jest z niej usuwana.</p>
+  <p class="foot"><b>Wersja testowa: używaj wyłącznie danych fikcyjnych.</b> Czat pomocy działa w trybie podglądu (bez modelu AI). Połączenie szyfrowane. Wersja robocza zapisuje się w tej przeglądarce, możesz wrócić później. Po wysłaniu zgłoszenia jest z niej usuwana.</p>
 </div>
 
 <script>
@@ -372,16 +416,21 @@ function peselInfo(p){
 }
 function age(iso){ if(!iso) return null; const b=new Date(iso), n=new Date(); let a=n.getFullYear()-b.getFullYear(); if(n.getMonth()<b.getMonth()||(n.getMonth()===b.getMonth()&&n.getDate()<b.getDate())) a--; return a; }
 const V={
-  pesel:v=>peselInfo(v.replace(/\s/g,""))?"":"Numer PESEL jest niepoprawny. Sprawdź, czy ma 11 cyfr i nie ma literówki.",
-  nip:v=>{const n=v.replace(/[\s-]/g,""); if(!/^\d{10}$/.test(n)) return "NIP ma 10 cyfr."; const w=[6,5,7,2,3,4,5,6,7]; let s=0; for(let i=0;i<9;i++) s+=w[i]*+n[i]; return s%11===+n[9]?"":"NIP jest niepoprawny (błędna cyfra kontrolna).";},
-  kod:v=>/^\d{2}-\d{3}$/.test(v.trim())?"":"Wpisz kod w formacie 00-000.",
-  email:v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim())?"":"Ten adres e-mail wygląda na niepełny.",
-  tel:v=>v.replace(/[\s()+-]/g,"").length>=9?"":"Numer telefonu jest za krótki.",
-  iban:v=>{let s=v.replace(/\s/g,"").toUpperCase(); if(/^\d{26}$/.test(s)) s="PL"+s; if(!/^[A-Z]{2}\d{2}[A-Z0-9]{10,30}$/.test(s)) return "Numer konta powinien mieć 26 cyfr.";
+  pesel:v=>{ const p=v.replace(/\s/g,""); if(!/^\d*$/.test(p)) return "PESEL to same cyfry."; if(p.length!==11) return `PESEL ma 11 cyfr, a ten ma ${p.length}. Sprawdź, czy żadnej nie brakuje.`; return peselInfo(p)?"":"Ten PESEL ma błędną cyfrę kontrolną. Sprawdź, czy nie zamieniłeś dwóch cyfr."; },
+  nip:v=>{const n=v.replace(/[\s-]/g,""); if(!/^\d{10}$/.test(n)) return "NIP ma 10 cyfr. Sprawdź cyfry."; const w=[6,5,7,2,3,4,5,6,7]; let s=0; for(let i=0;i<9;i++) s+=w[i]*+n[i]; return s%11===+n[9]?"":"NIP jest niepoprawny. Sprawdź cyfry.";},
+  kod:v=>/^\d{2}-\d{3}$/.test(v.trim())?"":"Kod pocztowy wpisz jako 00-000, np. 31-147.",
+  email:v=>!v.includes("@")?"W adresie brakuje znaku @. Wpisz pełny adres, np. jan@poczta.pl.":/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim())?"":"Adres e-mail jest niepełny. Wpisz go w formacie jan@poczta.pl.",
+  tel:v=>{ const n=v.replace(/\D/g,""); if(v.trim().startsWith("+")) return n.length>=10?"":"Numer ma za mało cyfr. Wpisz numer z kierunkowym, np. +48 600 100 200."; return n.length===9?"":n.length<9?"Numer ma za mało cyfr. Wpisz 9 cyfr, np. 600 100 200.":"Numer ma za dużo cyfr. Wpisz 9 cyfr, np. 600 100 200."; },
+  iban:v=>{let s=v.replace(/\s/g,"").toUpperCase(); if(/^\d+$/.test(s)&&s.length!==26) return `Numer rachunku ma 26 cyfr, a ten ma ${s.length}. Skopiuj go z aplikacji banku.`; if(/^\d{26}$/.test(s)) s="PL"+s; if(!/^[A-Z]{2}\d{2}[A-Z0-9]{10,30}$/.test(s)) return "Numer rachunku to 26 cyfr. Skopiuj go z aplikacji banku.";
     const r=(s.slice(4)+s.slice(0,4)).replace(/[A-Z]/g,c=>c.charCodeAt(0)-55); let m=0; for(const ch of r) m=(m*10+ +ch)%97;
-    return m===1?"":"Numer konta jest niepoprawny. Sprawdź cyfry.";},
-  rok:v=>/^20\d{2}$/.test(v)?"":"Wpisz rok, np. 2026."
+    return m===1?"":"Numer rachunku ma błąd w cyfrach. Skopiuj go z aplikacji banku.";},
+  rok:v=>/^20\d{2}$/.test(v)?"":"Wpisz rok, np. 2026.",
+  imie:v=>/^[\p{L}][\p{L} '’-]{0,59}$/u.test(v.trim())?"":"Wpisz imię literami, bez cyfr i znaków specjalnych.",
+  nazw:v=>/^[\p{L}][\p{L} '’-]{0,59}$/u.test(v.trim())?"":"Wpisz nazwisko literami, bez cyfr i znaków specjalnych.",
+  dataur:v=>{ const t=new Date(v); if(isNaN(t)) return "Wpisz datę urodzenia."; return t>new Date()?"Ta data jest w przyszłości. Wpisz datę urodzenia.":""; },
+  dok:v=>{ const x=v.replace(/\s/g,"").toUpperCase(); return /^[A-Z]{3}\d{6}$/.test(x)||/^[A-Z]{2}\d{7}$/.test(x)?"":"Numer dowodu to 3 litery i 6 cyfr, np. ABC123456."; },
 };
+const OBYW=["polskie","ukraińskie","białoruskie","gruzińskie","mołdawskie","rosyjskie","niemieckie","czeskie","słowackie","litewskie","indyjskie","wietnamskie","inne"];
 const fmtIban=v=>{let s=String(v||"").replace(/\s/g,"").toUpperCase(); if(s.startsWith("PL")) s=s.slice(2); return [s.slice(0,2),...(s.slice(2).match(/.{1,4}/g)||[])].filter(Boolean).join(" ");};
 
 /* ---------- definicja pól ---------- */
@@ -395,13 +444,13 @@ function addr(p,show){
   return [
     F(p+"woj","Województwo",{type:"select",options:WOJ,span:2,show}),
     F(p+"powiat","Powiat",{type:"combo",src:"powiat",pref:p,span:2,ph:"Zacznij pisać…",show}),
-    F(p+"gmina","Gmina",{type:"combo",src:"gmina",pref:p,span:2,ph:"Zacznij pisać…",show}),
-    F(p+"ulica","Ulica",{span:4,req:false,hint:"Zostaw puste, jeśli miejscowość nie ma ulic.",show}),
-    F(p+"nr_domu","Nr domu",{span:1,show}),
+    F(p+"gmina","Gmina",{type:"combo",src:"gmina",pref:p,span:2,ph:"Zacznij pisać…",listMsg:"Ta gmina nie leży w wybranym powiecie. Wybierz ją z listy jeszcze raz.",show}),
+    F(p+"ulica","Ulica",{span:4,req:false,show}),
+    F(p+"nr_domu","Nr domu",{span:1,reqMsg:"Wpisz numer domu.",show}),
     F(p+"nr_m","Nr mieszk.",{span:1,req:false,ph:"opcjonalnie",show}),
     F(p+"miejscowosc","Miejscowość",{span:2,show}),
     F(p+"kod","Kod pocztowy",{span:2,v:V.kod,ph:"00-000",mono:true,show}),
-    F(p+"poczta","Poczta",{span:2,req:false,hint:"Jeśli inna niż miejscowość.",show}),
+    F(p+"poczta","Poczta",{span:2,req:false,show}),
   ];
 }
 const YN=[{v:"tak",l:"Tak"},{v:"nie",l:"Nie"}];
@@ -410,22 +459,22 @@ const STEPS=[
  {id:"rodzaj",title:"Rodzaj umowy",custom:true},
  {id:"osoba",title:"Dane osobowe",lead:"Wpisz dane tak, jak w dowodzie osobistym.",fields:[
    H("Imiona i nazwisko"),
-   F("nazwisko","Nazwisko",{span:2}),
-   F("imie1","Pierwsze imię",{span:2}),
-   F("imie2","Drugie imię",{span:2,req:false}),
-   F("nazw_rod","Nazwisko rodowe",{span:2,req:false,hint:"Jeśli inne niż obecne."}),
-   F("imie_ojca","Imię ojca",{span:2}),
-   F("imie_matki","Imię matki",{span:2}),
+   F("nazwisko","Nazwisko",{span:2,v:V.nazw}),
+   F("imie1","Pierwsze imię",{span:2,v:V.imie}),
+   F("imie2","Drugie imię",{span:2,req:false,v:V.imie}),
+   F("nazw_rod","Nazwisko rodowe",{span:2,req:false,v:V.nazw}),
+   F("imie_ojca","Imię ojca",{span:2,v:V.imie}),
+   F("imie_matki","Imię matki",{span:2,v:V.imie}),
    H("Urodzenie i obywatelstwo"),
    F("pesel","PESEL",{mono:true,v:V.pesel,ph:"11 cyfr",inputmode:"numeric",max:11}),
-   F("data_ur","Data urodzenia",{type:"date",span:3,hint:"Uzupełni się z numeru PESEL."}),
+   F("data_ur","Data urodzenia",{type:"date",span:3,v:V.dataur}),
    F("miejsce_ur","Miejsce urodzenia",{span:3}),
-   F("obyw","Obywatelstwo",{span:3}),
-   F("karta","Nr karty stałego pobytu",{span:3,show:()=>(d.obyw||"").trim().toLowerCase().replace(/[^a-ząćęłńóśźż]/g,"")!=="polskie"&&(d.obyw||"").trim()!=="",hint:"Dotyczy obcokrajowców."}),
-   F("nip","NIP",{span:3,req:false,mono:true,v:V.nip,hint:"Tylko jeśli masz NIP, np. prowadzisz działalność."}),
+   F("obyw","Obywatelstwo",{type:"select",options:OBYW,span:3,reqMsg:"Wybierz obywatelstwo z listy."}),
+   F("karta","Nr karty stałego pobytu",{span:3,show:()=>(d.obyw||"").trim().toLowerCase().replace(/[^a-ząćęłńóśźż]/g,"")!=="polskie"&&(d.obyw||"").trim()!==""}),
+   F("nip","NIP",{span:3,req:false,mono:true,v:V.nip}),
    H("Kontakt"),
-   F("email","E-mail",{type:"email",v:V.email,hint:"Wyślemy tu kopię zgłoszenia w PDF."}),
-   F("tel","Telefon",{type:"tel",v:V.tel,req:false}),
+   F("email","E-mail",{type:"email",v:V.email}),
+   F("tel","Telefon",{type:"tel",v:V.tel}),
  ]},
  {id:"adres",title:"Adres",fields:[
    H("Adres zamieszkania"),
@@ -435,9 +484,9 @@ const STEPS=[
    ...addr("k_",()=>!!d.inny_koresp),
  ]},
  {id:"podatki",title:"Urząd, NFZ i konto",fields:[
-   F("us","Urząd skarbowy",{type:"combo",src:"us",pref:"",span:6,ph:"Wpisz nazwę miasta, np. Kraków",hint:"Właściwy dla adresu zamieszkania. Na górze listy pokazujemy urzędy pasujące do Twojego adresu."}),
+   F("us","Urząd skarbowy",{type:"combo",src:"us",pref:"",span:6,ph:"Wpisz nazwę miasta, np. Kraków",listMsg:"Wybierz urząd z listy. Jeśli nie wiesz, który, zapytaj w czacie.",reqMsg:"Wybierz urząd z listy. Jeśli nie wiesz, który, zapytaj w czacie."}),
    F("nfz","Oddział Narodowego Funduszu Zdrowia",{type:"select",options:NFZ,span:6,hint:"Podpowiadamy na podstawie województwa. Zmień, jeśli jest inaczej."}),
-   F("iban","Numer rachunku bankowego",{span:6,mono:true,v:V.iban,ph:"00 0000 0000 0000 0000 0000 0000",inputmode:"numeric",hint:"Wpisz lub wklej same cyfry. Odstępy dodadzą się same. Na ten rachunek trafi wynagrodzenie."}),
+   F("iban","Numer rachunku bankowego",{span:6,mono:true,v:V.iban,ph:"00 0000 0000 0000 0000 0000 0000",inputmode:"numeric"}),
    F("zatr_zam","Czy jesteś jednocześnie zatrudniony/a na umowę o pracę w firmie Eskander?",{type:"radio",options:YN,row:true,span:6,show:()=>!Z(),tag:"propozycja",hint:"Jeśli tak, umowa o dzieło podlega składkom ZUS jak umowa o pracę."}),
  ]},
  {id:"zus",title:"Oświadczenie ZUS",only:"zlecenie",lead:"Zaznacz wszystko, co Cię dotyczy. Jeśli nic nie pasuje, nie zaznaczaj nic.",fields:[
@@ -502,7 +551,7 @@ const STEPS=[
      {v:"tak",l:"Tak, rezygnuję z wpłat do PPK",h:"Przygotujemy deklarację o rezygnacji do podpisu."},
      {v:"nie",l:"Nie, chcę oszczędzać w PPK"}]}),
    N(`<p><b>Rezygnując, nie otrzymasz:</b></p><ol><li>wpłaty powitalnej 250 zł,</li><li>dopłat rocznych 240 zł,</li><li>wpłat podstawowych od podmiotu zatrudniającego w wysokości 1,5% wynagrodzenia.</li></ol>`,{cls:"warn",show:()=>d.ppk==="tak"&&!(d.ubezp==="nie"||d.ubezp==="dobr_nie")}),
-   F("dokument","Seria i numer dowodu osobistego lub paszportu",{span:3,mono:true,show:()=>d.ppk==="tak"&&!(d.ubezp==="nie"||d.ubezp==="dobr_nie"),hint:"Wymagane w deklaracji PPK."}),
+   F("dokument","Seria i numer dowodu osobistego lub paszportu",{span:3,mono:true,v:V.dok,show:()=>d.ppk==="tak"&&!(d.ubezp==="nie"||d.ubezp==="dobr_nie")}),
    F("ppk_ok","Oświadczam, że rezygnuję z wpłat do PPK i znam konsekwencje złożenia deklaracji",{type:"check",span:6,show:()=>d.ppk==="tak"&&!(d.ubezp==="nie"||d.ubezp==="dobr_nie")}),
  ]},
  {id:"podpis",title:"Sprawdź i podpisz",lead:"Sprawdź dane. Jeśli coś się nie zgadza, kliknij „Popraw” przy danej sekcji.",fields:[
@@ -516,6 +565,46 @@ const STEPS=[
    {type:"sig",id:"podpis",label:"Podpis"},
  ]},
 ];
+const CONTACT={who:"Anna Kowal (Dział Kadr, przykład)",mail:"kadry@eskander.example",tel:"12 000 00 00",h:"pon.–pt. 9:00–15:00"};
+const MOWIE="W dowodzie osobistym (pierwsza strona) albo w aplikacji mObywatel.";
+const HELP={
+  nazwisko:{d:"Tak jak w dowodzie osobistym lub paszporcie. Nazwisko dwuczłonowe wpisz z łącznikiem.",ex:"Nowak-Kowalska",w:MOWIE,k:["nazwisk"]},
+  imie1:{d:"Pierwsze imię, tak jak w dowodzie.",ex:"Anna",w:MOWIE,k:["pierwsze imi","imię","imie"]},
+  imie2:{d:"Drugie imię, jeśli je masz.",ex:"Maria",w:MOWIE,k:["drugie imi"]},
+  nazw_rod:{d:"Nazwisko z chwili urodzenia, jeśli jest inne niż obecne.",ex:"Zielińska",w:"W akcie urodzenia albo w odpisie aktu małżeństwa.",k:["rodow"]},
+  imie_ojca:{d:"Potrzebne do zgłoszenia w ZUS.",ex:"Jan",w:"W skróconym akcie urodzenia. W nowych dowodach tych danych nie ma.",k:["ojca"]},
+  imie_matki:{d:"Potrzebne do zgłoszenia w ZUS.",ex:"Ewa",w:"W skróconym akcie urodzenia. W nowych dowodach tych danych nie ma.",k:["matki"]},
+  pesel:{d:"11 cyfr. Z numeru wyliczymy datę urodzenia.",ex:"92061509875",w:"W dowodzie osobistym albo w aplikacji mObywatel.",m:"PESEL jest potrzebny do zgłoszenia w ZUS i do rozliczenia podatku. Sprawdzamy tylko, czy numer ma poprawny format, a nie czy jest w rejestrze.",k:["pesel"]},
+  data_ur:{d:"Uzupełni się sama z numeru PESEL. Wpisz ją ręcznie tylko, jeśli nie masz PESEL.",ex:"15.02.2003",w:MOWIE,k:["urodzeni","data ur"]},
+  miejsce_ur:{d:"Miejscowość, w której się urodziłeś/urodziłaś.",ex:"Kraków",w:MOWIE,k:["miejsce ur"]},
+  obyw:{d:"Wybierz z listy. Osoby bez obywatelstwa polskiego podają też numer karty pobytu.",ex:"polskie",k:["obywatel"]},
+  karta:{d:"Numer karty stałego pobytu albo karty pobytu.",ex:"RP1234567",w:"Na przedniej stronie karty pobytu.",k:["karta","pobyt"]},
+  nip:{d:"Tylko jeśli masz NIP, np. prowadzisz działalność. Osoby bez działalności posługują się numerem PESEL.",ex:"123-456-32-18",w:"W CEIDG albo na dokumentach firmy.",k:["nip"]},
+  email:{d:"Na ten adres przyjdzie umowa do podpisu.",ex:"jan.nowak@poczta.pl",k:["e-mail","mail","adres e"]},
+  tel:{d:"Na ten numer przyjdzie kod SMS do podpisania umowy.",ex:"600 100 200",k:["telefon","sms","komórk"]},
+  woj:{d:"Województwo adresu zamieszkania.",ex:"małopolskie",k:["wojew"]},
+  powiat:{d:"Wybierz z listy. Lista zawęża się, gdy piszesz.",ex:"Kraków",w:"W miastach na prawach powiatu (np. Kraków) powiat ma nazwę miasta.",k:["powiat"]},
+  gmina:{d:"Wybierz z listy gmin z wybranego powiatu.",ex:"Kraków",w:"Jeśli nie wiesz, sprawdź na stronie urzędu miasta albo w mObywatel przy adresie zameldowania.",m:"Gmina musi leżeć w wybranym powiecie. W mieście na prawach powiatu powiat i gmina mają tę samą nazwę.",k:["gmin"]},
+  ulica:{d:"Zostaw puste, jeśli miejscowość nie ma ulic.",ex:"Długa",k:["ulic"]},
+  nr_domu:{d:"Numer budynku.",ex:"12",k:["numer domu","nr domu"]},
+  nr_m:{d:"Jeśli mieszkasz w bloku lub kamienicy.",ex:"4",k:["mieszkani"]},
+  miejscowosc:{d:"Miasto lub wieś.",ex:"Kraków",k:["miejscowo"]},
+  kod:{d:"Format 00-000.",ex:"31-147",w:"Na kopercie z Twoim adresem albo w wyszukiwarce kodów Poczty Polskiej.",k:["kod poczt","kod"]},
+  poczta:{d:"Jeśli poczta ma inną nazwę niż miejscowość.",ex:"Wieliczka",k:["poczta"]},
+  us:{d:"Urząd właściwy dla adresu zamieszkania. Wpisz nazwę miasta i wybierz z listy.",ex:"Urząd Skarbowy Kraków-Krowodrza",w:"Na ostatnim zeznaniu PIT albo w wyszukiwarce urzędów na podatki.gov.pl. Na górze listy pokazujemy urzędy pasujące do Twojego adresu.",m:"Do tego urzędu płatnik wyśle informację o Twoich dochodach (PIT-11).",k:["urząd","urzad","skarbow"]},
+  nfz:{d:"Oddział wojewódzki NFZ, zwykle w Twoim województwie. Podpowiadamy go na podstawie adresu.",ex:"Małopolski Oddział Wojewódzki NFZ",k:["nfz","fundusz"]},
+  iban:{d:"26 cyfr. Na ten rachunek przelejemy wynagrodzenie. Odstępy dodadzą się same.",ex:"61 1090 1014 0000 0712 1981 2874",w:"W aplikacji banku: szczegóły rachunku, opcja „kopiuj numer”.",m:"Sprawdzamy sumę kontrolną numeru, więc literówka zostanie wykryta. Najbezpieczniej skopiować numer z aplikacji banku.",k:["rachun","konto","iban","przelew"]},
+  zatr_zam:{d:"Zaznacz „Tak”, jeśli masz też umowę o pracę z firmą Eskander.",m:"Wtedy umowa o dzieło podlega składkom ZUS jak umowa o pracę.",k:["zatrudnion"]},
+  ubezp:{d:"Wybierz zgodnie z zaznaczonymi sytuacjami. Podpowiedź nad pytaniem pomaga wybrać odpowiedź.",m:"Ostateczną decyzję potwierdza Dział Kadr.",k:["ubezpiecz","emerytal","rentow"]},
+  chor:{d:"Dobrowolne ubezpieczenie chorobowe daje prawo do zasiłku chorobowego. Składkę potrąca się z wynagrodzenia.",k:["chorob"]},
+  q7:{d:"Zaznacz, jeśli jesteś uczniem lub studentem i nie masz jeszcze 26 lat.",w:"Status potwierdza legitymacja szkolna lub studencka.",m:"Wiek sprawdzamy z daty urodzenia z PESEL.",k:["student","uczeń","uczen","26 lat"]},
+  pit:{d:"PIT-2 to oświadczenie, dzięki któremu płatnik zmniejsza miesięczną zaliczkę na podatek.",m:"Czy go złożyć, to Twoja decyzja. W razie wątpliwości zapytaj Dział Kadr albo doradcę podatkowego.",k:["pit-2","pit 2","pit2"]},
+  ppk:{d:"PPK to oszczędzanie na emeryturę z dopłatami pracodawcy i państwa. Możesz z niego zrezygnować.",k:["ppk"]},
+  dokument:{d:"Seria i numer dowodu osobistego (3 litery i 6 cyfr) albo paszportu.",ex:"ABC123456",w:"Na przedniej stronie dowodu, w prawym górnym rogu.",k:["dowod","dowód","paszport","seria"]},
+  o_prawda:{d:"Zaznacz, aby potwierdzić, że dane są prawdziwe.",k:["oświadcz","oswiadcz"]},
+  o_rodo:{d:"Zaznacz po przeczytaniu klauzuli. Klauzulę rozwiniesz poniżej.",k:["rodo","klauzul"]},
+};
+const helpOf=id=>HELP[id]||HELP[String(id).replace(/^k_/,"")];
 const ALLQ=STEPS.flatMap(s=>(s.fields||[]).flatMap(f=>f.type==="q"?[f,...(f.sub||[])]:[f]));
 const qFor=id=>ALLQ.find(f=>f.type==="q"&&f.sub&&f.sub.some(s=>s.id===id));
 const visible=f=>{ const q=qFor(f.id); if(q&&!d[q.id]) return false; return !f.show||!!f.show(); };
@@ -531,7 +620,12 @@ if(window.claude?.hot){ try{ window.claude.hot.snapshot?.(()=>({d,cur,maxSeen,do
 if(!d.obyw) d.obyw="polskie";
 
 /* ---------- render ---------- */
-function req(f){return f.req?'<span class="req" aria-hidden="true">*</span>':(f.span===1?'':'<span class="opt">(opcjonalnie)</span>')}
+function req(f){return f.req?'<span class="req" aria-hidden="true">*</span><span class="vh"> (wymagane)</span>':'<span class="opt">(opcjonalne)</span>'}
+function helpHTML(f){ const h=helpOf(f.id), id="f_"+f.id;
+  const desc=h?`<p class="fdesc" id="d_${f.id}">${esc(h.d)}${h.ex?` <span class="fex">Przykład: ${esc(h.ex)}</span>`:""}</p>`:f.hint?`<p class="hint" id="d_${f.id}">${esc(f.hint)}</p>`:"";
+  const more=h&&h.m?`<details class="fmore"><summary>Więcej</summary><p>${esc(h.m)}</p></details>`:"";
+  return desc+more+`<button type="button" class="ask" data-ask="${f.id}">Zapytaj o to pole</button>`; }
+const errHTML=f=>`<p class="err" id="e_${f.id}" role="status"></p><button type="button" class="why" data-why="${f.id}">Dlaczego ten błąd?</button>`;
 function fieldHTML(f){
   const vis=visible(f)?"":" hidden";
   if(f.type==="h") return `<div class="hsec"${f.show&&!f.show()?" hidden":""}><h3>${esc(f.label)}</h3>${f.poz?`<span class="poz">${esc(f.poz)}</span>`:""}</div>`;
@@ -544,15 +638,15 @@ function fieldHTML(f){
     <p class="hint">Podpis zostanie wstawiony do oświadczenia${Z()?", PIT-2 i deklaracji PPK":""}.</p><p class="err" id="e_podpis"></p></div>`;
   if(f.type==="q"){
     const sub=(f.sub||[]).map(fieldHTML).join("");
-    return `<div class="q s6" data-f="${f.id}"><label class="opt-card"><input type="checkbox" data-id="${f.id}" ${d[f.id]?"checked":""}><span class="t">${esc(f.label)}</span></label>${sub?`<div class="sub"${d[f.id]?"":" hidden"} data-sub="${f.id}">${sub}</div>`:""}</div>`;
+    return `<div class="q s6" data-f="${f.id}"><label class="opt-card"><input type="checkbox" data-id="${f.id}" ${d[f.id]?"checked":""}><span class="t">${esc(f.label)}</span></label>${helpOf(f.id)?helpHTML(f):""}<p class="err" id="e_${f.id}" role="status"></p><button type="button" class="why" data-why="${f.id}">Dlaczego ten błąd?</button>${sub?`<div class="sub"${d[f.id]?"":" hidden"} data-sub="${f.id}">${sub}</div>`:""}</div>`;
   }
   const id="f_"+f.id, val=d[f.id]??"";
   const top=`<div class="f s${f.span}" data-f="${f.id}"${vis}>`;
-  const hint=f.hint?`<p class="hint">${esc(f.hint)}</p>`:"";
-  const err=`<p class="err" id="e_${f.id}"></p>`;
+  const hint=helpHTML(f);
+  const err=errHTML(f);
   const tag=f.tag?`<span class="tag">${esc(f.tag)}</span>`:"";
   if(f.type==="check"){
-    return `${top}<label class="opt-card"><input type="checkbox" id="${id}" data-id="${f.id}" ${val?"checked":""}><span class="t">${esc(f.label)}${f.req?'<span class="req">*</span>':""}</span></label>${hint}${err}</div>`;
+    return `${top}<label class="opt-card"><input type="checkbox" id="${id}" data-id="${f.id}" ${val?"checked":""}><span class="t">${esc(f.label)}${f.req?'<span class="req" aria-hidden="true">*</span><span class="vh"> (wymagane)</span>':""}</span></label>${hint}${err}</div>`;
   }
   if(f.type==="radio"){
     const opts=f.options.map(o=>`<label class="opt-card"><input type="radio" name="${id}" data-id="${f.id}" value="${esc(o.v)}" ${val===o.v?"checked":""}><span><span class="t">${esc(o.l)}</span>${o.h?`<small>${esc(o.h)}</small>`:""}</span></label>`).join("");
@@ -571,7 +665,7 @@ function fieldHTML(f){
   }
   const ro=(f.id==="data_ur"&&!d.brak_pesel&&peselInfo(d.pesel||""))||(f.id==="pesel"&&d.brak_pesel)?" readonly":"";
   if(f.id==="pesel"){
-    return `${top}<label for="${id}">${esc(f.label)}${req(f)}</label><input type="text" id="${id}" data-id="pesel" value="${esc(d.brak_pesel?"":val)}" class="mono" placeholder="${d.brak_pesel?"brak numeru PESEL":"11 cyfr"}" inputmode="numeric" maxlength="11" autocomplete="off"${ro}><label class="inl"><input type="checkbox" id="f_brak_pesel" data-id="brak_pesel" ${d.brak_pesel?"checked":""}> Nie mam numeru PESEL</label>${err}</div>`;
+    return `${top}<label for="${id}">${esc(f.label)}${req(f)}</label><input type="text" id="${id}" data-id="pesel" value="${esc(d.brak_pesel?"":val)}" class="mono" placeholder="${d.brak_pesel?"brak numeru PESEL":"11 cyfr"}" inputmode="numeric" maxlength="11" autocomplete="off"${ro}><label class="inl"><input type="checkbox" id="f_brak_pesel" data-id="brak_pesel" ${d.brak_pesel?"checked":""}> Nie mam numeru PESEL</label><p class="okm" id="ok_pesel" role="status">${!d.brak_pesel&&peselInfo(String(val))?"PESEL ma poprawny format":""}</p>${hint}${err}</div>`;
   }
   const t=f.type==="number"?"text":f.type;
   return `${top}<label for="${id}">${esc(f.label)}${req(f)}${tag}</label><input type="${t}" id="${id}" data-id="${f.id}" value="${esc(val)}"${f.mono?' class="mono"':""}${f.ph?` placeholder="${esc(f.ph)}"`:""}${f.list?` list="${f.list}"`:""}${f.type==="number"||f.inputmode?' inputmode="numeric"':""}${f.max?` maxlength="${f.max}"`:""}${ro} autocomplete="off">${hint}${err}</div>`;
@@ -638,17 +732,17 @@ function updSugg(){
 }
 
 /* ---------- walidacja ---------- */
-function setErr(id,msg){ const e=document.getElementById("e_"+id); if(e) e.textContent=msg||""; const w=document.querySelector(`[data-f="${id}"]`); if(w) w.classList.toggle("bad",!!msg); }
+function setErr(id,msg){ const e=document.getElementById("e_"+id); if(e) e.textContent=msg||""; const w=document.querySelector(`[data-f="${id}"]`); if(w){ w.classList.toggle("bad",!!msg); const i=w.querySelector("input:not([type=radio]):not([type=checkbox]),select"); if(i){ msg?i.setAttribute("aria-invalid","true"):i.removeAttribute("aria-invalid"); i.setAttribute("aria-describedby",[document.getElementById("d_"+id)?"d_"+id:"","e_"+id].filter(Boolean).join(" ")); } } }
 function checkField(f){
   if(f.id==="pesel"&&d.brak_pesel) return "";
   if(!f.id||["h","note","sugg","summary","rodo","q"].includes(f.type)) return "";
   if(!visible(f)) return "";
   const v=d[f.id];
   if(f.type==="sig") return d.podpis?"":"Złóż podpis w ramce powyżej.";
-  if(f.type==="check") return f.req&&!v?"To pole jest wymagane.":"";
+  if(f.type==="check") return f.req&&!v?(/^o_/.test(f.id)||f.id==="ppk_ok"?"Zaznacz to oświadczenie, aby wysłać formularz.":"To pole jest wymagane."):"";
   const empty=v===undefined||v===null||String(v).trim()==="";
-  if(empty) return f.req?(f.type==="radio"||f.type==="select"?"Wybierz jedną z opcji.":"Uzupełnij to pole."):"";
-  if(f.type==="combo"){ const vals=comboValues(f); if(vals&&!vals.includes(v)) return "Wybierz pozycję z listy."; }
+  if(empty) return f.req?(f.reqMsg||(f.type==="radio"||f.type==="select"?"Wybierz jedną z opcji.":f.type==="combo"?"Wybierz pozycję z listy.":"Uzupełnij to pole.")):"";
+  if(f.type==="combo"){ const vals=comboValues(f); if(vals&&!vals.includes(v)) return f.listMsg||"Wybierz pozycję z listy."; }
   return f.v?f.v(String(v)):"";
 }
 function stepFields(s){ return (s.fields||[]).flatMap(f=>f.type==="q"?(f.sub||[]):[f]); }
@@ -657,7 +751,7 @@ function validateStep(s){
   if(skipVal){ stepFields(s).forEach(f=>f.id&&setErr(f.id,"")); return true; }
   let first=null;
   for(const f of stepFields(s)){ const m=checkField(f); if(f.id) setErr(f.id,m); if(m&&!first) first=f; }
-  if(s.id==="zus"&&d.q7){ const a=age(d.data_ur); if(a!==null&&a>=26){ first=first||{id:"q7"}; } }
+  if(s.id==="zus"){ const a=age(d.data_ur); const bad=d.q7&&a!==null&&a>=26; setErr("q7",bad?`Zaznaczyłeś status studenta do 26 lat, a z PESEL wynika ${a} ${a%10>=2&&a%10<=4&&(a%100<12||a%100>14)?"lata":"lat"}. Sprawdź odpowiedź.`:""); if(bad) first=first||{id:"q7"}; }
   if(s.id==="pit2"&&d.pit==="tak"){
     const any=["c6","c7","g_powrot","g_4plus","g_senior","g15","h16_m","h16_k","h17_m","h17_k","i18","i19","j20","j21"].some(k=>d[k]);
     if(!any){ setErr("pit","Zaznacz przynajmniej jedną opcję poniżej albo wybierz „Nie składam”."); first=first||{id:"pit"}; }
@@ -914,7 +1008,7 @@ function onInput(e){
     ["powiat","gmina"].forEach(k=>{ const i=document.getElementById("f_"+p+k); if(i) i.value=""; setErr(p+k,""); });
     if(!p) d.nfz=NFZ[WOJ.indexOf(el.value)]||d.nfz;
   }
-  if(id==="pesel"){ const v=el.value.replace(/\D/g,""); if(v!==el.value) el.value=v; d.pesel=v; const pi=peselInfo(v); const du=$("#f_data_ur"); if(pi&&du){ d.data_ur=pi.iso; du.value=pi.iso; du.readOnly=true; setErr("data_ur",""); } else if(du){ du.readOnly=false; } }
+  if(id==="pesel"){ const v=el.value.replace(/\D/g,""); if(v!==el.value) el.value=v; d.pesel=v; const pi=peselInfo(v); const okp=$("#ok_pesel"); if(okp) okp.textContent=pi?"PESEL ma poprawny format":""; const du=$("#f_data_ur"); if(pi&&du){ d.data_ur=pi.iso; du.value=pi.iso; du.readOnly=true; setErr("data_ur",""); } else if(du){ du.readOnly=false; } }
   if(id==="brak_pesel"){ const du=$("#f_data_ur"); if(du) du.readOnly=false; const pi=$("#f_pesel"); if(pi){ pi.readOnly=d.brak_pesel; pi.placeholder=d.brak_pesel?"brak numeru PESEL":"11 cyfr"; if(d.brak_pesel){ pi.value=""; d.pesel=""; } } setErr("pesel",""); }
   if(id==="kod"){ const v=el.value.replace(/[^\d]/g,""); if(v.length>=3&&!el.value.includes("-")){ el.value=v.slice(0,2)+"-"+v.slice(2,5); d.kod=el.value; } }
   if(id==="pit"&&el.value==="nie") setErr("pit","");
@@ -1008,11 +1102,70 @@ const SAMPLE={obyw:"polskie",nazwisko:"Kowalska",imie1:"Anna",imie2:"Maria",nazw
   us:"Urząd Skarbowy Kraków-Krowodrza",nfz:NFZ[5],iban:"61109010140000071219812874"};
 $("#demoZ").addEventListener("click",()=>{ d={_inv:d._inv,...SAMPLE,rodzaj:"zlecenie",q7:true,ubezp:"nie",pit:"tak",c6:"12",o_prawda:true,o_zmiany:true,o_upow:true,o_rodo:true,podpis:drawSample()}; done=null; cur=stepsActive().length-1; maxSeen=cur; save(); render(); window.scrollTo({top:0}); });
 $("#demoD").addEventListener("click",()=>{ d={_inv:d._inv,...SAMPLE,rodzaj:"dzielo",zatr_zam:"nie",o_prawda:true,o_zmiany:true,o_rodo:true,podpis:drawSample()}; done=null; cur=stepsActive().length-1; maxSeen=cur; save(); render(); window.scrollTo({top:0}); });
-let skipVal=true; // TRYB POKAZOWY: walidacja nie blokuje. Przed prawdziwym użyciem zmienić na false.
+let skipVal=false; // walidacja włączona; z ?test można ją wyłączyć przełącznikiem w pasku testowym
 if(TEST){ try{ const sv=localStorage.getItem("eskander-skip"); if(sv!==null) skipVal=sv==="1"; }catch(e){} }
 $("#skipVal").checked=skipVal;
 $("#skipVal").addEventListener("change",e=>{ skipVal=e.target.checked; try{localStorage.setItem("eskander-skip",skipVal?"1":"0")}catch(_){} });
 $("#vsw").addEventListener("click",e=>{ const b=e.target.closest("[data-variant]"); if(b){ setVariant(b.dataset.variant,true); } });
+/* ---------- CZAT POMOCY – podgląd w przeglądarce ----------
+   W wersji docelowej pytanie (po odfiltrowaniu danych osobowych) trafi na serwer, a model AI odpowie wyłącznie
+   na podstawie opisów pól i materiałów projektu. Wartości wpisane w formularzu nie są wysyłane. */
+const CHAT_MAX=30; let chatN=0, chatField=null, chatOpen=false, chatLog=[];
+const PII=[/\b(?:PL)?\d{2}(?:[ -]?\d{4}){6}\b/gi,/\b\d{11}\b/g,/[^\s@]+@[^\s@]+\.[^\s@]{2,}/g,/\b[A-Z]{3}[ ]?\d{6}\b/gi,/(?:\+48[ ]?)?\b\d{3}[ -]?\d{3}[ -]?\d{3}\b/g];
+function scrub(t){ let hid=false; PII.forEach(r=>{ t=t.replace(r,()=>{ hid=true; return "[ukryto]"; }); }); return {t,hid}; }
+const fieldById=id=>ALLQ.find(f=>f.id===id);
+const fieldLabel=id=>{ const f=fieldById(id); return f?f.label.replace(/\s*\(.*\)$/,""):id; };
+function findField(q){ const l=q.toLowerCase(); let best=null, bl=0;
+  for(const [id,h] of Object.entries(HELP)) for(const k of h.k||[]) if(l.includes(k)&&k.length>bl){ best=id; bl=k.length; }
+  return best; }
+const contactTxt=()=>`Nie mam pewnej odpowiedzi na to pytanie. Napisz do ${CONTACT.who}, ${CONTACT.mail}, albo zadzwoń ${CONTACT.tel} w godzinach ${CONTACT.h}.`;
+function botReply(q){ const l=q.toLowerCase();
+  if(/czy (mi )?(się )?opłaca|czy (powinienem|powinnam|warto|lepiej)|ile (zapłac|dostan|podatku|będzie)|jak (zapłacić mniej|uniknąć|obniżyć)|porad|interpretac|prawnik|odlicz/.test(l))
+    return {t:"Nie udzielam porad podatkowych ani prawnych. Mogę wyjaśnić, co oznacza pole i gdzie znaleźć informację. W sprawie decyzji: "+CONTACT.who+", "+CONTACT.mail+"."};
+  let id=findField(q); const generic=/to pole|tym polu|tego pola|^co oznacza|^gdzie znajd/.test(l);
+  if(!id&&generic) id=chatField&&helpOf(chatField)?chatField:null;
+  if(id){ const h=helpOf(id), lab=fieldLabel(id);
+    if(/gdzie|znajd|skąd|skad|sprawdz|sprawdzić/.test(l)) return {t:`${lab}: ${h.w||h.d}`,go:id};
+    if(/przykład|przyklad|jak wpisa|format/.test(l)&&h.ex) return {t:`${lab}: ${h.d} Przykład: ${h.ex}.`,go:id};
+    if(/dlaczego|po co|czemu/.test(l)) return {t:`${lab}: ${h.m||h.d}`,go:id};
+    return {t:`${lab}: ${h.d}${h.ex?` Przykład: ${h.ex}.`:""}${h.m?"\n"+h.m:""}`,go:id}; }
+  if(generic) return {t:"Kliknij najpierw pole w formularzu (albo „Zapytaj o to pole” pod nim), a wyjaśnię, co oznacza."};
+  if(/pogod|przepis|żart|zart|mecz|film|polityk|bitcoin|kurs walut|horoskop|piosenk/.test(l)) return {t:"Pomagam tylko w wypełnianiu tego formularza."};
+  if(/zapis|wróc|wroc|później|pozniej|przerw/.test(l)) return {t:"Wersja robocza zapisuje się w tej przeglądarce. Możesz zamknąć stronę i wrócić później tym samym linkiem."};
+  if(/ile (to )?trwa|jak długo|czas/.test(l)) return {t:"Wypełnienie zajmuje zwykle 5–8 minut. Przygotuj dowód osobisty i numer rachunku."};
+  return {t:contactTxt()}; }
+function chatHTML(){
+  return `<div class="chat-h"><div><button type="button" class="btn sm chat-back" data-chat="close">← Wróć do formularza</button><h2 id="chatT">Pomoc przy formularzu</h2><p>Odpowiadam na pytania o pola formularza. <span class="demo-t">podgląd</span> bez modelu AI – odpowiedzi z opisów pól.</p></div><button type="button" class="chat-x" data-chat="close" aria-label="Zamknij pomoc">×</button></div>
+    <p class="chat-ctx" id="chatCtx">${chatField?`Pole: <b>${esc(fieldLabel(chatField))}</b>`:"Kliknij pole w formularzu, aby zapytać o nie."}</p>
+    <div class="chat-log" id="chatLog" role="log" aria-live="polite">${chatLog.map(m=>`<div class="msg ${m.c}">${esc(m.t)}${m.go?`<br><button type="button" class="btn sm" data-goto="${m.go}">Przejdź do pola</button>`:""}</div>`).join("")||`<div class="msg b">Dzień dobry! Nie wpisuj tu swoich danych (PESEL, numeru rachunku). Zapytaj o pole, np. „Co oznacza to pole?”.</div>`}</div>
+    <div class="chat-sug">${["Co oznacza to pole?","Gdzie znajdę tę informację?"].map(x=>`<button type="button" data-sugq="${x}">${x}</button>`).join("")}</div>
+    <form class="chat-f" id="chatF"><input id="chatQ" type="text" autocomplete="off" placeholder="Napisz pytanie" aria-label="Twoje pytanie" ${chatN>=CHAT_MAX?"disabled":""}><button class="btn primary sm" type="submit" ${chatN>=CHAT_MAX?"disabled":""}>Wyślij</button></form>
+    <p class="chat-n">Wiadomości: ${chatN} z ${CHAT_MAX}</p>`; }
+function drawChat(focus){ const c=$("#chat"); c.innerHTML=chatHTML(); const lg=$("#chatLog"); lg.scrollTop=lg.scrollHeight; if(focus){ const q=$("#chatQ"); q&&!q.disabled?q.focus():$("#chat .chat-x").focus(); } }
+function openChat(id){ if(id) chatField=id; chatOpen=true; const c=$("#chat"); c.hidden=false; document.body.classList.add("chat-open"); $("#helpBtn").setAttribute("aria-expanded","true"); drawChat(true); }
+function closeChat(){ chatOpen=false; $("#chat").hidden=true; document.body.classList.remove("chat-open"); const b=$("#helpBtn"); b.setAttribute("aria-expanded","false"); const f=chatField&&document.getElementById("f_"+chatField); (f||b).focus(); }
+function ask(q){ q=String(q||"").trim(); if(!q) return; if(chatN>=CHAT_MAX) return;
+  const sc=scrub(q); chatN++; chatLog.push({c:"u",t:sc.t});
+  if(sc.hid) chatLog.push({c:"sys",t:"Nie wpisuj swoich danych w czacie. Usunęliśmy je z wiadomości, nie musisz ich podawać, żeby dostać pomoc."});
+  const r=botReply(sc.t); chatLog.push({c:"b",t:r.t,go:r.go});
+  if(chatN>=CHAT_MAX) chatLog.push({c:"sys",t:`To była ostatnia wiadomość w tej rozmowie (limit ${CHAT_MAX}). W dalszych sprawach: ${CONTACT.mail}, tel. ${CONTACT.tel}.`});
+  drawChat(true); }
+function gotoField(id){ const st=stepsActive(); const si=st.findIndex(s=>(s.fields||[]).some(f=>f.id===id||(f.sub||[]).some(x=>x.id===id))); if(si<0) return;
+  if(window.innerWidth<=700) closeChat();
+  if(si!==cur&&si<=maxSeen){ cur=si; save(); render(); }
+  const w=document.querySelector(`[data-f="${id}"]`); if(w){ w.scrollIntoView({behavior:"smooth",block:"center"}); const i=w.querySelector("input,select"); i&&i.focus({preventScroll:true}); } }
+document.body.insertAdjacentHTML("beforeend",`<button type="button" class="helpbtn" id="helpBtn" aria-controls="chat" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>Pomoc</button><aside class="chat" id="chat" role="dialog" aria-labelledby="chatT" hidden></aside>`);
+document.addEventListener("focusin",e=>{ const w=e.target.closest&&e.target.closest("#view [data-f]"); if(w){ chatField=w.dataset.f; if(chatOpen){ const c=$("#chatCtx"); if(c) c.innerHTML=`Pole: <b>${esc(fieldLabel(chatField))}</b>`; } } });
+document.addEventListener("click",e=>{ const t=e.target;
+  if(t.closest("#helpBtn")){ chatOpen?closeChat():openChat(); return; }
+  const a=t.closest("[data-ask]"); if(a){ openChat(a.dataset.ask); ask("Co oznacza to pole?"); return; }
+  const y=t.closest("[data-why]"); if(y){ const id=y.dataset.why, m=($("#e_"+id)||{}).textContent||""; openChat(id); chatN++; chatLog.push({c:"u",t:"Dlaczego ten błąd?"}); const h=helpOf(id);
+    chatLog.push({c:"b",t:`${fieldLabel(id)}: ${m}${h?"\n"+(h.m||h.d)+(h.ex?" Przykład: "+h.ex+".":""):""}`,go:id}); drawChat(true); return; }
+  const sq=t.closest("[data-sugq]"); if(sq){ ask(sq.dataset.sugq); return; }
+  const g=t.closest("[data-goto]"); if(g){ gotoField(g.dataset.goto); return; }
+  const c=t.closest("[data-chat=close]"); if(c){ closeChat(); return; } });
+document.addEventListener("submit",e=>{ if(e.target.id!=="chatF") return; e.preventDefault(); const q=$("#chatQ"); ask(q.value); });
+document.addEventListener("keydown",e=>{ if(e.key==="Escape"&&chatOpen){ const cb=document.querySelector(".lb:not([hidden])"); if(!cb) closeChat(); } });
 (function personalLink(){
   const q=new URLSearchParams(location.search); const g=k=>(q.get(k)||"").trim().slice(0,80);
   const imie=g("imie"), nazw=g("nazwisko"), em=g("email"), um=g("umowa"), nr=g("nr").replace(/[^A-Za-z0-9-]/g,"");

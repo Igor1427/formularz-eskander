@@ -697,6 +697,99 @@ body[data-auth="1"] .app{grid-template-columns:minmax(0,1fr)}
 .uact{white-space:nowrap;text-align:right}
 @media (max-width:860px){ .acc-grid{grid-template-columns:minmax(0,1fr)} .uact{text-align:left;white-space:normal} }
 @media (max-width:560px){ .auth-card{padding:22px 18px} .codes{grid-template-columns:1fr} }
+/* ===== rozbudowa: projekty, kontrahenci, pakiety, historia ===== */
+.linkbtn{background:none;border:0;padding:0;font:inherit;color:var(--action,var(--accent));text-decoration:underline;cursor:pointer}
+.linkbtn:focus-visible{outline:2px solid var(--action);outline-offset:2px;border-radius:4px}
+.demo-accs{list-style:none;margin:0 0 10px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:6px}
+.demo-accs .btn{width:100%;display:flex;flex-direction:column;align-items:flex-start;gap:1px;text-align:left;height:auto;padding:8px 10px;white-space:normal}
+.demo-accs small{color:var(--muted);font-size:12px;font-weight:400}
+.bulkbar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:10px 18px;background:var(--accent-soft);border-bottom:1px solid var(--line);font-size:14px;min-height:52px}
+.bulkbar>span:first-child{margin-right:auto}
+.bulkmv{display:inline-flex;gap:6px;align-items:center}
+.bulkmv select,.bulkbar select{max-width:220px}
+th.cchk,td.cchk{width:42px;padding-right:0}
+.rowchk,.cchk input{width:18px;height:18px;accent-color:var(--action);cursor:pointer}
+.chk{display:flex;gap:8px;align-items:flex-start;font-size:14px;line-height:1.4;cursor:pointer}
+.chk input{margin:2px 0 0;width:17px;height:17px;flex:none;accent-color:var(--action)}
+.chk.sm{font-size:13px}
+.chk small{display:block;color:var(--muted);font-size:12.5px}
+.rad{border:1px solid var(--line);border-radius:var(--rs);padding:12px 14px;display:grid;gap:10px;margin:0}
+.rad legend{font-weight:600;font-size:13.5px;padding:0 4px}
+.permgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px 16px;margin:6px 0 12px}
+.seats{display:grid;gap:6px}
+.seatbar{display:flex;gap:4px}
+.seatbar span{width:28px;height:8px;border-radius:4px;background:var(--line)}
+.seatbar span.on{background:var(--action)}
+.seatbar span.half{background:repeating-linear-gradient(135deg,var(--action) 0 3px,var(--action-soft) 3px 6px)}
+.evlist{list-style:none;margin:0;padding:0}
+.evlist li{display:grid;grid-template-columns:130px minmax(0,1fr);gap:4px 14px;padding:10px 18px;border-top:1px solid var(--line);font-size:14px}
+.evlist li:first-child{border-top:0}
+.evlist li.bad{background:var(--err-soft)}
+.evt{color:var(--muted);font-variant-numeric:tabular-nums;font-size:13px}
+.evm{overflow-wrap:anywhere}
+.evm .mono{font-size:12.5px}
+.hfil{gap:8px}
+.hfil select,.hfil input[type=date]{max-width:180px}
+.glist{list-style:none;margin:0;padding:0}
+.glist li{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:12px 18px;border-top:1px solid var(--line)}
+.glist li.arch{background:#F6F8F8;color:var(--muted)}
+.gname{flex:1 1 220px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.gname .inp{max-width:280px}
+.gorgs{display:flex;flex-wrap:wrap;gap:6px 14px}
+.gnew{display:flex;gap:8px;padding:12px 18px;border-top:1px solid var(--line)}
+.gnew .inp{flex:1;max-width:320px}
+.grow{display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.pcard{display:block;padding:18px;text-decoration:none;color:inherit;transition:border-color .15s}
+.pcard:hover{border-color:var(--line2)}
+.pcard h2{font-size:17px;margin:0 0 10px}
+.plain{margin:0;padding-left:18px}
+.trres,.trg{list-style:none;margin:8px 0 12px;padding:0;display:grid;gap:6px}
+.trres li{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:var(--rs);background:#F6F8F8}
+.trres li.r-ok{background:var(--ok-soft)}
+.trres li.r-fail{background:var(--err-soft)}
+.trres li.r-skip{background:var(--warn-soft)}
+.trres li span{display:flex;flex-direction:column;gap:2px}
+.trres small{color:var(--muted);font-size:13px}
+.trg li{padding:8px 12px;border:1px solid var(--line);border-radius:var(--rs);font-size:14px}
+.retl{display:grid;gap:8px;margin:8px 0 12px}
+.retf{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:8px;align-items:center}
+.retc{display:flex;gap:8px;align-items:flex-start;margin:6px 0 0;font-size:13.5px;color:#7A1A14}
+.banner-ret{margin-bottom:16px}
+.rov{margin:0;padding:10px 12px;border:1px dashed var(--line2);border-radius:var(--rs);background:#F8FAFA;font-size:14px}
+.fdesc{margin:2px 0 6px;font-size:13px;color:var(--muted);line-height:1.45}
+.fex{display:block;font-style:italic}
+.big-code{font-size:22px;letter-spacing:.06em;font-weight:600;padding:10px 0;user-select:all}
+.wpanel{border:1px solid var(--line);border-left:4px solid var(--warn);border-radius:var(--r);background:var(--surface);padding:14px 18px;margin-bottom:16px}
+.wpanel h2{font-size:16px;margin:0 0 4px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.wpanel ul{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:10px}
+.wpanel li{padding:10px 12px;border-radius:var(--rs);background:var(--warn-soft)}
+.wpanel li.w-dup{background:var(--info-soft)}
+.wpanel li.strong{background:var(--err-soft);border:1px solid #F1B8B3}
+.wpanel li.done{background:#F6F8F8;color:var(--muted)}
+.wpanel li p{margin:0 0 8px}
+.wbtns{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.wbtns .inp{flex:1 1 220px;min-width:0}
+.wres{display:flex;gap:6px;align-items:center;margin:0!important;font-size:13px}
+.dproj{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;color:var(--muted)}
+.dproj span+span::before{content:"·";margin-right:12px}
+.err-t{color:var(--err)!important}
+.inl{display:inline-flex;gap:6px;align-items:center}
+.nf{max-width:560px;margin:40px auto;text-align:center}
+.nf h1{font-size:22px}
+@media (max-width:860px){
+  .evlist li{grid-template-columns:1fr;gap:2px}
+  .retf{grid-template-columns:1fr}
+  .bulkbar{position:sticky;bottom:0;z-index:5;box-shadow:0 -4px 12px rgba(0,0,0,.06)}
+  .hfil select,.hfil input[type=date]{max-width:none;flex:1 1 140px}
+}
+.auth-try .demo-accs{width:100%;grid-template-columns:repeat(2,minmax(0,1fr))}
+.demo-accs .btn{background:var(--surface);border:1px solid var(--line2);color:var(--fg)}
+.demo-accs .btn:hover{border-color:var(--action)}
+.lbl .opt{font-weight:400;color:var(--muted);font-size:12.5px}
+.me-t b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.me-t small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media (max-width:420px){ .auth-try .demo-accs{grid-template-columns:1fr} }
 </style>
 </head>
 <body>
@@ -821,11 +914,19 @@ const maskPesel=p=>p?"••••••"+p.slice(6):"brak (obcokrajowiec)";
 
 /* ---------- nawigacja ---------- */
 const VIEWS=[
-  {id:"pulpit",lab:"Pulpit",ic:"home",cnt:()=>CASES.filter(c=>CS[c.st].who==="emp").length},
-  {id:"umowy",lab:"Wszystkie umowy",ic:"inbox"},
-  {id:"kartoteka",lab:"Kartoteka",ic:"people"},
-  {id:"kreator",lab:"Formularze",ic:"form",show:()=>can.builder()},
-  {id:"ustawienia",lab:"Ustawienia",ic:"gear",show:()=>can.settings()},
+  {id:"pulpit",lab:"Pulpit",ic:"home",show:()=>isEsk(),cnt:()=>CASES.filter(c=>CS[c.st]&&CS[c.st].who==="emp").length},
+  {id:"umowy",lab:"Zgłoszenia i umowy",ic:"inbox",show:()=>isEsk()},
+  {id:"przekazanie",lab:"Przekazanie do biura",ic:"truck",show:()=>isEsk(),cnt:()=>CASES.filter(c=>c.pk&&["gotowy","blad_prz","blad_ra","brak_biura"].includes(c.pk.st)).length},
+  {id:"projekty",lab:"Projekty",ic:"folder",show:()=>isEsk()},
+  {id:"kontrahenci",lab:"Kontrahenci",ic:"building",show:()=>isEsk()},
+  {id:"zgloszenia",lab:"Zgłoszenia",ic:"inbox",show:()=>isK()},
+  {id:"nowe-zgloszenie",view:"knew",lab:"Nowe zgłoszenie",ic:"plus",show:()=>isK()&&may("fill")},
+  {id:"pakiety",lab:"Pakiety",ic:"box",show:()=>isBiuro()},
+  {id:"pracownicy",lab:"Pracownicy",ic:"user",show:()=>may("staff")},
+  {id:"historia",lab:"Historia działań",ic:"hist",show:()=>may("hist")},
+  {id:"kartoteka",lab:"Kartoteka",ic:"people",show:()=>isEsk()},
+  {id:"kreator",lab:"Formularze",ic:"form",show:()=>isEsk()&&may("proj")},
+  {id:"ustawienia",lab:"Ustawienia",ic:"gear",show:()=>true},
 ];
 function current(){ return route().nav; }
 const NAV_KEY="eskander-pulpit-menu";
@@ -925,13 +1026,18 @@ const tplById=id=>TEMPLATES.find(t=>t.id===id)||TEMPLATES[0];
 const FIRMA={nazwa:"[Eskander – pełna nazwa firmy]",nip:"[NIP]",adres:"[adres siedziby]"};
 /* zalogowana osoba (w makiecie stała; w wersji docelowej z logowania) – jest też opiekunem spraw i podpisuje po stronie firmy */
 const ME={first:"Igor",name:"Igor T.",email:"igor@eskander.example",tel:"+48 600 100 200"};
-const OWNER=ME;
+const OWNER={first:"Igor",name:"Igor T.",email:"igor@eskander.example",tel:"+48 600 100 200"}; // osoba podpisująca umowy za ESKANDER
 /* status sprawy: etykieta, ikona SVG (zawsze z tekstem), ton koloru, kto ma ruch */
 const CS={
   szkic:{l:"Szkic",ic:"pen",tone:"muted",who:"emp"},
   dane:{l:"Czekamy na dane",ic:"clock",tone:"muted",who:"client"},
   wygaslo:{l:"Zaproszenie wygasło",ic:"clockx",tone:"muted",who:"emp"},
-  weryf:{l:"Do weryfikacji",ic:"doc",tone:"muted",who:"emp"},
+  weryf:{l:"Przekazany – do sprawdzenia",ic:"doc",tone:"muted",who:"emp"},
+  popr:{l:"Do poprawy",ic:"pen",tone:"muted",who:"client"},
+  zwer:{l:"Zweryfikowany",ic:"check",tone:"muted",who:"emp"},
+  ponw:{l:"Do ponownej weryfikacji",ic:"sync",tone:"warn",who:"emp"},
+  przyg:{l:"W przygotowaniu",ic:"pen",tone:"muted",who:"client"},
+  anul:{l:"Anulowane",ic:"x",tone:"muted",who:"none"},
   niepewne:{l:"Sprawdzamy stan wysyłki",ic:"sync",tone:"warn",who:"emp"},
   blad:{l:"Błąd wysyłki",ic:"alert",tone:"err",who:"emp"},
   podpisy:{l:"Oczekuje na podpisy",ic:"sign",tone:"muted",who:"signer"},
@@ -954,7 +1060,7 @@ const SICO={
   dot:'<circle cx="12" cy="12" r="4.5" fill="currentColor" stroke="none"/>',
 };
 const sico=n=>`<svg class="si" viewBox="0 0 24 24" aria-hidden="true">${SICO[CS[n]?CS[n].ic:n]||""}</svg>`;
-const PRIORITY=["blad","niepewne","odrzucona","weryf","wygaslo","szkic"];
+const PRIORITY=["blad","niepewne","odrzucona","podpisana","ponw","weryf","zwer","wygaslo","szkic"];
 const badge=st=>`<span class="st st-${CS[st].tone}">${sico(st)}${esc(CS[st].l)}</span>`;
 const mk=(o)=>({log:[],...o});
 let CASES=[
@@ -1020,13 +1126,17 @@ function nextLine(c){
     case "szkic": return "Uzupełnij warunki i wyślij formularz do klienta.";
     case "dane": return c.demoInv?`Czekamy na dane od klienta od ${dLong(c.since)}. Podgląd: e-mail z linkiem nie został wysłany przez system — przekaż link samodzielnie.`:`Czekamy na dane od klienta od ${dLong(c.since)}. Link ważny do ${dLong(c.invUntil)}.`;
     case "wygaslo": return `Link wygasł ${dLong(c.invUntil)}, klient nie przesłał danych. Wyślij nowy link.`;
-    case "weryf": return `Klient przesłał dane ${rel(c.since)}, ${hm(c.since)}. Sprawdź je przed wysłaniem do podpisu.`;
+    case "weryf": return `${c.src&&c.src.org!=="esk"?orgById(c.src.org).name+" przekazał(a)":"Klient przesłał"} dane ${rel(c.since)}, ${hm(c.since)}${c.fixed?" · poprawiono: "+c.fixed:""}. Sprawdź je przed umową.`;
+    case "popr": return `Zwrócono do poprawy ${dLong(c.since)}. Czekamy na: ${c.ret&&c.ret.to!=="osoba"?orgById(c.ret.to).name:"osobę (e-mail z linkiem)"}.`;
+    case "zwer": return `Dane zweryfikowane ${dLong(c.appr?c.appr.at:c.since)} (${c.appr?c.appr.by:"—"}). Wygeneruj umowę i wyślij ją do podpisu.`;
+    case "ponw": return "Dane zmieniły się po zatwierdzeniu. Wysłanie umowy jest zablokowane do ponownej weryfikacji.";
     case "niepewne": return "Autenti nie potwierdziło przyjęcia umowy.";
     case "blad": return "Wysyłka do Autenti nie powiodła się. Popraw dane i wyślij ponownie.";
     case "podpisy": { const pend=signers(c).filter(s=>!s.at);
       if(pend.length===2) return `Czekamy na podpisy obu stron od ${dLong(c.since)}.`;
-      return pend[0].who==="client"?`Czekamy na podpis klienta od ${dLong(c.since)}.`:`Klient już podpisał. Czekamy na Twój podpis w Autenti (od ${dLong(c.since)}).`; }
-    case "podpisana": return `Podpisana przez wszystkich ${dLong(c.since)}.`;
+      return (pend[0].who==="client"?`Czekamy na podpis klienta od ${dLong(c.since)}.`:`Klient już podpisał. Czekamy na podpis ESKANDERA w Autenti (od ${dLong(c.since)}).`)+(c.um&&c.um.sim?" Symulacja: umowa nie trafiła do Autenti.":""); }
+    case "podpisana": return c.pk?pkLine(c):`Podpisana przez wszystkich ${dLong(c.since)}.`;
+    case "anul": return "Zgłoszenie anulowane (duplikat).";
     case "odrzucona": return "Klient odrzucił umowę. Popraw dane i wyślij nową wersję do podpisu.";
     case "zatw_demo": return "Zatwierdzona w podglądzie. Integracja z Autenti jeszcze nie działa.";
   } return ""; }
@@ -1036,20 +1146,28 @@ function primaryFor(c){
     case "szkic": return {act:"openNew",label:"Dokończ i wyślij formularz"};
     case "wygaslo": return {act:"resendInvite",label:"Wyślij nowy link",demo:true};
     case "weryf": return {act:"verify",label:"Sprawdź dane"};
+    case "ponw": return {act:"verify",label:"Sprawdź zmiany i zatwierdź ponownie"};
+    case "zwer": return may("sign")?{act:"generate",label:"Wygeneruj umowę i wyślij do podpisu",demo:true}:null;
     case "niepewne": return {act:"checkState",label:"Sprawdź stan wysyłki",demo:true};
     case "blad": return {act:"verify",label:"Popraw i wyślij ponownie"};
     case "odrzucona": return {act:"verify",label:"Popraw i przygotuj nową wersję"};
-    case "podpisana": return {act:"download",label:"Pobierz podpisaną umowę",demo:true};
+    case "podpisana": { const pk=c.pk&&c.pk.st;
+      if(pk==="blad_ra") return may("sign")?{act:"regenRa",label:"Wygeneruj rachunek ponownie"}:null;
+      if(pk==="gotowy"||pk==="blad_prz") return may("biuro")?{act:"transfer1",label:pk==="gotowy"?"Przekaż pakiet do biura":"Ponów przekazanie"}:null;
+      return {act:"download",label:"Pobierz podpisaną umowę",demo:true}; }
   } return null; }
 function secondaryFor(c){
   switch(c.st){
     case "dane": return [{act:"remind",label:"Przypomnij klientowi",demo:true},{act:"copyFormLink",label:"Kopiuj link do formularza"},{act:"revoke",label:"Unieważnij link",demo:true}];
-    case "podpisy": return [{act:"remindSign",label:"Przypomnij przez Autenti",demo:true},{act:"withdraw",label:"Wycofaj z podpisu",demo:true,danger:true}];
+    case "podpisy": return [...(!(c.signed||{}).client?[{act:"signClient",label:"Symuluj podpis osoby",demo:true}]:[]),...(!(c.signed||{}).firma?[{act:"signFirma",label:"Symuluj podpis ESKANDERA",demo:true}]:[]),{act:"remindSign",label:"Przypomnij przez Autenti",demo:true}];
+    case "podpisana": return [...(c.um?[{act:"renotify",label:"Symuluj ponowne powiadomienie o podpisie",demo:true}]:[]),...(may("csv")?[{act:"csv1",label:"Pobierz CSV"}]:[])];
+    case "zwer": return [{act:"verify",label:"Zobacz zatwierdzone dane"},...(may("csv")?[{act:"csv1",label:"Pobierz CSV"}]:[])];
     case "wygaslo": return [{act:"verify",label:"Uzupełnij dane samodzielnie"}];
-    case "weryf": return [{act:"preview",label:"Podgląd umowy"}];
+    case "weryf": return [{act:"preview",label:"Podgląd umowy"},...(may("forms")?[{act:"returnForm",label:"Zwróć do uzupełnienia"}]:[])];
   } return []; }
-const bucket=c=>CS[c.st].who==="emp"?"todo":(CS[c.st].who==="client"||CS[c.st].who==="signer")?"wait":"done";
-let selId=null, qF={q:"",kind:"all"}, listF={q:"",grp:"all",st:"all",kind:"all"}, loadError=false, pendingScroll=null, pulpitScroll=0;
+const pkBad=c=>c.st==="podpisana"&&c.pk&&["blad_ra","blad_prz","brak_biura"].includes(c.pk.st);
+const bucket=c=>pkBad(c)?"todo":CS[c.st].who==="emp"?"todo":(CS[c.st].who==="client"||CS[c.st].who==="signer")?"wait":"done";
+let selId=null, qF={q:"",kind:"all"}, listF={q:"",grp:"all",st:"all",kind:"all",proj:"all",grpf:"all"}, loadError=false, pendingScroll=null, pulpitScroll=0;
 const isMobile=()=>matchMedia("(max-width:860px)").matches;
 let demoState="normal"; // makieta: podgląd stanów ekranu (normalny / pusta kolejka / błąd wczytania)
 function qMatch(c){ const q=qF.q.trim().toLowerCase(); if(demoState==="empty"&&bucket(c)==="todo") return false; return (qF.kind==="all"||c.kind===qF.kind)&&(!q||(cname(c)+" "+c.nr+" "+(c.c.email||"")+" "+c.t.zakres).toLowerCase().includes(q)); }
@@ -1057,9 +1175,9 @@ function sortTodo(a,b){ return PRIORITY.indexOf(a.st)-PRIORITY.indexOf(b.st)||a.
 
 /* ---------- widok: pulpit ---------- */
 const GROUPS=[
-  {id:"fix",t:"Do naprawy",sts:["blad","niepewne","odrzucona"]},
-  {id:"check",t:"Do sprawdzenia",sts:["weryf"]},
-  {id:"send",t:"Do wysłania",sts:["wygaslo","szkic"]},
+  {id:"fix",t:"Do naprawy",sts:["blad","niepewne","odrzucona"],has:c=>pkBad(c)},
+  {id:"check",t:"Do sprawdzenia",sts:["ponw","weryf"]},
+  {id:"send",t:"Do wysłania",sts:["zwer","wygaslo","szkic"]},
 ];
 const pl=(n,a,b,c)=>n===1?a:(n%10>=2&&n%10<=4&&(n%100<12||n%100>14))?b:c;
 const KSHORT={zl:"zlecenie",dz:"dzieło"};
@@ -1070,12 +1188,16 @@ function rowLine(c){
     case "blad": return c.errShort||"Popraw dane i wyślij ponownie";
     case "niepewne": return "Sprawdź stan wysyłki do Autenti";
     case "odrzucona": return "Klient odrzucił: "+(c.rejectShort||"sprawdź powód");
-    case "weryf": return "Dane od klienta · "+KSHORT[c.kind];
+    case "weryf": return (c.src&&c.src.org!=="esk"?"Od: "+orgById(c.src.org).name:"Dane od klienta")+(c.fixed?" · poprawiono: "+c.fixed:"")+" · "+projName(c.proj);
+    case "ponw": return "Dane zmienione po zatwierdzeniu";
+    case "zwer": return "Zweryfikowany – wygeneruj umowę";
+    case "popr": return "Do poprawy u: "+(c.ret&&c.ret.to!=="osoba"?orgById(c.ret.to).name:"osoby");
+    case "anul": return "Anulowane";
     case "wygaslo": return "Link wygasł – wyślij nowy";
     case "szkic": return c.t.kwota?"Dokończ szkic i wyślij formularz":"Dokończ szkic: brak wynagrodzenia";
     case "dane": return "Czekamy na dane klienta";
     case "podpisy": { const pend=signers(c).filter(s=>!s.at); return pend.length===2?"Czekamy na podpisy obu stron":pend[0].who==="client"?"Czekamy na podpis klienta":"Czekamy na Twój podpis w Autenti"; }
-    case "podpisana": return "Podpisana przez wszystkich";
+    case "podpisana": return c.pk?(c.pk.st==="blad_ra"?"Błąd rachunku: "+(c.ra&&c.ra.err||""):c.pk.st==="brak_biura"?"Pakiet czeka: projekt nie ma biura":c.pk.st==="blad_prz"?"Błąd przekazania: "+(c.pk.err||""):"Pakiet: "+PK[c.pk.st].l.toLowerCase()):"Podpisana przez wszystkich";
     case "zatw_demo": return "Zatwierdzona w podglądzie – nic nie wysłano";
   } return ""; }
 function qRow(c,urgent){
@@ -1091,7 +1213,7 @@ function queueHTML(){
   const list=CASES.filter(qMatch);
   if(!list.length) return `<div class="qstate"><b>Brak spraw dla „${esc(qF.q||KIND[qF.kind]||"")}”.</b><p>Sprawdź pisownię albo poszukaj w pełnej liście umów.</p><div class="qbtns"><button class="btn sm" type="button" data-act="clearQ">Wyczyść wyszukiwanie</button><a class="btn ghost sm" href="#umowy">Wszystkie umowy</a></div></div>`;
   const todo=list.filter(c=>bucket(c)==="todo"), wait=list.filter(c=>bucket(c)==="wait").sort((a,b)=>a.since.localeCompare(b.since)), done=list.filter(c=>bucket(c)==="done");
-  const groups=GROUPS.map(g=>[g,todo.filter(c=>g.sts.includes(c.st)).sort(sortTodo)]).filter(([,l])=>l.length);
+  const groups=GROUPS.map(g=>[g,todo.filter(c=>g.sts.includes(c.st)||(g.has&&g.has(c))).sort(sortTodo)]).filter(([,l])=>l.length);
   return `<div id="qTodo">${groups.length?groups.map(([g,l])=>qGroup(g.id,g.t,l,{urgent:g.id==="fix"})).join("")
       :`<div class="qstate calm"><b>Nic na Ciebie nie czeka.</b><p>${wait.length?`${wait.length} ${pl(wait.length,"sprawa jest","sprawy są","spraw jest")} po stronie klientów lub podpisujących.`:"Wszystkie sprawy są zakończone."}</p><button class="btn action sm" type="button" data-act="openNew">+ Nowa umowa</button></div>`}</div>
     ${wait.length?qGroup("wait","Czekamy na innych",wait,{muted:true}):""}
@@ -1126,16 +1248,19 @@ function whyHTML(c){
     case "niepewne": return `<b>Co się dzieje:</b> wysłaliśmy umowę o ${esc(hm(c.since))}, Autenti nie odpowiedziało. Jeśli umowa dotarła, sprawa sama przejdzie dalej. Ponowna wysyłka będzie możliwa dopiero, gdy potwierdzimy, że nic nie dotarło.`;
     case "odrzucona": return `<b>Powód od klienta:</b> ${esc(c.reject||"nie podano")}`;
     case "zatw_demo": return `PDF nie powstał i nic nie trafiło do Autenti.`;
+    case "ponw": return c.reverify?`<b>Zmienione pola:</b> ${esc(c.reverify)}`:"";
+    case "podpisana": return c.pk&&c.pk.st==="blad_ra"?`<b>Przyczyna:</b> ${esc(c.ra.err)} Ustaw wzór rachunku w projekcie i kliknij „Wygeneruj rachunek ponownie”. Podpisana umowa zostaje bez zmian.`:c.pk&&c.pk.st==="blad_prz"?`<b>Przyczyna:</b> ${esc(c.pk.err)}`:c.pk&&c.pk.st==="brak_biura"?`<b>Co zrobić:</b> ustaw biuro w projekcie „${esc(projName(c.proj))}” – pakiet przejdzie dalej sam.`:"";
   } return ""; }
 function detailHTML(c,mobile){
   if(!c) return `<div class="dempty"><b>Wybierz sprawę z kolejki</b><p>Tutaj zobaczysz szczegóły umowy i następny krok.</p></div>`;
   const why=whyHTML(c), tone=CS[c.st].tone;
   return `<article class="detail" aria-labelledby="dName">
     ${mobile?`<button class="btn ghost sm back" type="button" data-act="backToQueue">← Kolejka</button>`:""}
-    <header class="dhead"><h2 id="dName">${esc(cname(c))}</h2><p class="dmeta"><span>${esc(KIND[c.kind])}</span><span class="mono">${esc(c.nr)}</span>${badge(c.st)}</p></header>
+    <header class="dhead"><h2 id="dName">${esc(cname(c))}</h2><p class="dmeta"><span>${esc(KIND[c.kind])}</span><span class="mono">${esc(nrOf(c))}</span>${badge(c.st)}</p><p class="dmeta dproj"><span>${esc(projName(c.proj))}</span><span>grupa: ${esc(grpName(c))}</span><span>${esc(srcName(c))}</span></p></header>
+    ${c.grpNote?`<div class="callout warn">${esc(c.grpNote)}</div>`:""}${c.st==="popr"&&c.ret?`<div class="callout"><b>Zwrócono do poprawy (${esc(c.ret.by)}, ${esc(dShort(c.ret.at))}):</b><ul>${Object.entries(c.ret.fields).map(([k,v])=>`<li>${esc((RET_FIELDS.find(x=>x[0]===k)||[,k])[1])}: ${esc(v)}</li>`).join("")}</ul></div>`:""}
     <div class="dnext${tone==="err"||tone==="warn"?" n-"+tone:""}"><p class="dnext-l">${CS[c.st].who==="emp"?"Twój następny krok":CS[c.st].who==="none"?"Stan":"Na co czekamy"}</p><p class="dnext-t">${esc(nextLine(c))}</p>${why?`<p class="dwhy"${tone==="err"?' role="alert"':""}>${why}</p>`:""}${actionsHTML(c,mobile)}</div>
     <section class="dsec"><h3>Umowa</h3>${factsHTML(c)}</section>
-    ${signersHTML(c)}
+    ${signersHTML(c)}${packHTML(c)}${grpHTML(c)}
     <section class="dsec"><h3>Historia</h3><ul class="timeline">${c.log.slice().reverse().map(([d,t])=>`<li>${esc(t)}<small>${esc(dShort(d))}, ${esc(hm(d))}</small></li>`).join("")}</ul></section>
   </article>`; }
 function vPulpit(r){
@@ -1143,7 +1268,7 @@ function vPulpit(r){
   if(r.id&&caseById(r.id)) selId=r.id;
   const vis=CASES.filter(qMatch);
   if(!selId||!caseById(selId)){ const t=vis.filter(c=>bucket(c)==="todo").sort(sortTodo); selId=(t[0]||vis[0]||{}).id||null; }
-  const todo=CASES.filter(c=>bucket(c)==="todo"), fix=todo.filter(c=>GROUPS[0].sts.includes(c.st)).length, n=todo.length;
+  const todo=CASES.filter(c=>bucket(c)==="todo"), fix=todo.filter(c=>GROUPS[0].sts.includes(c.st)||pkBad(c)).length, n=todo.length;
   return `<div class="dash-h">
       <div><p class="eyebrow">Sobota, 28 listopada 2026</p><h1>Dzień dobry${ME.first?", "+esc(ME.first):""}</h1><p class="lead">${n?`${n} ${pl(n,"sprawa czeka","sprawy czekają","spraw czeka")} na Ciebie${fix?`, w tym <b>${fix} do naprawy</b>`:""}.`:"Nic na Ciebie nie czeka."}</p></div>
       <div class="dash-actions"><button class="btn action big" type="button" data-act="openNew" data-tour="new">+ Nowa umowa</button><a class="btn ghost sm" href="#umowy">Wszystkie umowy →</a></div>
@@ -1161,21 +1286,27 @@ function vPulpit(r){
 /* ---------- widok: wszystkie umowy ---------- */
 const LGRP=[["all","Wszystkie"],["todo","Twój ruch"],["wait","Czekamy na innych"],["done","Zakończone"]];
 function vUmowy(){
-  const q=listF.q.trim().toLowerCase();
-  const base=CASES.filter(c=>(listF.kind==="all"||c.kind===listF.kind)&&(!q||(cname(c)+" "+c.nr+" "+(c.c.email||"")+" "+c.t.zakres).toLowerCase().includes(q)));
+  const q=listF.q.trim().toLowerCase(); listF.proj=listF.proj||"all"; listF.grpf=listF.grpf||"all";
+  const base=CASES.filter(c=>c.st!=="anul"&&(listF.kind==="all"||c.kind===listF.kind)&&(listF.proj==="all"||c.proj===listF.proj)&&(listF.grpf==="all"||c.grp===listF.grpf)&&(!q||(cname(c)+" "+c.nr+" "+nrOf(c)+" "+(c.c.email||"")+" "+c.t.zakres).toLowerCase().includes(q)));
   const list=base.filter(c=>(listF.grp==="all"||bucket(c)===listF.grp)&&(listF.st==="all"||c.st===listF.st)).sort((a,b)=>b.changed.localeCompare(a.changed));
-  const sts=Object.keys(CS).filter(k=>CASES.some(c=>c.st===k));
-  return `<div class="page-h"><div><h1>Wszystkie umowy</h1><p>Pełna lista spraw. Kliknij wiersz, aby otworzyć sprawę.</p></div><button class="btn action" type="button" data-act="openNew">+ Nowa umowa</button></div>
+  const sts=Object.keys(CS).filter(k=>CASES.some(c=>c.st===k)), pr=listF.proj!=="all"&&projById(listF.proj), selN=list.filter(c=>SEL.has(c.id)).length;
+  const selProj=[...new Set([...SEL].map(caseById).filter(Boolean).map(c=>c.proj))], mvGroups=selProj.length===1?projById(selProj[0]).groups.filter(g=>!g.arch):[];
+  return `<div class="page-h"><div><h1>Zgłoszenia i umowy</h1><p>Pełna lista spraw w Twoich projektach. Kliknij wiersz, aby otworzyć sprawę.</p></div>${may("forms")?`<button class="btn action" type="button" data-act="openNew">+ Nowa umowa</button>`:""}</div>
   <section class="card">
     <div class="ltabs" role="group" aria-label="Czyj ruch">${LGRP.map(([k,l])=>`<button type="button" class="ltab" data-lst="${k}" aria-pressed="${listF.grp===k}">${esc(l)} <span class="n">${base.filter(c=>k==="all"||bucket(c)===k).length}</span></button>`).join("")}</div>
     <div class="toolbar">
-      <div class="search">${ico("search")}<input id="lQ" type="search" placeholder="Szukaj: klient, numer, e-mail, zakres" value="${esc(listF.q)}" aria-label="Szukaj umów"></div>
+      <div class="search">${ico("search")}<input id="lQ" type="search" placeholder="Szukaj: osoba, numer, e-mail, zakres" value="${esc(listF.q)}" aria-label="Szukaj umów"></div>
+      ${sel("lProj",[["all","Każdy projekt"]].concat(DB.proj.filter(p=>inScope(p.id)).map(p=>[p.id,p.name])),listF.proj,"Projekt")}
+      ${pr?sel("lGrp",[["all","Każda grupa"]].concat(pr.groups.map(g=>[g.id,g.n+(g.arch?" (zarchiwizowana)":"")])),listF.grpf,"Grupa"):""}
       <select class="inp" id="lSt" aria-label="Status"><option value="all">Każdy status</option>${sts.map(k=>`<option value="${k}" ${listF.st===k?"selected":""}>${esc(CS[k].l)}</option>`).join("")}</select>
       <select class="inp" id="lKind" aria-label="Typ umowy"><option value="all">Każdy typ</option>${Object.entries(KIND).map(([k,v])=>`<option value="${k}" ${listF.kind===k?"selected":""}>${esc(v)}</option>`).join("")}</select>
     </div>
-    ${list.length?`<div class="tbl-wrap"><table class="ltable"><thead><tr><th>Kontrahent</th><th>Umowa</th><th>Status</th><th>Ostatnia zmiana</th></tr></thead><tbody>
-      ${list.map(c=>`<tr data-open="${c.id}" tabindex="0"><td><b>${esc(cname(c))}</b><span class="sub mono">${esc(c.nr)}</span></td><td>${esc(KIND[c.kind])}</td><td>${badge(c.st)}</td><td>${esc(when(c.changed))}<span class="sub">${esc(c.changedWhat)}</span></td></tr>`).join("")}
-    </tbody></table></div>`:`<div class="empty"><p style="margin:0 0 10px">Nie znaleziono umów dla tych filtrów.</p><button class="btn sm" type="button" data-act="clearList">Wyczyść filtry</button></div>`}
+    <div class="bulkbar"><span>${selN?`Zaznaczone: <b>${selN}</b>`:"Zaznacz sprawy, aby przenieść je do grupy albo pobrać CSV."}</span>
+      ${may("forms")?`<span class="bulkmv">${selProj.length===1?sel("bulkGrp",[["","Przenieś do grupy…"]].concat(mvGroups.map(g=>[selProj[0]+"|"+g.id,g.n])),"","Grupa docelowa")+`<button class="btn sm" type="button" data-act="bulkMove">Przenieś</button>`:selN?`<span class="muted-s">Przenoszenie: zaznacz sprawy z jednego projektu.</span>`:""}</span>`:""}
+      ${may("csv")?`<button class="btn sm" type="button" data-act="bulkCsv" ${selN?"":"disabled"}>${ico("dl")}Eksport CSV (${selN})</button>`:""}</div>
+    ${list.length?`<div class="tbl-wrap"><table class="ltable"><thead><tr><th class="cchk"><input type="checkbox" data-selall="l" aria-label="Zaznacz wszystkie widoczne"></th><th>Osoba</th><th>Projekt · grupa</th><th>Status</th><th>Ostatnia zmiana</th></tr></thead><tbody>
+      ${list.map(c=>`<tr data-open="${c.id}" tabindex="0"><td class="cchk">${chk(c.id,cname(c))}</td><td><b>${esc(cname(c))}</b><span class="sub mono">${esc(nrOf(c))} · ${esc(KSHORT[c.kind])}</span></td><td>${esc(projName(c.proj))}<span class="sub">${esc(grpName(c))}${c.src&&c.src.org!=="esk"?" · "+esc(orgById(c.src.org).name):""}</span></td><td>${badge(c.st)}${c.pk?`<span class="sub">${esc(PK[c.pk.st].l)}</span>`:""}</td><td>${esc(when(c.changed))}<span class="sub">${esc(c.changedWhat)}</span></td></tr>`).join("")}
+    </tbody></table></div>`:`<div class="empty"><p style="margin:0 0 10px">Nie znaleziono spraw dla tych filtrów.</p><button class="btn sm" type="button" data-act="clearList">Wyczyść filtry</button></div>`}
   </section>`;
 }
 
@@ -1184,11 +1315,11 @@ function peselOk(p){ if(!/^\d{11}$/.test(p)) return false; const w=[1,3,7,9,1,3,
 function ibanOk(v){ let s=v.replace(/\s/g,"").toUpperCase(); if(/^\d{26}$/.test(s)) s="PL"+s; if(!/^[A-Z]{2}\d{2}[A-Z0-9]{10,30}$/.test(s)) return false;
   const r=(s.slice(4)+s.slice(0,4)).replace(/[A-Z]/g,c=>c.charCodeAt(0)-55); let m=0; for(const ch of r) m=(m*10+ +ch)%97; return m===1; }
 const VAL={
-  email:v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)?"":"Ten adres e-mail jest niepełny.",
-  tel:v=>v.replace(/\D/g,"").length>=9?"":"Numer telefonu ma za mało cyfr (potrzebny do kodu SMS w Autenti).",
-  pesel:v=>peselOk(v.replace(/\s/g,""))?"":"PESEL jest niepoprawny (błędna cyfra kontrolna).",
-  iban:v=>ibanOk(v)?"":"Numer konta jest niepoprawny. Sprawdź cyfry.",
-  kwota:v=>+v>0?"":"Wpisz kwotę większą od zera.",
+  email:v=>!v.includes("@")?"W adresie brakuje znaku @. Wpisz pełny adres, np. jan@poczta.pl.":/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)?"":"Ten adres e-mail jest niepełny.",
+  tel:v=>v.replace(/\D/g,"").length>=9?"":"Numer ma za mało cyfr. Wpisz 9 cyfr, np. 600 100 200 (potrzebny do kodu SMS).",
+  pesel:v=>{ const x=v.replace(/\s/g,""); return x.length!==11?`PESEL ma 11 cyfr, a ten ma ${x.length}. Sprawdź, czy żadnej nie brakuje.`:peselOk(x)?"":"Ten PESEL ma błędną cyfrę kontrolną. Sprawdź, czy nie zamieniono dwóch cyfr."; },
+  iban:v=>{ const x=v.replace(/\s/g,"").replace(/^PL/i,""); return x.length!==26?`Numer rachunku ma 26 cyfr, a ten ma ${x.length}.`:ibanOk(x)?"":"Numer rachunku ma błąd w cyfrach. Skopiuj go z aplikacji banku."; },
+  kwota:v=>+v>0?"":"Wynagrodzenie musi być większe od 0 zł.",
 };
 /* definicja ekranu weryfikacji: sekcje i pola (ścieżki w kopii roboczej) */
 const VFIELDS=[
@@ -1233,8 +1364,10 @@ function contractHTML(c,d){
     <h5>§ 3. Wynagrodzenie</h5><p>Za ${zl?"wykonanie zlecenia":"wykonanie dzieła"} przysługuje wynagrodzenie ${F("t.kwota","wynagrodzenie")} brutto, płatne na rachunek ${F("c.konto","numer rachunku")} w terminie 10 dni od ${zl?"przedstawienia rachunku":"odbioru dzieła"}.</p>
     <h5>§ 4. Postanowienia końcowe</h5><p>W sprawach nieuregulowanych stosuje się przepisy Kodeksu cywilnego. Umowę podpisują elektronicznie: ${F("c.email","e-mail klienta")} oraz ${esc(OWNER.name)} (${F("fs.email","e-mail firmy")}).</p>
   </div>`; }
-function vfieldHTML(d,f,errs){
-  const v=getP(d,f.k)??"", id=fid(f.k), err=errs[f.k], ch=String(v)!==String(getP(d.orig,f.k)??"");
+function vfieldHTML(d,f,errs,ro){
+  const v0=getP(d,f.k)??"", id=fid(f.k), err=errs[f.k], ch=String(v0)!==String(getP(d.orig,f.k)??"");
+  if(ro) return `<div class="vf${f.wide?" wide":""}${err?" bad":""}" data-vf="${f.k}"><label>${esc(f.l)}</label><p class="rov${f.mono?" mono":""}">${esc(f.mono&&!may("sens")?tail(v0):showVal(f.k,String(v0))||"—")}</p><p class="ferr">${err?esc(err):""}</p></div>`;
+  const v=v0;
   const inp=f.type==="select"?`<select class="inp" id="${id}" data-vk="${f.k}" ${err?`aria-invalid="true" aria-describedby="${id}-e"`:""}>${f.opts.map(([k,l])=>`<option value="${k}" ${v===k?"selected":""}>${esc(l)}</option>`).join("")}</select>`
     :f.type==="textarea"?`<textarea class="inp" id="${id}" data-vk="${f.k}" rows="2" ${err?`aria-invalid="true" aria-describedby="${id}-e"`:""}>${esc(v)}</textarea>`
     :`<input class="inp${f.mono?" mono":""}" id="${id}" data-vk="${f.k}" type="${f.type==="date"?"date":f.type==="number"?"number":"text"}" value="${esc(v)}" ${f.type==="number"?'min="0" step="50" inputmode="decimal"':""} ${err?`aria-invalid="true" aria-describedby="${id}-e"`:""}>`;
@@ -1243,32 +1376,38 @@ function vSummaryHTML(d,errs){
   const keys=Object.keys(errs), fs=allF();
   const ch=vChanges(d);
   return `${keys.length?`<div class="vsum bad" role="status"><b>${keys.length===1?"Jedno pole do uzupełnienia":`Pola do poprawy: ${keys.length}`} przed wysłaniem do podpisu:</b><ul>${keys.map(k=>{ const f=fs.find(x=>x.k===k); return `<li><a href="#${fid(k)}" data-jump="${fid(k)}">${esc(f.title)} → ${esc(f.l)}</a>: ${esc(errs[k])}</li>`; }).join("")}</ul></div>`
-    :`<div class="vsum ok" role="status"><b>Wszystko gotowe do wysłania.</b> Sprawdź jeszcze treść umowy po prawej stronie.</div>`}
+    :`<div class="vsum ok" role="status"><b>Wszystkie pola są uzupełnione.</b> Sprawdź treść umowy po prawej stronie i ewentualne ostrzeżenia.</div>`}
     ${ch.length?`<div class="vsum chg"><b>Twoje zmiany względem danych od klienta:</b> ${ch.map(x=>`${esc(x.l)} (było: ${esc(showVal(fs.find(f=>f.l===x.l).k,String(x.was??""))||"puste")})`).join("; ")}</div>`:""}`; }
 function consequence(c,d){ const s=signers({...c,c:d.c}); return `Utworzymy PDF z tej wersji i Autenti wyśle umowę do podpisu: <b>${esc(s[0].name)}</b> (${esc(d.c.email||"brak e-maila")}, podpis ${esc(s[0].type)}) oraz <b>${esc(d.fs.name)}</b> – Eskander (podpis ${esc(s[1].type)}).`; }
 let vTab="dane";
 function vWeryf(r){
   const c=caseById(r.id); if(!c) return `<div class="empty">Nie znaleziono sprawy. <a href="#pulpit">Wróć do pulpitu</a></div>`;
-  const d=draftOf(c), errs=vErrors(d), tp=tplById(d.tpl);
+  if(!["weryf","ponw","zwer","podpisy","blad","odrzucona","wygaslo","szkic","dane","zatw_demo"].includes(c.st)) return `<div class="empty">Ta sprawa nie wymaga weryfikacji (${esc(CS[c.st].l)}). <a href="#sprawa-${c.id}">Wróć do sprawy</a></div>`;
+  const d=draftOf(c), errs=vErrors(d), tp=tplById(d.tpl), W=warnsFor(c,d), wo=wOpen(c,W), ro=!may("edit"), sens=may("sens"), ch=vChanges(d), locked=["zwer","podpisy"].includes(c.st), needWhy=ch.some(x=>/PESEL|rachunku/.test(x.l));
+  if(sens&&!(SEEN[c.id])){ SEEN[c.id]=1; logEv({grp:"Dane",act:"Odsłonięcie PESEL-u i numeru rachunku (ekran weryfikacji)",cs:nrOf(c),proj:c.proj}); }
   const banner=c.st==="blad"?`<div class="callout err" role="alert"><b>Poprzednia wysyłka nie powiodła się:</b> ${esc(c.err)}</div>`:c.st==="odrzucona"?`<div class="callout err"><b>Klient odrzucił poprzednią wersję:</b> ${esc(c.reject)}</div>`:c.st==="zatw_demo"?`<div class="callout"><b>Ta wersja została już zatwierdzona w podglądzie.</b> Możesz ją sprawdzić ponownie.</div>`:"";
   return `<div class="vhead"><a class="btn ghost sm" href="#sprawa-${c.id}">← Wróć do sprawy</a>
       <div><p class="eyebrow">${esc(c.nr)} · Weryfikacja przed wysłaniem do podpisu</p><h1>${esc(cname(c))}</h1><p class="lead">${esc(KIND[d.kind])} · szablon „${esc(tp.name)}”, wersja ${tp.ver} · podpis klienta: <b>${esc(tp.sig)}</b></p></div></div>
-    ${banner}
+    ${banner}${c.grpNote?`<div class="callout warn">${esc(c.grpNote)}</div>`:""}${c.fixed&&c.st==="weryf"?`<div class="callout">Poprawiono: <b>${esc(c.fixed)}</b></div>`:""}${locked?`<div class="callout"><b>Dane są zatwierdzone${c.appr?` (${esc(c.appr.by)}, ${esc(dShort(c.appr.at))})`:""}.</b> Każda zmiana pola użytego w umowie lub rachunku unieważni zatwierdzenie${c.st==="podpisy"?" i wycofa umowę z podpisu":""} – sprawa przejdzie do „Do ponownej weryfikacji”.</div>`:""}
+    ${ro?`<div class="callout">Nie masz uprawnienia „Edycja danych” – pola są tylko do odczytu.</div>`:""}
     <div class="vtabs" role="tablist" aria-label="Weryfikacja"><button role="tab" type="button" data-vtab="dane" aria-selected="${vTab==="dane"}">Dane do sprawdzenia</button><button role="tab" type="button" data-vtab="podglad" aria-selected="${vTab==="podglad"}">Podgląd umowy</button></div>
     <div class="vgrid" data-tab="${vTab}">
       <div class="vleft">
         <div id="vSum">${vSummaryHTML(d,errs)}</div>
+        ${warnHTML(c,W)}
+        ${needWhy&&!locked?`<div class="vf wide"><label for="wReason">Powód zmiany PESEL-u lub numeru rachunku <span class="req">*</span></label><input class="inp" id="wReason" value="${esc(d.reason||"")}" placeholder="np. osoba potwierdziła telefonicznie nowy numer"></div>`:""}
         <div class="vfirm"><b>Strona firmy:</b> ${esc(FIRMA.nazwa)}, NIP ${esc(FIRMA.nip)}, ${esc(FIRMA.adres)} · podpisuje <b>${esc(d.fs.name)}</b> <span class="sub">Dane firmy zmienisz w Ustawieniach.</span></div>
-        ${VFIELDS.map(s=>{ const n=s.fields.filter(f=>errs[f.k]).length; return `<section class="vsec" data-vsec="${s.sec}"><h2>${esc(s.title)} <span class="vb ${n?"bad":"ok"}" data-vb="${s.sec}">${n?`${n} do poprawy`:"kompletne"}</span></h2><div class="vfields">${s.fields.map(f=>vfieldHTML(d,f,errs)).join("")}</div></section>`; }).join("")}
+        ${VFIELDS.map(s=>{ const n=s.fields.filter(f=>errs[f.k]).length; return `<section class="vsec" data-vsec="${s.sec}"><h2>${esc(s.title)} <span class="vb ${n?"bad":"ok"}" data-vb="${s.sec}">${n?`${n} do poprawy`:"kompletne"}</span></h2><div class="vfields">${s.fields.map(f=>vfieldHTML(d,f,errs,ro||(!sens&&f.mono))).join("")}</div></section>`; }).join("")}
       </div>
-      <div class="vright"><div class="vprev" id="vPrev">${contractHTML(c,d)}</div></div>
+      <div class="vright"><div class="vprev" id="vPrev">${contractHTML(c,sens?d:maskD(d))}</div></div>
     </div>
     <div class="vbar" role="region" aria-label="Zatwierdzenie">
       <p class="vcons" id="vCons">${consequence(c,d)}</p>
-      <p class="vdemo"><span class="demo-tag">podgląd</span> Integracja z Autenti jeszcze nie działa. Kliknięcie zatwierdzi dane na ekranie, ale <b>nie utworzy PDF i niczego nie wyśle</b>.</p>
-      <div class="vbtns"><a class="btn ghost" href="#sprawa-${c.id}">Wróć bez zatwierdzania</a>
-        <button class="btn action big" type="button" id="vGo" data-act="approve" data-id="${c.id}" ${Object.keys(errs).length?`disabled aria-describedby="vWhy"`:""}>Zatwierdź i wyślij do podpisu</button></div>
-      <p class="vwhy" id="vWhy">${Object.keys(errs).length?`Uzupełnij ${Object.keys(errs).length===1?"1 pole":`${Object.keys(errs).length} pola`} oznaczone na czerwono, aby zatwierdzić.`:""}</p>
+      <p class="vdemo">Zatwierdzenie zapisuje wersję danych z odciskiem. Umowę generujesz w następnym kroku; <span class="demo-tag">podgląd</span> PDF i Autenti są symulowane.</p>
+      <div class="vbtns"><a class="btn ghost" href="#sprawa-${c.id}">Wróć bez zatwierdzania</a>${may("forms")&&["weryf","ponw"].includes(c.st)?`<button class="btn" type="button" data-act="returnForm" data-id="${c.id}">Zwróć do uzupełnienia</button>`:""}
+        ${locked?`<button class="btn action big" type="button" id="vGo" data-act="saveReverify" data-id="${c.id}" ${ch.length&&!Object.keys(errs).length&&!ro?"":"disabled"}>Zapisz zmiany (wymaga ponownej weryfikacji)</button>`
+        :may("verify")?`<button class="btn action big" type="button" id="vGo" data-act="approve" data-id="${c.id}" ${Object.keys(errs).length||wo.length||(needWhy&&!String(d.reason||"").trim())?`disabled aria-describedby="vWhy"`:""}>${c.st==="ponw"?"Zatwierdź dane ponownie":"Zatwierdź dane"}</button>`:`<span class="muted-s">Zatwierdzenie wymaga uprawnienia „Weryfikacja i zatwierdzanie”.</span>`}</div>
+      <p class="vwhy" id="vWhy">${goWhy(c,d,errs,wo)}</p>
     </div>`;
 }
 function refreshVerify(id){ // odświeża błędy, podgląd i przycisk bez przerysowania pól (fokus zostaje)
@@ -1277,9 +1416,11 @@ function refreshVerify(id){ // odświeża błędy, podgląd i przycisk bez przer
     w.classList.toggle("bad",!!e); w.querySelector(".ferr").textContent=e||""; if(e){ inp.setAttribute("aria-invalid","true"); inp.setAttribute("aria-describedby",inp.id+"-e"); } else { inp.removeAttribute("aria-invalid"); inp.removeAttribute("aria-describedby"); }
     const ch=String(getP(d,f.k)??"")!==String(getP(d.orig,f.k)??""), lab=w.querySelector("label"), tagEl=lab.querySelector(".chg"); if(ch&&!tagEl) lab.insertAdjacentHTML("beforeend",'<span class="chg">zmieniono</span>'); if(!ch&&tagEl) tagEl.remove(); });
   VFIELDS.forEach(s=>{ const b=document.querySelector(`[data-vb="${s.sec}"]`), k=s.fields.filter(f=>errs[f.k]).length; if(b){ b.className="vb "+(k?"bad":"ok"); b.textContent=k?`${k} do poprawy`:"kompletne"; } });
-  $("#vSum").innerHTML=vSummaryHTML(d,errs); $("#vPrev").innerHTML=contractHTML(c,d); $("#vCons").innerHTML=consequence(c,d);
-  const go=$("#vGo"); go.disabled=!!n; if(n) go.setAttribute("aria-describedby","vWhy"); else go.removeAttribute("aria-describedby");
-  $("#vWhy").textContent=n?`Uzupełnij ${n===1?"1 pole":`${n} pola`} oznaczone na czerwono, aby zatwierdzić.`:"";
+  $("#vSum").innerHTML=vSummaryHTML(d,errs); $("#vPrev").innerHTML=contractHTML(c,may("sens")?d:maskD(d)); $("#vCons").innerHTML=consequence(c,d);
+  const W=warnsFor(c,d), wo=wOpen(c,W), chg=vChanges(d), locked=["zwer","podpisy"].includes(c.st), needWhy=chg.some(x=>/PESEL|rachunku/.test(x.l)), go=$("#vGo");
+  if(go){ const dis=locked?(!chg.length||!!n):(!!n||wo.length>0||(needWhy&&!String(d.reason||"").trim())); go.disabled=dis; if(dis) go.setAttribute("aria-describedby","vWhy"); else go.removeAttribute("aria-describedby"); }
+  $("#vWhy").textContent=goWhy(c,d,errs,wo); const wp=$("#wPanel"); if(wp) wp.outerHTML=warnHTML(c,W);
+  if(!locked&&(needWhy&&!$("#wReason")||!needWhy&&$("#wReason"))){ const y=scrollY, a=document.activeElement&&document.activeElement.id; render(); window.scrollTo(0,y); const f=a&&document.getElementById(a); f&&f.focus({preventScroll:true}); }
 }
 
 /* ---------- widok: nowa umowa ---------- */
@@ -1440,24 +1581,34 @@ const DEMO_MSG={
 function route(){ const h=decodeURIComponent(location.hash.slice(1));
   let m;
   if(AUTH_IDS.includes(h)) return {v:"auth",a:h};
+  if(h==="dolacz") return {v:"auth",a:"dolacz"};
+  if((m=h.match(/^zaproszenie-([\w-]+)$/))) return {v:"auth",a:"zapr",tok:m[1]};
   if((m=h.match(/^ustaw-haslo-([\w-]+)$/))) return {v:"auth",a:"ustaw",tok:m[1]};
-  if((m=h.match(/^sprawa-(.+)$/))) return {v:"pulpit",id:m[1],nav:"pulpit"};
-  if((m=h.match(/^weryfikacja-(.+)$/))) return {v:"weryfikacja",id:m[1],nav:"pulpit"};
-  if(h==="nowa") return {v:"nowa",nav:"pulpit"};
-  const v=VIEWS.find(x=>x.id===h&&(!x.show||x.show()));
-  return {v:v?v.id:"pulpit",nav:v?v.id:"pulpit"}; }
+  if(!SESSION) return {v:"pulpit",nav:"pulpit"};
+  const esk=isEsk(), NF={v:"nf",nav:""};
+  if((m=h.match(/^sprawa-(.+)$/))) return esk?{v:"pulpit",id:m[1],nav:"pulpit"}:NF;
+  if((m=h.match(/^weryfikacja-(.+)$/))) return esk?{v:"weryfikacja",id:m[1],nav:"pulpit"}:NF;
+  if((m=h.match(/^projekt-(.+)$/))) return esk?{v:"projekt",id:m[1],nav:"projekty"}:NF;
+  if((m=h.match(/^kontrahent-(.+)$/))) return esk?{v:"kontrahent",id:m[1],nav:"kontrahenci"}:NF;
+  if((m=h.match(/^zgloszenie-(.+)$/))) return isK()?{v:"kcase",id:m[1],nav:"zgloszenia"}:NF;
+  if(h==="nowa") return esk&&may("forms")?{v:"nowa",nav:"pulpit"}:NF;
+  const v=VIEWS.find(x=>x.id===h);
+  if(v) return !v.show||v.show()?{v:v.view||v.id,nav:v.id}:NF;
+  const hm=home(); return {v:hm,nav:hm}; }
 
 /* ---------- render ---------- */
 const REDUCED=matchMedia("(prefers-reduced-motion: reduce)").matches;
 let lastRoute="";
 function render(){
   const r=route();
-  if(r.v!=="auth"&&!SESSION){ A.afterLogin=location.hash||"#pulpit"; history.replaceState(null,"","#logowanie"); return render(); }
+  if(r.v!=="auth"&&!SESSION){ A.afterLogin=location.hash||""; history.replaceState(null,"","#logowanie"); return render(); }
+  if(r.v!=="auth"&&meAcc().st!=="active"){ SESSION=null; sDel(SESS_KEY); A.info="Twoje konto zostało wyłączone. Skontaktuj się z administratorem."; history.replaceState(null,"","#logowanie"); return render(); }
   document.body.dataset.auth=r.v==="auth"?"1":"";
   if(r.v==="auth"){ if(r.tok&&A.setTok!==r.tok){ A.setTok=r.tok; A.setStep="pw"; A.err=""; } $("#main").innerHTML=authView(r); document.body.dataset.view="auth"; return; }
-  $("#meName").textContent=ME.name; $("#meAv").textContent=ini(ME.name);
+  const me=meAcc(); $("#meName").textContent=ME.name; $("#meAv").textContent=ini(ME.name);
+  $("#meRole").textContent=isEsk()?(me.main?"ESKANDER · administrator":"ESKANDER · "+tplOfPerms(me.perms||[])):myOrg().name+(me.main?" · konto główne":"");
   renderNav();
-  const html={pulpit:vPulpit,umowy:vUmowy,weryfikacja:vWeryf,nowa:vNowa,kartoteka:vPeople,kreator:vBuilder,ustawienia:vSettings}[r.v](r);
+  const html=(VIEWFN[r.v]||vNotFound)(r);
   $("#main").innerHTML=html;
   document.body.dataset.view=r.v+(r.id&&isMobile()&&r.v==="pulpit"?"-detail":"");
 }
@@ -1482,7 +1633,7 @@ document.addEventListener("click",e=>{
     if(isMobile()){ pulpitScroll=window.scrollY; location.hash="sprawa-"+id; }
     else { history.replaceState(null,"","#sprawa-"+id); selectCase(id); }
     return; }
-  const op=t.closest("[data-open]"); if(op){ location.hash="sprawa-"+op.dataset.open; return; }
+  const op=!t.closest("input,select,label,.cchk")&&t.closest("[data-open]"); if(op){ location.hash="sprawa-"+op.dataset.open; return; }
   const ls=t.closest("[data-lst]"); if(ls){ listF.grp=ls.dataset.lst; listF.st="all"; render(); const b=$(`[data-lst="${ls.dataset.lst}"]`); b&&b.focus(); return; }
   const vt=t.closest("[data-vtab]"); if(vt){ vTab=vt.dataset.vtab; const g=$(".vgrid"); g.dataset.tab=vTab; document.querySelectorAll("[data-vtab]").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.vtab===vTab))); window.scrollTo({top:$(".vtabs").offsetTop-70}); return; }
   const jp=t.closest("[data-jump]"); if(jp){ e.preventDefault(); if(vTab!=="dane"){ vTab="dane"; $(".vgrid").dataset.tab="dane"; document.querySelectorAll("[data-vtab]").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.vtab==="dane"))); }
@@ -1506,7 +1657,7 @@ document.addEventListener("click",e=>{
   if(act==="copyLink"){ copyText(a.dataset.url,"Skopiowano link do formularza"); return; }
   if(act==="retryLoad"){ loadError=false; demoState="normal"; render(); toast("Wczytano sprawy"); return; }
   if(act==="clearQ"){ qF={q:"",kind:"all"}; render(); return; }
-  if(act==="clearList"){ listF={q:"",grp:"all",st:"all",kind:"all"}; render(); return; }
+  if(act==="clearList"){ listF={q:"",grp:"all",st:"all",kind:"all",proj:"all",grpf:"all"}; render(); return; }
   if(DEMO_MSG[act]){ toast(DEMO_MSG[act]); return; }
   if(act==="approve"){ approve(c); return; }
   if(act==="skipForm"){ skipForm(); return; }
@@ -1515,19 +1666,6 @@ document.addEventListener("click",e=>{
   if(msgs[act]){ if(act==="saveField"&&fldSel){ const f=TPL.find(x=>x.id===tplSel).sections[fldSel[0]].f[fldSel[1]]; f[0]=$("#fLab").value||f[0]; f[2]=$("#fReq").checked?1:0; if(!f[3]) f[1]=$("#fTyp").value; const cd=$("#fCond").value; f[4]=cd==="zawsze"?undefined:"gdy: "+cd; render(); } if(act==="publish"){ const tt=TPL.find(x=>x.id===tplSel); tt.ver++; tt.status="opublikowany"; render(); } toast(msgs[act]); }
 });
 
-/* zatwierdzenie w trybie podglądu: zapis na ekranie, bez PDF i bez Autenti */
-function approve(c){
-  const d=draftOf(c); if(Object.keys(vErrors(d)).length){ toast("Najpierw uzupełnij braki."); return; }
-  const ch=vChanges(d), ts=stamp();
-  Object.assign(c,{kind:d.kind,tpl:d.tpl,c:{...d.c},t:{...d.t},st:"zatw_demo",since:ts,changed:ts,changedWhat:"Zatwierdzono w podglądzie (nic nie wysłano)",err:null});
-  if(ch.length) c.log.push([ts,"Poprawiono przed zatwierdzeniem: "+ch.map(x=>x.l.toLowerCase()).join(", ")+` (${ME.name})`]);
-  c.log.push([ts,`Zatwierdzono dane w podglądzie (${ME.name}). PDF nie powstał, nic nie trafiło do Autenti.`]);
-  delete VD[c.id];
-  openModal("Zatwierdzono w podglądzie",`<p class="mlead"><b>Nic nie zostało wysłane.</b> Integracja z Autenti jeszcze nie działa, więc PDF nie powstał i nikt nie dostał wiadomości.</p>
-    <div class="callout"><b>W wersji docelowej w tym momencie:</b><ol><li>zapisalibyśmy zatwierdzoną wersję danych (kto, kiedy, wersja szablonu),</li><li>powstałby PDF z tej wersji,</li><li>Autenti wysłałoby zaproszenie do podpisu: ${esc(cname(c))} oraz ${esc(OWNER.name)} (Eskander),</li><li>sprawa przeszłaby do „Oczekuje na podpisy”.</li></ol></div>
-    <p class="mnote">Sprawa ma teraz status <b>„Zatwierdzona (podgląd)”</b> i jest w sekcji „Ostatnio zakończone”.</p>
-    <div class="mbtns"><a class="btn ghost" href="#sprawa-${c.id}" data-act="closeDrawer">Zobacz sprawę</a><a class="btn action" href="#pulpit" data-autofocus>Wróć do kolejki</a></div>`);
-}
 function fillFromPerson(){ const p=person(NF.person); if(!p) return; const [im,...rest]=p.n.split(" "); NF.imie=im; NF.nazwisko=rest.join(" "); NF.email=p.em; }
 function syncNF(){ if(!NF||!$("#nForm")) return; const v=id=>($("#"+id)||{}).value??"";
   Object.assign(NF,{tpl:v("nTpl")||NF.tpl,imie:v("nImie"),nazwisko:v("nNazw"),email:v("nEmail").trim(),zakres:v("nZakres"),kwota:v("nKwota"),od:v("nOd"),do:v("nDo")}); }
@@ -1611,22 +1749,36 @@ document.addEventListener("click",e=>{ const b=e.target.closest("[data-tour-act]
 /* ---------- LOGOWANIE I HASŁA (makieta: ekrany i przebieg, bez prawdziwej ochrony) ----------
    Hasła nie są nigdzie zapisywane. Sesja pokazowa trzymana w sessionStorage tej karty.
    W wersji docelowej: Supabase Auth (hasło + TOTP), konta tylko z zaproszenia administratora. */
-const SESS_KEY="eskander-demo-sesja", ACC_KEY="eskander-demo-konta";
+const SESS_KEY="pakto-demo-sesja", ACC_KEY="pakto-demo-konta-v1";
 const sGet=k=>{ try{ return JSON.parse(sessionStorage.getItem(k)||"null"); }catch(_){ return null; } };
 const sSet=(k,v)=>{ try{ sessionStorage.setItem(k,JSON.stringify(v)); }catch(_){} };
 const sDel=k=>{ try{ sessionStorage.removeItem(k); }catch(_){} };
+const IN_DAYS=d=>{ const t=new Date(Date.now()+d*864e5); return `${t.getFullYear()}-${pad(t.getMonth()+1)}-${pad(t.getDate())} ${pad(t.getHours())}:${pad(t.getMinutes())}`; };
 const ACC_BASE=[
-  {email:"igor@eskander.example",name:"Igor T.",first:"Igor",role:"Administrator",st:"active",tfa:true,last:"2026-11-28 08:02"},
-  {email:"zarzad@eskander.example",name:"Zarząd Eskander",first:"",role:"Administrator",st:"active",tfa:true,last:"2026-11-27 17:40"},
-  {email:"kadry@aston.example",name:"Dział Kadr (Aston)",first:"",role:"Administrator",st:"invited",tfa:false,invited:"2026-11-27 10:15",by:"Igor T.",tok:"zapr-kadry"},
+  {email:"igor@eskander.example",name:"Igor T.",first:"Igor",org:"esk",main:true,st:"active",tfa:true,last:"2026-11-28 08:02"},
+  {email:"anna.k@eskander.example",name:"Anna K.",first:"Anna",org:"esk",perms:["forms","sens","edit","verify","sign","csv","groups","biuro","hist"],scope:"all",st:"active",tfa:true,last:"2026-11-28 07:51"},
+  {email:"marek.w@eskander.example",name:"Marek W.",first:"Marek",org:"esk",perms:["forms","groups"],scope:["lato"],st:"active",tfa:true,last:"2026-11-27 15:10"},
+  {email:"zarzad@eskander.example",name:"Zarząd ESKANDER",first:"",org:"esk",perms:["hist"],scope:"all",st:"active",tfa:true,last:"2026-11-27 17:40"},
+  {email:"nowa.osoba@eskander.example",name:"Nowa Osoba",first:"",org:"esk",perms:["forms"],scope:"all",st:"invited",tfa:false,invited:"2026-11-27 10:15",by:"Igor T.",tok:"zapr-kadry",until:IN_DAYS(2)},
+  {email:"tomasz.rak@filharmonia.example",name:"Tomasz Rak",first:"Tomasz",org:"fil",main:true,st:"active",tfa:true,last:"2026-11-28 09:12"},
+  {email:"ewa.m@filharmonia.example",name:"Ewa M.",first:"Ewa",org:"fil",kperms:["fill","fix","view"],st:"active",tfa:true,last:"2026-11-27 12:00"},
+  {email:"karol.p@filharmonia.example",name:"Karol P.",first:"Karol",org:"fil",kperms:["fill"],st:"active",tfa:true,last:"2026-11-26 16:30"},
+  {email:"ola.s@filharmonia.example",name:"Ola S.",first:"Ola",org:"fil",kperms:["view"],st:"active",tfa:true,last:"2026-11-25 11:05"},
+  {email:"jan.b@filharmonia.example",name:"Jan B.",first:"Jan",org:"fil",kperms:["fill"],st:"disabled",tfa:true,last:"2026-10-02 10:00"},
+  {email:"magda.z@filharmonia.example",name:"Magda Z.",first:"Magda",org:"fil",kperms:["fill","view"],st:"invited",tfa:false,invited:"2026-11-27 14:00",by:"Tomasz Rak",tok:"sub-fil-magda",until:IN_DAYS(5)},
+  {email:"admin@teatr.example",name:"Teatr Miejski – administrator",first:"",org:"teatr",main:true,st:"active",tfa:true,last:"2026-11-27 18:22"},
+  {email:"biuro@abc.example",name:"Biuro Rachunkowe ABC",first:"",org:"abc",main:true,st:"active",tfa:true,last:"2026-11-28 08:40"},
+  {email:"biuro@bkn.example",name:"Biuro Księgowe Nowak",first:"",org:"bkn",main:true,st:"disabled",tfa:true,last:"2026-09-30 09:00"},
 ];
+const DEMO_ACCS=[["igor@eskander.example","Igor T.","ESKANDER · pełny dostęp"],["anna.k@eskander.example","Anna K.","ESKANDER · Kadry"],["marek.w@eskander.example","Marek W.","ESKANDER · Obsługa formularzy, tylko projekt Lato"],["zarzad@eskander.example","Zarząd","ESKANDER · Tylko podgląd"],
+  ["tomasz.rak@filharmonia.example","Tomasz Rak","Filharmonia · konto główne"],["ewa.m@filharmonia.example","Ewa M.","Filharmonia · pracownik"],["admin@teatr.example","Teatr Miejski","kontrahent · konto główne"],["biuro@abc.example","Biuro ABC","biuro księgowe"]];
 let ACCOUNTS=(()=>{ try{ const a=JSON.parse(localStorage.getItem(ACC_KEY)||"null"); if(Array.isArray(a)&&a.length) return a; }catch(_){} return ACC_BASE.map(x=>({...x})); })();
 const saveAcc=()=>{ try{ localStorage.setItem(ACC_KEY,JSON.stringify(ACCOUNTS)); }catch(_){} }; // bez haseł
 const accBy=em=>ACCOUNTS.find(a=>a.email.toLowerCase()===String(em||"").trim().toLowerCase());
 let SESSION=sGet(SESS_KEY);
-function applySession(){ if(!SESSION) return; const a=accBy(SESSION.email)||SESSION; Object.assign(ME,{name:a.name,first:a.first||"",email:a.email}); }
+function applySession(){ if(!SESSION) return; const a=accBy(SESSION.email)||SESSION; Object.assign(ME,{name:a.name,first:a.first||"",email:a.email,org:a.org||"esk"}); }
 applySession();
-let A={err:"",email:"",tries:0,pending:null,afterLogin:"#pulpit",forgot:null,resetEmail:null,setStep:"pw",backup:null,info:""};
+let A={err:"",email:"",tries:0,pending:null,afterLogin:"",forgot:null,resetEmail:null,setStep:"pw",backup:null,info:""};
 const AUTH_IDS=["logowanie","kod","nie-pamietam"];
 const EMAIL_RE=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const COMMON=["haslo","hasło","password","qwerty","123456","eskander","zaq1","admin","kadry","aston","zima2026","lato2026"];
@@ -1654,8 +1806,10 @@ function vLogin(){
       <a class="alink" href="#nie-pamietam">Nie pamiętam hasła</a>
       <button class="btn action big" type="submit" ${locked?"disabled":""}>Zaloguj się</button>
     </form>
-    <p class="auth-note">Konta zakłada administrator pulpitu. Nie masz konta? Poproś go o zaproszenie.</p>
-    <div class="auth-try"><b>Konto pokazowe:</b> igor@eskander.example, dowolne hasło (min. 12 znaków), potem dowolne 6 cyfr. Kod 000000 pokazuje błąd.<button class="btn sm" type="button" data-act="fillDemo">Wpisz konto pokazowe</button></div>`); }
+    <p class="auth-note">Masz kod zaproszenia od ESKANDERA? <a href="#dolacz">Dołącz do ESKANDERA</a></p>
+    <div class="auth-try"><b>Konta pokazowe</b> <span class="demo-tag">podgląd</span><p class="muted-s" style="margin:4px 0 8px">Wejście jednym kliknięciem, bez hasła i kodu. Możesz też wpisać e-mail konta, dowolne hasło (min. 12 znaków) i dowolne 6 cyfr (000000 pokazuje błąd).</p>
+      <ul class="demo-accs">${DEMO_ACCS.map(([em,n,r])=>`<li><button class="btn ghost sm" type="button" data-act="demoLogin" data-em="${em}"><b>${esc(n)}</b><small>${esc(r)}</small></button></li>`).join("")}</ul>
+      <button class="linkbtn" type="button" data-act="resetDemo">Przywróć dane pokazowe</button></div>`); }
 function vCode(){
   if(!A.pending) return vLogin();
   return authShell(`<h1>Kod z aplikacji</h1><p class="auth-lead">Otwórz aplikację uwierzytelniającą (np. Google Authenticator lub Microsoft Authenticator) i wpisz 6-cyfrowy kod dla konta <b>${esc(A.pending)}</b>.</p>${errBox()}
@@ -1675,13 +1829,13 @@ function vForgot(){
     <form class="aform" id="fForgot" novalidate><div class="af"><label for="fEmail">E-mail służbowy</label><input class="inp" id="fEmail" type="email" autocomplete="username" value="${esc(A.email)}"></div>
       <button class="btn action big" type="submit">Wyślij link</button></form>
     <a class="alink" href="#logowanie">← Wróć do logowania</a>`); }
-function tokAcc(tok){ if(tok==="reset") return A.resetEmail&&accBy(A.resetEmail); return ACCOUNTS.find(a=>a.tok===tok&&a.st==="invited"); }
+function tokAcc(tok){ if(tok==="reset") return A.resetEmail&&accBy(A.resetEmail); return ACCOUNTS.find(a=>a.tok===tok&&a.st==="invited"&&(!a.until||a.until>=stamp())); }
 function vSetPw(r){
   const acc=tokAcc(r.tok), invite=r.tok!=="reset";
   if(!acc) return authShell(`<h1>Link jest nieważny</h1><p class="auth-lead">Ten link wygasł, został już użyty albo zaproszenie cofnięto. ${invite?"Poproś administratora pulpitu o nowe zaproszenie.":"Poproś o nowy link na ekranie „Nie pamiętam hasła”."}</p><a class="btn" href="#logowanie">Przejdź do logowania</a>`);
   if(invite&&A.setStep==="2fa") return v2fa(acc);
   if(invite&&A.setStep==="codes") return vBackup(acc);
-  return authShell(`${invite?`<p class="eyebrow">Krok 1 z 2</p><h1>Ustaw hasło</h1><p class="auth-lead"><b>${esc(acc.by||"Administrator")}</b> zaprasza Cię do pulpitu Eskander (rola: ${esc(acc.role)}).</p>`:`<h1>Ustaw nowe hasło</h1>`}
+  return authShell(`${invite?`<p class="eyebrow">Krok 1 z 2</p><h1>Ustaw hasło</h1><p class="auth-lead"><b>${esc(acc.by||"ESKANDER")}</b> zaprasza Cię do ${acc.org&&acc.org!=="esk"?"konta organizacji <b>"+esc((orgById(acc.org)||{}).name||"")+"</b>":"pulpitu ESKANDER"}.</p>`:`<h1>Ustaw nowe hasło</h1>`}
     <p class="auth-who">Konto: <b>${esc(acc.email)}</b></p>${errBox()}
     <form class="aform" id="fSet" data-tok="${esc(r.tok)}" novalidate>
       ${pwField("sPass","Nowe hasło","new-password",'aria-describedby="pwc"')}
@@ -1702,10 +1856,12 @@ function vBackup(acc){
     <ul class="codes mono">${A.backup.map(c=>`<li>${c}</li>`).join("")}</ul>
     <form class="aform" id="fBackup" novalidate><label class="check"><input type="checkbox" id="bOk"> Zapisałem(-am) kody zapasowe</label>
       <button class="btn action big" type="submit" id="bGo" disabled>Przejdź do logowania</button></form>`); }
-function authView(r){ return r.a==="logowanie"?vLogin():r.a==="kod"?vCode():r.a==="nie-pamietam"?vForgot():vSetPw(r); }
-function goLogin(info){ A={...A,err:"",info:info||"",pending:null,forgot:null,setStep:"pw",backup:null,afterLogin:"#pulpit"}; if(location.hash==="#logowanie") render(); else location.hash="logowanie"; }
+function authView(r){ return r.a==="logowanie"?vLogin():r.a==="kod"?vCode():r.a==="nie-pamietam"?vForgot():r.a==="dolacz"?vDolacz():r.a==="zapr"?vZapr(r):vSetPw(r); }
+function goLogin(info){ A={...A,err:"",info:info||"",pending:null,forgot:null,setStep:"pw",backup:null,afterLogin:""}; if(location.hash==="#logowanie") render(); else location.hash="logowanie"; }
 function finishLogin(){ const acc=accBy(A.pending); acc.last=stamp(); saveAcc(); SESSION={email:acc.email,at:stamp()}; sSet(SESS_KEY,SESSION); applySession();
-  const to=A.afterLogin&&!/^#(logowanie|kod|nie-pamietam|ustaw-haslo)/.test(A.afterLogin)?A.afterLogin:"#pulpit"; A={...A,err:"",info:"",pending:null,tries:0,afterLogin:"#pulpit"}; location.hash=to.slice(1); setTimeout(()=>toast("Zalogowano jako "+acc.name),50); }
+  SEL.clear(); selId=null; kTab=null; KD=null; Object.keys(VD).forEach(k=>delete VD[k]);
+  const to=A.afterLogin&&A.afterLogin!=="#pulpit"&&!/^#(logowanie|kod|nie-pamietam|ustaw-haslo|dolacz|zaproszenie)/.test(A.afterLogin)?A.afterLogin:"#"+home(); A={...A,err:"",info:"",pending:null,tries:0,afterLogin:""};
+  if(location.hash===to) render(); else location.hash=to.slice(1); setTimeout(()=>toast("Zalogowano: "+acc.name+(acc.org&&acc.org!=="esk"&&!acc.name.includes(myOrg().name)?" ("+myOrg().name+")":"")),50); }
 function logout(all){ SESSION=null; sDel(SESS_KEY); closeDrawer(); goLogin(all?"Wylogowano ze wszystkich urządzeń.":"Wylogowano. Do zobaczenia!"); }
 function backupCodes(){ const al="abcdefghjkmnpqrstuvwxyz23456789"; return Array.from({length:8},()=>{ const b=crypto.getRandomValues(new Uint8Array(8)); const s=Array.from(b,x=>al[x%al.length]).join(""); return s.slice(0,4)+"-"+s.slice(4); }); }
 function setErr(m){ A.err=m; render(); const f=$("#main [role=alert]"); f&&f.focus&&f.setAttribute("tabindex","-1"); }
@@ -1726,14 +1882,7 @@ function myAccountHTML(){
         <p class="auth-tip">Po zmianie hasła wylogujemy Cię z innych urządzeń.</p></form>
     </div></section>`; }
 function usersCardHTML(){
-  return `<section class="card" style="grid-column:1/-1"><div class="card-h"><h2>Użytkownicy pulpitu</h2><button class="btn action sm" type="button" data-act="addUser">${ico("plus")}Zaproś osobę</button></div>
-    <div class="tbl-wrap"><table class="users ltable"><thead><tr><th>Osoba</th><th>Rola</th><th>Stan konta</th><th>Kod z aplikacji</th><th></th></tr></thead><tbody>
-    ${ACCOUNTS.map(a=>`<tr><td><b>${esc(a.name)}</b>${a.email===ME.email?' <span class="sub" style="display:inline">(Ty)</span>':""}<span class="sub">${esc(a.email)}</span></td><td>${esc(a.role)}<span class="sub">pełny dostęp</span></td>
-      <td>${a.st==="active"?`<span class="st st-ok">${sico("check")}Aktywne</span><span class="sub">ostatnio ${a.last?esc(dShort(a.last)):"—"}</span>`:a.st==="blocked"?`<span class="st st-err">${sico("x")}Zablokowane</span>`:`<span class="st st-muted">${sico("clock")}Zaproszone</span><span class="sub">czeka na ustawienie hasła od ${esc(dShort(a.invited))}</span>`}</td>
-      <td>${a.tfa?"włączony":"—"}</td>
-      <td class="uact">${a.st==="invited"?`<a class="btn ghost sm" href="#ustaw-haslo-${esc(a.tok)}">Otwórz zaproszenie <span class="demo-tag">podgląd</span></a><button class="btn ghost sm danger" type="button" data-act="revokeUser" data-em="${esc(a.email)}">Cofnij</button>`:a.email!==ME.email&&a.st==="active"?`<button class="btn ghost sm danger" type="button" data-act="blockUser" data-em="${esc(a.email)}">Zablokuj dostęp</button>`:a.st==="blocked"?`<button class="btn ghost sm" type="button" data-act="unblockUser" data-em="${esc(a.email)}">Przywróć</button>`:""}</td></tr>`).join("")}
-    </tbody></table></div>
-    <p class="card-b muted-s" style="margin:0;padding-top:12px">Nowe osoby dostają dostęp tylko przez zaproszenie. Link w zaproszeniu jest ważny 72 godziny; osoba sama ustawia hasło i kod z aplikacji – administrator nigdy nie zna jej hasła.</p></section>`; }
+  return `${may("staff")?`<section class="card"><div class="card-h"><h2>Pracownicy ESKANDERA</h2><a class="btn sm" href="#pracownicy">Otwórz</a></div><div class="card-b"><p style="margin:0">Konta, uprawnienia i zakres projektów są w zakładce „Pracownicy”. Kontrahentów i biura księgowe dodajesz w zakładce „Kontrahenci”.</p></div></section>`:""}${demoCard()}`; }
 function inviteModal(err,v){ v=v||{};
   openModal("Zaproś osobę do pulpitu",`<form class="aform" id="fInvite" novalidate>${err?`<div class="auth-err" role="alert">${esc(err)}</div>`:""}
     <div class="af"><label for="iName">Imię i nazwisko lub nazwa działu</label><input class="inp" id="iName" value="${esc(v.name||"")}" data-autofocus></div>
@@ -1772,6 +1921,9 @@ document.addEventListener("submit",e=>{
     if(!em||!pw) return setErr(!em?"Wpisz e-mail.":"Wpisz hasło.");
     if(!EMAIL_RE.test(em)) return setErr("Ten adres e-mail jest niepełny.");
     const acc=accBy(em);
+    if(acc&&acc.st==="invited"&&acc.temp&&fnv(pw)===acc.temp){ if(acc.until&&acc.until<stamp()) return setErr("Hasło tymczasowe wygasło (było ważne 72 godziny). Poproś ESKANDER o nowe.");
+      A.err=""; A.setStep="pw"; logEv({who:acc.name,org:acc.org,grp:"Konta",act:"Logowanie hasłem tymczasowym – wymagana zmiana hasła"}); location.hash="ustaw-haslo-"+acc.tok; return; }
+    if(acc&&acc.st==="disabled"&&pw.length>=12) return setErr("To konto jest wyłączone. Skontaktuj się z administratorem swojej organizacji.");
     if(!acc||acc.st!=="active"||pw.length<12){ A.tries++; return setErr(A.tries>=5?"Za dużo nieudanych prób. Spróbuj ponownie za 15 minut albo ustaw nowe hasło przez „Nie pamiętam hasła”.":`Nieprawidłowy e-mail lub hasło. Zostało prób: ${5-A.tries}.`); }
     A.pending=acc.email; A.err=""; location.hash="kod"; return; }
   if(id==="fCode"){ const c=$("#cCode").value; if(!/^\d{6}$/.test(c)) return setErr("Wpisz 6 cyfr z aplikacji.");
@@ -1784,7 +1936,8 @@ document.addEventListener("submit",e=>{
     A.setStep="2fa"; A.err=""; render(); window.scrollTo(0,0); return; }
   if(id==="f2fa"){ const c=$("#tCode").value; if(!/^\d{6}$/.test(c)) return setErr("Wpisz 6 cyfr z aplikacji."); if(c==="000000") return setErr("Kod się nie zgadza. Sprawdź, czy zegar w telefonie ustawia się automatycznie, i wpisz aktualny kod.");
     A.backup=backupCodes(); A.setStep="codes"; A.err=""; render(); window.scrollTo(0,0); return; }
-  if(id==="fBackup"){ const acc=tokAcc(route().tok); if(acc){ acc.st="active"; acc.tfa=true; delete acc.tok; saveAcc(); A.email=acc.email; }
+  if(id==="fBackup"){ const acc=tokAcc(route().tok); if(acc){ const inv=DB.invites.find(x=>x.tok===acc.tok&&x.st==="active"); if(inv){ inv.st="used"; inv.usedAt=stamp(); }
+      acc.st="active"; acc.tfa=true; delete acc.tok; delete acc.temp; delete acc.until; saveAcc(); logEv({who:acc.name,org:acc.org||"esk",grp:"Konta",act:"Aktywacja konta (hasło i kod z aplikacji ustawione)"}); A.email=acc.email; }
     SESSION=null; sDel(SESS_KEY); goLogin("Konto jest gotowe. Zaloguj się nowym hasłem i kodem z aplikacji."); return; }
   if(id==="fChange"){ if(!$("#cOld").value){ toast("Wpisz obecne hasło."); $("#cOld").focus(); return; }
     if(!pwChecks($("#sPass").value,$("#sPass2").value,accBy(ME.email)).every(c=>c.ok)) return;
@@ -1827,8 +1980,903 @@ function loadDemo(){
       c:cl,t:{zakres:"",kwota:"",od:"",do:"",miejsce:""},log:[log]});
   });
 }
+/* ---------- elementy sprawy: pakiet, grupa, ostrzeżenia (używane przez widoki pulpitu) ---------- */
+const SEEN={}; // odsłonięcia danych w tej sesji (każde zapisane w historii)
+function pkLine(c){ const p=c.pk, b=orgById(p.biuro||(projById(c.proj)||{}).biuro);
+  switch(p.st){
+    case "czeka": return "Umowa podpisana, rachunek się generuje.";
+    case "blad_ra": return "Umowa podpisana, ale rachunku nie udało się wygenerować.";
+    case "brak_biura": return "Rachunek gotowy. Pakiet czeka, bo projekt nie ma biura księgowego.";
+    case "gotowy": return `Rachunek ${c.ra.nr} gotowy. Pakiet czeka na przekazanie do ${b?b.name:"biura"}.`;
+    case "przekazywanie": return "Trwa zapis pakietu na koncie biura.";
+    case "przekazany": return `Pakiet przekazany do ${b?b.name:"biura"} ${dLong(p.at)}.`;
+    case "pobrany": return `Biuro ${b?b.name:""} pobrało pakiet ${dLong(p.dl||p.at)}.`;
+    case "blad_prz": return "Nie udało się przekazać pakietu do biura.";
+  } return ""; }
+function packHTML(c){ if(!c.um&&!c.ra&&!c.pk) return "";
+  return `<section class="dsec"><h3>Umowa, rachunek i pakiet</h3><dl class="rows">
+    ${c.um?`<dt>Umowa</dt><dd class="mono">${esc(c.um.nr)} · wersja ${c.um.ver}${c.um.sim?' <span class="demo-tag">symulacja</span>':""}</dd>`:""}
+    ${c.ra?`<dt>Rachunek</dt><dd>${c.ra.nr?`<span class="mono">${esc(c.ra.nr)}</span><span class="sub">${esc(c.ra.tpl||"")} · powiązany z podpisaną wersją umowy</span>`:`<span class="st st-err">${sico("alert")}błąd</span><span class="sub">${esc(c.ra.err)}</span>`}</dd>`:""}
+    ${c.pk?`<dt>Pakiet</dt><dd>${pkBadge(c.pk.st)}<span class="sub">${esc(pkLine(c))}${c.pk.err?" "+esc(c.pk.err):""}</span>${pkActions(c,true)?`<div class="dsecbtn" style="margin-top:8px">${pkActions(c,true)}</div>`:""}</dd>`:""}
+  </dl></section>`; }
+function grpHTML(c){ if(!c.proj) return ""; const p=projById(c.proj); if(!p||!may("forms")) return "";
+  return `<section class="dsec"><h3>Grupa</h3><div class="grow">${sel("dGrp",p.groups.filter(g=>!g.arch||g.id===c.grp).map(g=>[g.id,g.n+(g.arch?" (zarchiwizowana)":"")]),c.grp,"Grupa")}<button class="btn ghost sm" type="button" data-act="changeGrp" data-id="${c.id}">Przenieś</button></div></section>`; }
+function warnHTML(c,W){ if(!W.length) return `<div id="wPanel"></div>`; const res=c.wres||{};
+  return `<div class="wpanel" id="wPanel" role="region" aria-labelledby="wT"><h2 id="wT">Do sprawdzenia <span class="vb ${wOpen(c,W).length?"bad":"ok"}">${wOpen(c,W).length?wOpen(c,W).length+" do rozpatrzenia":"rozpatrzone"}</span></h2>
+    <p class="muted-s">Ostrzeżenia nie blokują pracy, ale zatwierdzenie jest możliwe dopiero po rozpatrzeniu wszystkich. Kontrahent ich nie widzi.</p>
+    <ul>${W.map(w=>{ const r=res[w.k]; return `<li class="w-${w.kind}${w.strong?" strong":""}${r?" done":""}"><p><b>${w.kind==="dup"?"Możliwy duplikat":"Rozbieżność do oceny"}:</b> ${esc(w.t)}</p>
+      ${r?`<p class="wres">${sico("check")}${esc(r.how)}${r.why?": "+esc(r.why):""} · ${esc(r.by)}, ${esc(dShort(r.at))} ${esc(hm(r.at))}</p>`:!may("verify")?`<p class="muted-s">Rozpatrzenie wymaga uprawnienia „Weryfikacja i zatwierdzanie”.</p>`
+      :w.kind==="dup"?`<div class="wbtns">${w.pid?`<button class="btn sm" type="button" data-act="wMerge" data-id="${c.id}" data-pid="${w.pid}">To ta sama osoba – połącz z kartoteką</button>`:""}<button class="btn ghost sm" type="button" data-act="wKeep" data-id="${c.id}" data-w="${w.k}">To osobne zgłoszenie – zostaw oba</button><button class="btn ghost sm danger" type="button" data-act="wCancel" data-id="${c.id}">Anuluj to zgłoszenie</button></div>`
+      :`<div class="wbtns"><input class="inp" id="wr-${w.k}" placeholder="Krótkie uzasadnienie, np. potwierdzono telefonicznie" aria-label="Uzasadnienie"><button class="btn sm" type="button" data-act="wOk" data-id="${c.id}" data-w="${w.k}">Sprawdziłem</button>${may("forms")?`<button class="btn ghost sm" type="button" data-act="returnForm" data-id="${c.id}">Zwróć do uzupełnienia</button>`:""}</div>`}</li>`; }).join("")}</ul></div>`; }
+function goWhy(c,d,errs,wo){ const n=Object.keys(errs).length;
+  if(["zwer","podpisy"].includes(c.st)) return vChanges(d).length?"Zapis zmian unieważni zatwierdzenie.":"Dane są zatwierdzone. Zmień pole, aby zapisać nową wersję.";
+  if(n) return `Uzupełnij ${n===1?"1 pole":`${n} pola`} oznaczone na czerwono, aby zatwierdzić.`;
+  if(wo.length) return `Rozpatrz ${wo.length} ${pl(wo.length,"ostrzeżenie","ostrzeżenia","ostrzeżeń")} w panelu „Do sprawdzenia”.`;
+  if(vChanges(d).some(x=>/PESEL|rachunku/.test(x.l))&&!String(d.reason||"").trim()) return "Wpisz powód zmiany PESEL-u lub numeru rachunku.";
+  return ""; }
+const maskD=d=>({...d,c:{...d.c,pesel:d.c.pesel?tail(d.c.pesel):"",konto:d.c.konto?tail(d.c.konto):""}});
+function approve(c){
+  if(!guard("verify","Zatwierdzenie danych")) return;
+  const d=draftOf(c); if(Object.keys(vErrors(d)).length){ toast("Najpierw uzupełnij braki."); return; }
+  const wo=wOpen(c,warnsFor(c,d)); if(wo.length){ toast("Najpierw rozpatrz ostrzeżenia w panelu „Do sprawdzenia”."); return; }
+  const ch=vChanges(d), ts=stamp(), why=String(d.reason||"").trim();
+  if(ch.some(x=>/PESEL|rachunku/.test(x.l))&&!why){ toast("Wpisz powód zmiany PESEL-u lub numeru rachunku."); return; }
+  if(ch.length&&!may("edit")){ deny("edit","Zmiana danych przy weryfikacji"); return; }
+  Object.assign(c,{kind:d.kind,tpl:d.tpl,c:{...d.c},t:{...d.t}});
+  const snap=snapOf(c); c.appr={hash:hashOf(snap),at:ts,by:ME.name,snap}; const was=c.st;
+  Object.assign(c,{st:"zwer",since:ts,changed:ts,changedWhat:was==="ponw"?"Zweryfikowano ponownie":"Zweryfikowano",err:null,reverify:null,fixed:null});
+  if(ch.length){ caseLog(c,"Poprawiono przed zatwierdzeniem: "+ch.map(x=>x.l.toLowerCase()).join(", ")+(why?` – powód: ${why}`:"")+` (${ME.name})`);
+    logEv({grp:"Weryfikacja",act:"Korekta pól: "+ch.map(x=>x.l.toLowerCase()).join(", "),cs:nrOf(c),proj:c.proj,det:ch.map(x=>`${x.l}: było ${/PESEL|rachunku/.test(x.l)?tail(x.was):x.was||"puste"}`).join("; "),sens:ch.filter(x=>/PESEL|rachunku/.test(x.l)).map(x=>`${x.l}: było ${x.was}`).join("; ")}); }
+  caseLog(c,`Zatwierdzono dane${was==="ponw"?" ponownie":""} (${ME.name}) · odcisk ${c.appr.hash}`); logEv({grp:"Weryfikacja",act:"Zatwierdzenie danych"+(was==="ponw"?" (ponowne)":""),cs:nrOf(c),proj:c.proj});
+  delete VD[c.id];
+  openModal("Dane zweryfikowane",`<p class="mlead">Zapisaliśmy zatwierdzoną wersję danych (${esc(ts)}, ${esc(ME.name)}). Każda późniejsza zmiana pola użytego w umowie lub rachunku przeniesie sprawę do „Do ponownej weryfikacji”.</p>
+    <p class="mnote">Następny krok: <b>Wygeneruj umowę i wyślij do podpisu</b>${may("sign")?"":" – wymaga uprawnienia „Generowanie umów i podpis”"}. <span class="demo-tag">podgląd</span> PDF i Autenti są symulowane.</p>
+    <div class="mbtns"><a class="btn ghost" href="#pulpit" data-act="closeDrawer">Wróć do kolejki</a>${may("sign")?`<button class="btn action" type="button" data-act="generate" data-id="${c.id}" data-autofocus>Wygeneruj umowę i wyślij do podpisu</button>`:""}</div>`);
+  location.hash="sprawa-"+c.id; }
+function saveReverify(c){
+  if(!guard("edit","Zmiana danych po zatwierdzeniu")) return; const d=draftOf(c), ch=vChanges(d); if(!ch.length) return;
+  const wasSign=c.st==="podpisy"; Object.assign(c,{kind:d.kind,tpl:d.tpl,c:{...d.c},t:{...d.t}});
+  const names=ch.map(x=>x.l.toLowerCase()).join(", "), ts=stamp();
+  Object.assign(c,{st:"ponw",since:ts,changed:ts,changedWhat:"Zmiana po zatwierdzeniu",reverify:names,signed:{}});
+  caseLog(c,`Zmieniono po zatwierdzeniu: ${names} (${ME.name}) – zatwierdzenie unieważnione${wasSign?", umowa wycofana z podpisu (symulacja)":""}`);
+  logEv({grp:"Weryfikacja",act:"Unieważnienie zatwierdzenia po zmianie: "+names+(wasSign?" · wycofanie z podpisu":""),cs:nrOf(c),proj:c.proj,det:ch.map(x=>`${x.l}: było ${/PESEL|rachunku/.test(x.l)?tail(x.was):x.was||"puste"}`).join("; ")});
+  delete VD[c.id]; location.hash="sprawa-"+c.id; toast("Zapisano. Sprawa wymaga ponownej weryfikacji – wysłanie umowy jest zablokowane."); }
+/* ================= PaktoDigital: organizacje, projekty, grupy, uprawnienia, historia =================
+   Makieta: cały stan pokazowy w pamięci przeglądarki (localStorage). W wersji docelowej te same reguły
+   sprawdza serwer przy każdej operacji (reguły dostępu na poziomie wierszy), a nie ekran. */
+Object.assign(ICON,{
+  truck:'<path d="M3 6h11v10H3z"/><path d="M14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="1.8"/><circle cx="17.5" cy="18" r="1.8"/>',
+  folder:'<path d="M3 7a1 1 0 0 1 1-1h5l2 2h9a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/>',
+  building:'<rect x="4" y="3" width="16" height="18" rx="1"/><path d="M8 7h2M14 7h2M8 11h2M14 11h2M8 15h2M14 15h2M10 21v-3h4v3"/>',
+  user:'<circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.8 3.6-6 7-6s6.2 2.2 7 6"/>',
+  hist:'<circle cx="12" cy="12" r="8"/><path d="M12 7.5V12l3 2"/>',
+  box:'<path d="M3.5 7.5L12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5L12 12l8.5-4.5M12 12v9"/>',
+  chat:'<path d="M4 5h16v11H9l-5 4z"/>',
+});
+const DB_KEY="pakto-demo-stan-v1";
+const PERMS=[
+  ["forms","Obsługa formularzy","Przeglądać zgłoszenia, wysyłać formularze, zwracać do uzupełnienia, przenosić między grupami"],
+  ["sens","Podgląd danych wrażliwych","Odsłaniać PESEL, numer rachunku i dokumentu, otwierać załączniki (każde odsłonięcie w historii)"],
+  ["edit","Edycja danych","Poprawiać dane osoby i warunki umowy"],
+  ["verify","Weryfikacja i zatwierdzanie","Zatwierdzać dane, rozpatrywać ostrzeżenia"],
+  ["sign","Generowanie umów i podpis","Generować PDF, wysyłać do podpisu, wycofywać z podpisu"],
+  ["csv","Eksport CSV","Pobierać dane do programu kadrowo-płacowego"],
+  ["groups","Zarządzanie grupami","Tworzyć, zmieniać nazwy, archiwizować grupy"],
+  ["biuro","Przekazywanie do biura","Zatwierdzać i ponawiać przekazanie pakietów"],
+  ["hist","Historia działań","Przeglądać historię wszystkich spraw w swoich projektach"],
+  ["proj","Projekty i ustawienia","Tworzyć projekty, wybierać biuro i tryb przekazania, wzory dokumentów"],
+  ["kontr","Kontrahenci","Tworzyć konta kontrahentów, zaproszenia i kody, oznaczać biuro księgowe"],
+  ["staff","Konta pracowników","Tworzyć i wyłączać subkonta ESKANDERA, zmieniać uprawnienia (nigdy szersze niż własne)"],
+];
+const PNAME=Object.fromEntries(PERMS.map(p=>[p[0],p[1]]));
+const ALLP=PERMS.map(p=>p[0]);
+const PTPL={
+  full:{l:"Pełny dostęp",p:ALLP},
+  kadry:{l:"Kadry",p:ALLP.filter(p=>!["staff","kontr","proj"].includes(p))},
+  obsl:{l:"Obsługa formularzy",p:["forms","groups"]},
+  view:{l:"Tylko podgląd",p:["hist"]},
+};
+const tplOfPerms=p=>{ const s=[...p].sort().join(); const k=Object.keys(PTPL).find(k=>[...PTPL[k].p].sort().join()===s); return k?PTPL[k].l:"Własny zestaw"; };
+const KPERMS=[["fill","Wypełnianie i przekazywanie"],["fix","Poprawianie zwróconych"],["view","Podgląd stanów"]];
+const PK={
+  czeka:{l:"Czeka na rachunek",tone:"muted",ic:"clock"},
+  blad_ra:{l:"Błąd rachunku",tone:"err",ic:"alert"},
+  brak_biura:{l:"Brak biura",tone:"warn",ic:"alert"},
+  gotowy:{l:"Gotowy do przekazania",tone:"muted",ic:"doc"},
+  przekazywanie:{l:"Przekazywanie",tone:"muted",ic:"sync"},
+  przekazany:{l:"Przekazany",tone:"ok",ic:"check"},
+  pobrany:{l:"Pobrany przez biuro",tone:"ok",ic:"check"},
+  blad_prz:{l:"Błąd przekazania",tone:"err",ic:"alert"},
+};
+const pkBadge=st=>`<span class="st st-${PK[st].tone}">${sico(PK[st].ic)}${esc(PK[st].l)}</span>`;
+const RA_TPL="Rachunek do umowy zlecenia – wersja 1 (robocza)";
+const nowMs=()=>Date.now();
+const isoMs=ms=>{ const t=new Date(ms); return `${t.getFullYear()}-${pad(t.getMonth()+1)}-${pad(t.getDate())} ${pad(t.getHours())}:${pad(t.getMinutes())}`; };
+const tail=v=>{ const s=String(v||"").replace(/\s/g,""); return s?"•••• "+s.slice(-4):"—"; };
+function fnv(s){ let h=0x811c9dc5; for(const ch of String(s)){ h^=ch.charCodeAt(0); h=Math.imul(h,16777619)>>>0; } return h.toString(16).padStart(8,"0"); }
+const uid=p=>p+"-"+Date.now().toString(36)+Math.floor(Math.random()*1e4).toString(36);
+
+/* ---------- dane pokazowe ---------- */
+function seedDB(){
+  const og=p=>({id:"g-"+p+"-og",n:"Ogólne",fixed:true});
+  const orgs=[
+    {id:"esk",name:"ESKANDER",type:"esk"},
+    {id:"fil",name:"Filharmonia",type:"k",projects:["lato","jesien"],links:true,until:"2027-12-31",active:true,contact:"Tomasz Rak",since:"2026-10-02"},
+    {id:"teatr",name:"Teatr Miejski",type:"k",projects:["lato"],links:false,until:"2027-09-30",active:true,contact:"Beata L.",since:"2026-11-05"},
+    {id:"chor",name:"Chór Kameralny",type:"k",projects:["lato"],links:false,until:"2027-09-30",active:true,contact:"(konto jeszcze nie założone)",since:"2026-12-01"},
+    {id:"abc",name:"Biuro Rachunkowe ABC",type:"k",biuro:true,projects:[],active:true,contact:"Krystyna W.",since:"2026-09-15"},
+    {id:"bkn",name:"Biuro Księgowe Nowak",type:"k",biuro:true,projects:[],active:false,contact:"Adam Nowak",since:"2026-10-20"},
+  ];
+  const proj=[
+    {id:"p26",name:"Bieżące zlecenia 2026",biuro:"abc",mode:"approve",tplU:"Umowa zlecenia – standard, wersja 2",tplR:RA_TPL,orgs:[],
+      groups:[og("p26"),{id:"g-p26-mag",n:"Magazyn"},{id:"g-p26-szk",n:"Szkolenia i biuro"}]},
+    {id:"lato",name:"Lato w Amfiteatrze 2027",biuro:"abc",mode:"auto",tplU:"Umowa zlecenia – standard, wersja 2",tplR:RA_TPL,orgs:["fil","teatr","chor"],
+      groups:[og("lato"),{id:"g-lato-wid",n:"Obsługa widowni",orgs:["fil","teatr"]},{id:"g-lato-tech",n:"Technika sceny",orgs:["fil"]},{id:"g-lato-bar",n:"Bar i catering",orgs:["fil","teatr"],arch:true}]},
+    {id:"jesien",name:"Jesień Filharmoniczna 2027",biuro:"bkn",mode:"approve",tplU:"Umowa zlecenia – standard, wersja 2",tplR:RA_TPL,orgs:["fil"],
+      groups:[og("jesien"),{id:"g-jes-orch",n:"Orkiestra – pomoc techniczna",orgs:["fil"]}]},
+    {id:"gala",name:"Gala Sylwestrowa 2026",biuro:null,mode:"auto",tplU:"Umowa zlecenia – standard, wersja 2",tplR:null,orgs:[],groups:[og("gala")]},
+  ];
+  const d=n=>isoMs(nowMs()-n*864e5);
+  const invites=[
+    {id:"inv1",org:"fil",method:"link",email:"tomasz.rak@filharmonia.example",tok:"zapr-fil-start",by:"Igor T.",at:"2026-10-01 10:00",until:"2026-10-08 10:00",st:"used"},
+    {id:"inv2",org:"teatr",method:"code",code:"ESK-PQ8N-4FJC",by:"Igor T.",at:"2026-11-04 12:00",until:"2026-11-11 12:00",st:"used"},
+    {id:"inv3",org:"chor",method:"code",code:"ESK-7KQ4-M2XP",by:"Igor T.",at:d(1),until:isoMs(nowMs()+6*864e5),st:"active"},
+    {id:"inv4",org:"chor",method:"link",email:"chor@chor.example",tok:"zapr-chor-stary",by:"Igor T.",at:d(12),until:d(5),st:"active"},
+    {id:"inv5",org:"chor",method:"code",code:"ESK-HX3V-6TYB",by:"Igor T.",at:d(3),until:isoMs(nowMs()+4*864e5),st:"revoked"},
+    {id:"inv6",org:"chor",method:"code",code:"ESK-W9RT-3HZD",by:"Igor T.",at:d(15),until:d(8),st:"active"},
+    {id:"inv7",org:"teatr",method:"link",email:"nowy@teatr.example",tok:"zapr-teatr-uniewaz",by:"Igor T.",at:d(2),until:isoMs(nowMs()+5*864e5),st:"revoked"},
+  ];
+  // sprawy z pulpitu: projekt, grupa, źródło, rozdzielone dane osób
+  const fix={"um-2026-0048":["p26","g-p26-szk","97 1090 1014 7034 2366 7127 6842"],"um-2026-0047":["p26","g-p26-mag","74 1140 2004 6018 1590 8301 6613","92061543178"],
+    "um-2026-0046":["p26","g-p26-og"],"um-2026-0045":["p26","g-p26-szk","04 1240 2024 8465 6321 2233 0792","90010593854"],"um-2026-0044":["gala","g-gala-og","22 1240 2024 5797 5432 3194 8757"],
+    "um-2026-0043":["p26","g-p26-mag"],"um-2026-0042":["p26","g-p26-og"],"um-2026-0041":["p26","g-p26-mag","16 1090 1014 9482 1993 5181 9093"],
+    "um-2026-0040":["p26","g-p26-og","23 1240 2024 1147 1049 7465 0752"],"um-2026-0039":["p26","g-p26-szk","32 1090 1014 1862 5276 0189 5559"],"um-2026-0038":["p26","g-p26-mag"]};
+  CASES.forEach(c=>{ const f=fix[c.id]; if(!f) return; c.proj=f[0]; c.grp=f[1]; if(f[2]) c.c.konto=f[2]; if(f[3]) c.c.pesel=f[3]; c.src={org:"esk",via:"osoba"}; });
+  const base=(o)=>({log:[],changed:o.since,changedWhat:"",kind:"zl",tpl:"zl-std",...o});
+  const T=(zakres,kwota,od,dd,miejsce)=>({zakres,kwota:String(kwota),od,do:dd,miejsce});
+  const P=(imie,nazwisko,pesel,adres,email,tel,konto)=>({imie,nazwisko,pesel,adres,email,tel,konto});
+  const add=[
+    base({id:"zg-2027-0101",nr:"ZG/2027/0101",proj:"lato",grp:"g-lato-wid",src:{org:"fil",user:"Ewa M."},st:"weryf",since:"2026-12-03 14:05",changedWhat:"Przekazane przez Filharmonię",p:"",
+      c:P("Paweł","Lewandowski","92061509875","ul. Zielona 7, 30-002 Kraków","pawel.l@example.com","+48 505 666 777","69 1020 1026 0268 5995 2890 7866"),t:T("Obsługa widowni – spektakle letnie",3600,"2027-06-15","2027-08-31","Amfiteatr, Kraków"),
+      log:[["2026-12-03 13:40","Filharmonia (Ewa M.) wypełniła formularz z osobą"],["2026-12-03 14:05","Przekazano do ESKANDERA · grupa „Obsługa widowni”"]]}),
+    base({id:"zg-2027-0102",nr:"ZG/2027/0102",proj:"lato",grp:"g-lato-wid",src:{org:"teatr",user:"Beata L."},st:"weryf",since:"2026-12-03 16:20",changedWhat:"Przekazane przez Teatr Miejski",p:"",
+      c:P("Marta","Zając","85072136967","ul. Lea 40/3, 30-052 Kraków","marta.zajac@example.com","+48 600 111 222","53 1020 1026 1485 2538 8853 9336"),t:T("Obsługa widowni – bileterka",3200,"2027-06-15","2027-08-31","Amfiteatr, Kraków"),
+      log:[["2026-12-03 16:20","Przekazano do ESKANDERA · grupa „Obsługa widowni”"]]}),
+    base({id:"zg-2027-0103",nr:"ZG/2027/0103",proj:"lato",grp:"g-lato-tech",src:{org:"fil",user:"Karol P."},st:"weryf",since:"2026-12-04 08:15",changedWhat:"Przekazane przez Filharmonię",p:"",
+      c:P("Marta","Zając","85072136967","ul. Lea 40/3, 30-052 Kraków","m.zajac@example.com","+48 511 400 300","53 1020 1026 1485 2538 8853 9336"),t:T("Pomoc przy oświetleniu sceny",2800,"2027-06-20","2027-08-31","Amfiteatr, Kraków"),
+      log:[["2026-12-04 08:15","Przekazano do ESKANDERA · grupa „Technika sceny”"]]}),
+    base({id:"zg-2027-0104",nr:"ZG/2027/0104",proj:"lato",grp:"g-lato-wid",src:{org:"fil",user:"Ewa M."},st:"popr",since:"2026-12-03 11:00",changedWhat:"Zwrócono do poprawy",p:"",
+      c:P("Kamil","Wróbel","97120150830","ul. Rydla 12, 30-087 Kraków","kamil.wrobel@example.com","","25 1240 2024 1760 3137 2159 010"),t:T("Obsługa szatni",2400,"2027-06-15","2027-08-31","Amfiteatr, Kraków"),
+      ret:{at:"2026-12-03 11:00",by:"Igor T.",to:"fil",fields:{"c.konto":"Numer rachunku ma 25 cyfr – sprawdź go z osobą.","c.tel":"Brakuje numeru telefonu (potrzebny do kodu SMS przy podpisie)."}},
+      log:[["2026-12-02 15:10","Przekazano do ESKANDERA · grupa „Obsługa widowni”"],["2026-12-03 11:00","Zwrócono do uzupełnienia: numer rachunku, telefon (Igor T.)"]]}),
+    base({id:"zg-2027-0105",nr:"ZG/2027/0105",proj:"lato",grp:"g-lato-tech",src:{org:"fil",user:"Ewa M."},st:"przyg",since:"2026-12-04 09:02",changedWhat:"Szkic",p:"",
+      c:P("Natalia","Kurek","","","natalia.kurek@example.com","",""),t:T("",0,"","",""),log:[["2026-12-04 09:02","Utworzono szkic (Ewa M.)"]]}),
+    base({id:"zg-2027-0106",nr:"ZG/2027/0106",proj:"lato",grp:"g-lato-og",grpNote:"Wybrana grupa „Bar i catering” nie była już dostępna, więc zgłoszenie trafiło do grupy Ogólne.",src:{org:"fil",user:"Ewa M."},st:"weryf",since:"2026-12-02 17:45",changedWhat:"Przekazane przez Filharmonię",p:"",
+      c:P("Robert","Malinowski","80080812797","os. Centrum C 4/12, 31-929 Kraków","r.malinowski@example.com","+48 512 300 400","40 1240 2024 7412 1547 2803 8528"),t:T("Obsługa baru dla gości",3000,"2027-06-15","2027-08-31","Amfiteatr, Kraków"),
+      log:[["2026-12-02 17:45","Przekazano do ESKANDERA · grupa „Ogólne” (wybrana grupa „Bar i catering” była już niedostępna)"]]}),
+    base({id:"zg-2027-0107",nr:"ZG/2027/0107",proj:"lato",grp:"g-lato-wid",src:{org:"teatr",user:"Beata L."},st:"zwer",since:"2026-12-02 10:30",changedWhat:"Zweryfikowano",p:"",
+      c:P("Agnieszka","Lis","93053057723","ul. Karmelicka 20/5, 31-128 Kraków","a.lis@example.com","+48 513 200 100","59 1020 1026 2882 0018 2633 0434"),t:T("Obsługa widowni – parking",2600,"2027-06-15","2027-08-31","Amfiteatr, Kraków"),
+      log:[["2026-12-01 12:00","Przekazano do ESKANDERA · grupa „Obsługa widowni”"],["2026-12-02 10:30","Zatwierdzono dane (Igor T.)"]]}),
+  ];
+  // podpisane umowy z pakietami (do listy „Do przekazania” i konta biura)
+  const NM=[["Adam","Kaczmarek","90010593854","04 1240 2024 8465 6321 2233 0792"],["Beata","Wojciechowska","94090319247","41 1240 2024 0913 9099 6030 8246"],["Cezary","Mazur","98091959439","82 1090 1014 8033 4018 7801 7598"],["Dorota","Krawczyk","83060663682","51 1090 1014 7290 2227 9180 5888"],["Emil","Piotrowski","99070332553","60 1090 1014 3735 3799 0751 1637"],["Filip","Grabowski","00230925416","02 1090 1014 5901 3962 4595 7117"],["Grażyna","Pawłowska","75050555251","15 1020 1026 1361 3412 5242 7316"],["Henryk","Michalski","87101058501","59 1020 1026 2882 0018 2633 0434"],["Iwona","Nowicka","91111161311","83 1140 2004 9548 6205 7986 8282"],["Jacek","Adamczyk","96021485742","14 1140 2004 3875 0047 4395 7551"],["Karolina","Dudek","02242228277","58 1240 2024 5167 6122 2029 7299"],["Łukasz","Zawadzki","01210772068","86 1140 2004 4788 7838 4837 2616"]];
+  const SG=[["p26","g-p26-mag","gotowy",1900],["p26","g-p26-mag","gotowy",2100],["p26","g-p26-szk","gotowy",1500],["p26","g-p26-og","gotowy",2400],["p26","g-p26-mag","gotowy",2050],["p26","g-p26-mag","gotowy",1750,true],["p26","g-p26-szk","gotowy",1300],
+    ["jesien","g-jes-orch","gotowy",2200],["jesien","g-jes-orch","gotowy",2300],["lato","g-lato-wid","przekazany",3100],["lato","g-lato-wid","pobrany",3300],["gala","g-gala-og","blad_ra",1600]];
+  SG.forEach(([pr,g,pst,kw,failOnce],i)=>{ const [im,na,pe,ko]=NM[i], n=30+i, nr="UM/2026/00"+n, at=`2026-11-${String(10+i).padStart(2,"0")} 15:${String(10+i).padStart(2,"0")}`;
+    const c=base({id:"um-2026-00"+n,nr,proj:pr,grp:g,src:{org:pr==="jesien"?"fil":"esk",user:pr==="jesien"?"Ewa M.":"",via:"osoba"},st:"podpisana",since:at,changedWhat:"Podpisana przez wszystkich",p:"",
+      c:P(im,na,pe,"ul. Przykładowa "+(i+1)+", 30-00"+(i%9)+" Kraków",(im+"."+na).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/ł/g,"l")+"@example.com","+48 600 2"+String(10+i)+" 3"+String(10+i),ko),
+      t:T(pr==="gala"?"Obsługa gali sylwestrowej":pr==="lato"?"Obsługa widowni":pr==="jesien"?"Pomoc techniczna przy koncertach":"Prace magazynowe",kw,"2026-11-01","2026-11-30","Kraków"),
+      signed:{firma:at,client:at}});
+    const verId="v-"+fnv(nr+pe+kw);
+    c.appr={hash:fnv(JSON.stringify([c.c,c.t])),at,by:"Igor T."}; c.um={nr,ver:1,verId,at,sim:true};
+    if(pst==="blad_ra"){ c.ra={err:"Projekt nie ma zatwierdzonego wzoru rachunku.",verId}; c.pk={st:"blad_ra",verId}; }
+    else { c.ra={nr:"RA/2026/00"+n,at,verId,tpl:RA_TPL,hash:fnv("ra"+verId)}; c.pk={st:pst,verId,biuro:(proj.find(p=>p.id===pr)||{}).biuro,at:pst!=="gotowy"?at:"",dl:pst==="pobrany"?"2026-11-29 08:30":"",failOnce:!!failOnce}; }
+    c.log=[[at,"Zatwierdzono dane (Igor T.)"],[at,"Wygenerowano umowę "+nr+" i wysłano do podpisu (symulacja)"],[at,"Podpisana przez wszystkich (symulacja)"],[at,c.ra.nr?"Wygenerowano rachunek "+c.ra.nr+" (System)":"Błąd rachunku: "+c.ra.err+" (System)"]];
+    add.push(c); });
+  const c39=CASES.find(c=>c.id==="um-2026-0039"); if(c39){ const verId="v-"+fnv("0039"); c39.appr={hash:"seed",at:"2026-11-25 13:50",by:"Igor T."}; c39.um={nr:c39.nr,ver:1,verId,at:"2026-11-25 13:50",sim:true}; c39.ra={nr:"RA/2026/0039",at:"2026-11-25 16:46",verId,tpl:RA_TPL,hash:fnv("ra"+verId)}; c39.pk={st:"gotowy",verId,biuro:"abc"}; c39.log.push(["2026-11-25 16:46","Wygenerowano rachunek RA/2026/0039 (System)"]); }
+  const c41=CASES.find(c=>c.id==="um-2026-0041"); if(c41){ c41.appr={hash:"seed",at:"2026-11-27 15:02",by:"Igor T."}; c41.um={nr:c41.nr,ver:1,verId:"v-"+fnv("0041"),at:"2026-11-27 15:02",sim:true}; }
+  const c40=CASES.find(c=>c.id==="um-2026-0040"); if(c40){ c40.appr={hash:"seed",at:"2026-11-26 10:40",by:"Igor T."}; c40.um={nr:c40.nr,ver:1,verId:"v-"+fnv("0040"),at:"2026-11-26 10:40",sim:true}; }
+  const c07=add.find(c=>c.id==="zg-2027-0107"); c07.appr={hash:fnv(JSON.stringify([c07.kind,c07.c,c07.t])),at:"2026-12-02 10:30",by:"Igor T.",snap:JSON.parse(JSON.stringify({kind:c07.kind,c:c07.c,t:c07.t}))};
+  const events=[
+    ["2026-10-01 10:00","Igor T.","esk","Konta","Wysłano zaproszenie e-mailem (link) dla organizacji Filharmonia","","","udane"],
+    ["2026-10-02 09:12","Tomasz Rak","fil","Konta","Użyto zaproszenia i założono konto główne","","","udane"],
+    ["2026-11-04 12:00","Igor T.","esk","Konta","Wygenerowano kod zaproszenia dla Teatr Miejski","","","udane"],
+    ["2026-11-25 16:46","System","esk","Rachunek i biuro","Wygenerowano rachunek RA/2026/0039","UM/2026/0039","p26","udane"],
+    ["2026-11-29 08:30","Krystyna W.","abc","Rachunek i biuro","Pobranie pakietu przez biuro","UM/2026/0040","lato","udane"],
+    ["2026-12-02 10:30","Igor T.","esk","Weryfikacja","Zatwierdzenie danych","ZG/2027/0107","lato","udane"],
+    ["2026-12-02 17:45","Ewa M.","fil","Formularz","Przekazanie do ESKANDERA · grupa „Bar i catering” niedostępna, zapisano w „Ogólne”","ZG/2027/0106","lato","udane"],
+    ["2026-12-03 11:00","Igor T.","esk","Formularz","Zwrot do uzupełnienia: numer rachunku, telefon","ZG/2027/0104","lato","udane"],
+    ["2026-12-03 14:05","Ewa M.","fil","Formularz","Przekazanie do ESKANDERA","ZG/2027/0101","lato","udane"],
+    ["2026-12-03 16:20","Beata L.","teatr","Formularz","Przekazanie do ESKANDERA","ZG/2027/0102","lato","udane"],
+    ["2026-12-04 08:15","Karol P.","fil","Formularz","Przekazanie do ESKANDERA","ZG/2027/0103","lato","udane"],
+  ].map(([at,who,org,grp,act,cs,pr,res],i)=>({id:"e"+i,at,who,org,grp,act,cs,proj:pr,res}));
+  return {v:1,cases:add.concat(CASES),orgs,proj,invites,events,seq:{zg:107,um:11}};
+}
+let DB=(()=>{ try{ const x=JSON.parse(localStorage.getItem(DB_KEY)||"null"); if(x&&x.v===1&&Array.isArray(x.cases)) return x; }catch(_){} return null; })();
+if(DB) CASES=DB.cases; else { DB=seedDB(); CASES=DB.cases; }
+// znane wcześniej rachunki osób (do ostrzeżenia „inny numer rachunku niż w poprzedniej umowie”)
+const KNOWN_KONTO={p6:"61 1090 1014 0000 0712 1981 2874",p2:"16 1090 1014 9482 1993 5181 9093",p5:"32 1090 1014 1862 5276 0189 5559"};
+let lastSaved="";
+function saveDB(){ DB.cases=CASES.filter(c=>!c.demo); const s=JSON.stringify(DB); if(s===lastSaved) return; lastSaved=s; try{ localStorage.setItem(DB_KEY,s); }catch(_){} }
+function reloadDB(){ try{ const x=JSON.parse(localStorage.getItem(DB_KEY)||"null"); if(x&&x.v===1){ DB=x; CASES=x.cases; lastSaved=JSON.stringify(x); loadDemo(); } }catch(_){} }
+function resetDemo(){ try{ localStorage.removeItem(DB_KEY); localStorage.removeItem(ACC_KEY); localStorage.removeItem(TRY_KEY); }catch(_){} location.hash="logowanie"; location.reload(); }
+
+/* ---------- kto jest zalogowany i co może ---------- */
+const meAcc=()=>accBy(ME.email)||{};
+const orgById=id=>DB.orgs.find(o=>o.id===id);
+const projById=id=>DB.proj.find(p=>p.id===id);
+const myOrgId=()=>meAcc().org||"esk";
+const myOrg=()=>orgById(myOrgId())||{id:"esk",type:"esk",name:"ESKANDER"};
+const isEsk=()=>myOrg().type==="esk";
+const isBiuro=()=>!!myOrg().biuro;
+const isK=()=>myOrg().type==="k"&&!myOrg().biuro;
+// uprawnienia czytane przy każdym wywołaniu – zmiana działa od razu, także w otwartej sesji
+function may(p){ const a=meAcc(); if(!a.email||a.st!=="active") return false;
+  if(isEsk()) return !!a.main||(a.perms||[]).includes(p);
+  if(p==="staff") return !!a.main; if(p==="hist") return !!a.main; return !!a.main||(a.kperms||[]).includes(p); }
+function inScope(pid){ const a=meAcc(); return !isEsk()?false:(a.main||a.scope==="all"||!a.scope||(Array.isArray(a.scope)&&a.scope.includes(pid))); }
+const escVisible=c=>!(c.st==="przyg"&&c.src&&c.src.org!=="esk")&&(!c.proj||inScope(c.proj));
+const kVisible=c=>!!c.src&&c.src.org===myOrgId();
+function deny(p,what){ toast(`Nie masz uprawnienia „${PNAME[p]||p}”. Poproś administratora o dostęp.`); logEv({grp:"Dane",act:(what||"Próba operacji")+" bez uprawnienia „"+(PNAME[p]||p)+"”",res:"nieudane"}); return false; }
+const guard=(p,what)=>may(p)||deny(p,what);
+const grpById=(pid,gid)=>((projById(pid)||{}).groups||[]).find(g=>g.id===gid);
+const grpName=c=>{ const g=grpById(c.proj,c.grp); return g?g.n+(g.arch?" (grupa zarchiwizowana)":""):"Ogólne"; };
+const projName=id=>(projById(id)||{}).name||"—";
+const srcName=c=>!c.src||c.src.org==="esk"?(c.src&&c.src.via==="osoba"?"Osoba przez link od ESKANDERA":"ESKANDER"):orgById(c.src.org).name+(c.src.user?` (${c.src.user})`:"");
+const nrOf=c=>c.um?c.um.nr:c.nr;
+
+/* ---------- historia działań: tylko dopisywanie ---------- */
+function logEv(o){ const a=meAcc(); const e={id:uid("e"),at:stamp(),who:o.who||(a.name||"—"),org:o.org||(o.who==="System"?"esk":myOrgId()),grp:o.grp,act:o.act,cs:o.cs||"",proj:o.proj||"",res:o.res||"udane",det:o.det||"",sens:o.sens||""};
+  DB.events.push(e); return e; }
+function caseLog(c,txt){ c.log.push([stamp(),txt]); c.changed=stamp(); }
+
+/* ---------- ostrzeżenia przy weryfikacji (tylko po stronie ESKANDERA) ---------- */
+const nd=s=>String(s||"").replace(/\D/g,"");
+function warnsFor(c,d){
+  const W=[], pes=nd(d.c.pesel), kon=nd(d.c.konto), others=CASES.filter(x=>x.id!==c.id&&!x.demo&&x.st!=="przyg");
+  if(pes){ const dup=others.find(x=>x.proj===c.proj&&nd(x.c.pesel)===pes&&!["podpisana","odrzucona","anul"].includes(x.st));
+    if(dup) W.push({k:"dup-proj",kind:"dup",t:`Ten sam PESEL ma już otwarte zgłoszenie w tym projekcie: ${nrOf(dup)} (${cname(dup)}, ${srcName(dup)}).`});
+    const pp=!c.p&&PEOPLE.find(p=>nd(p.pesel)===pes);
+    if(pp) W.push({k:"dup-kart",kind:"dup",t:`Osoba o tym PESEL-u jest w kartotece: ${pp.n}.`,pid:pp.id}); }
+  if(kon){ const o=others.find(x=>nd(x.c.konto)===kon&&nd(x.c.pesel)!==pes); if(o) W.push({k:"konto-inny",kind:"diff",t:`Ten sam numer rachunku ma inna osoba: ${cname(o)} (${nrOf(o)}).`});
+    const prev=c.p&&KNOWN_KONTO[c.p]; if(prev&&nd(prev)!==kon) W.push({k:"konto-zmiana",kind:"diff",strong:true,t:`Numer rachunku inny niż w poprzedniej umowie tej osoby (było ${tail(prev)}, jest ${tail(kon)}). To typowy sposób wyłudzenia przelewu – potwierdź zmianę z osobą innym kanałem.`}); }
+  const em=String(d.c.email||"").toLowerCase(), tl=nd(d.c.tel);
+  const oe=em&&others.find(x=>String(x.c.email||"").toLowerCase()===em&&nd(x.c.pesel)!==pes); if(oe) W.push({k:"email",kind:"diff",t:`Ten sam e-mail ma inna osoba: ${cname(oe)}.`});
+  const ot=tl.length>=9&&others.find(x=>nd(x.c.tel)===tl&&nd(x.c.pesel)!==pes); if(ot) W.push({k:"tel",kind:"diff",t:`Ten sam telefon ma inna osoba: ${cname(ot)} (${nrOf(ot)}).`});
+  if(pes&&d.t.od&&d.t.do){ const ov=others.find(x=>nd(x.c.pesel)===pes&&x.proj!==c.proj&&x.t.od&&x.t.do&&x.t.od<=d.t.do&&d.t.od<=x.t.do&&!["odrzucona","anul"].includes(x.st)); if(ov) W.push({k:"termin",kind:"diff",t:`Osoba ma inną umowę w tym samym terminie: ${nrOf(ov)} (${projName(ov.proj)}).`}); }
+  return W; }
+const wOpen=(c,W)=>W.filter(w=>!(c.wres||{})[w.k]);
+
+/* ---------- zatwierdzenie, umowa, podpis, rachunek, pakiet ---------- */
+const snapOf=d=>JSON.parse(JSON.stringify({kind:d.kind,c:d.c,t:d.t}));
+const hashOf=s=>fnv(JSON.stringify([s.kind,s.c,s.t]));
+function generateContract(c){
+  if(!guard("sign","Generowanie umowy")) return;
+  if(c.st!=="zwer"){ toast("Najpierw zatwierdź dane."); return; }
+  if(!c.appr||hashOf(snapOf(c))!==c.appr.hash){ c.st="ponw"; caseLog(c,"Dane różnią się od zatwierdzonej wersji – wymagana ponowna weryfikacja"); render(); return; }
+  let nr=/^UM\//.test(c.nr)?c.nr:c.um&&c.um.nr; if(!nr){ DB.seq.um++; nr="UM/2027/"+String(DB.seq.um).padStart(4,"0"); }
+  const ver=(c.um&&c.um.ver||0)+1;
+  c.um={nr,ver,verId:"v-"+fnv(nr+ver+c.appr.hash),at:stamp(),sim:true}; c.signed={}; c.st="podpisy"; c.since=stamp(); c.changedWhat="Wysłano do podpisu (symulacja)";
+  caseLog(c,`Wygenerowano umowę ${nr} (wersja ${ver}) i oznaczono jako wysłaną do podpisu – symulacja: PDF nie powstał, Autenti nic nie wysłało (${ME.name})`);
+  logEv({grp:"Umowa",act:`Wygenerowanie umowy ${nr} i wysłanie do podpisu (symulacja)`,cs:nr,proj:c.proj});
+  render(); openModal("Umowa w podpisie – symulacja",`<p class="mlead"><b>Nic nie zostało wysłane.</b> Integracja z Autenti jeszcze nie działa: PDF nie powstał i nikt nie dostał wiadomości.</p><p class="mnote">Sprawa ma stan „Oczekuje na podpisy”, żeby można było przejść dalszą część obiegu. Podpisy stron symulujesz przyciskami w sprawie – po podpisie wszystkich system sam utworzy rachunek i pakiet według ustawień projektu „${esc(projName(c.proj))}”.</p><div class="mbtns"><button class="btn action" type="button" data-act="closeDrawer" data-autofocus>Rozumiem</button></div>`);
+}
+function simSign(c,who){
+  if(c.st!=="podpisy") return; c.signed=c.signed||{}; if(c.signed[who]) return;
+  c.signed[who]=stamp(); const nm=who==="client"?cname(c):OWNER.name+" (ESKANDER)";
+  caseLog(c,`Podpisał(a): ${nm} – symulacja podpisu`); logEv({grp:"Umowa",act:`Podpis strony: ${nm} (symulacja)`,cs:nrOf(c),proj:c.proj});
+  if(c.signed.client&&c.signed.firma){ c.st="podpisana"; c.since=stamp(); c.changedWhat="Podpisana przez wszystkich"; onAllSigned(c,true); }
+  render(); }
+// powiadomienie „podpisane przez wszystkich” – może przyjść wiele razy; klucz = podpisana wersja umowy
+function onAllSigned(c,first){
+  const verId=c.um&&c.um.verId; if(!verId) return;
+  if(c.ra&&c.ra.verId===verId&&c.ra.nr){ if(!first){ caseLog(c,`Ponowne powiadomienie o podpisie – rachunek ${c.ra.nr} już istnieje, nie utworzono kopii (System)`); logEv({who:"System",grp:"Rachunek i biuro",act:"Ponowne powiadomienie o podpisie: zwrócono istniejący rachunek "+c.ra.nr,cs:nrOf(c),proj:c.proj}); toast(`Rachunek ${c.ra.nr} już istnieje – nie utworzono kopii ani nowego pakietu.`); } return; }
+  makeInvoice(c); }
+function makeInvoice(c){
+  const p=projById(c.proj), verId=c.um.verId;
+  if(!p||!p.tplR){ c.ra={err:"Projekt nie ma zatwierdzonego wzoru rachunku.",verId}; c.pk={st:"blad_ra",verId}; caseLog(c,"Błąd rachunku: projekt nie ma zatwierdzonego wzoru rachunku (System)"); logEv({who:"System",grp:"Rachunek i biuro",act:"Błąd generowania rachunku: brak wzoru rachunku w projekcie",cs:nrOf(c),proj:c.proj,res:"nieudane"}); return; }
+  if(!(c.ra&&c.ra.nr&&c.ra.verId===verId)){ const nr=c.um.nr.replace(/^UM/,"RA"); c.ra={nr,at:stamp(),verId,tpl:p.tplR,hash:fnv("ra"+verId)};
+    caseLog(c,`Wygenerowano rachunek ${nr} z wzoru „${p.tplR}” (System)`); logEv({who:"System",grp:"Rachunek i biuro",act:"Wygenerowanie rachunku "+nr,cs:nrOf(c),proj:c.proj}); }
+  if(!c.pk||c.pk.verId!==verId||c.pk.st==="blad_ra"||c.pk.st==="czeka") c.pk={st:"czeka",verId};
+  routePack(c); }
+function routePack(c){ const p=projById(c.proj); if(!c.pk||!["czeka","brak_biura"].includes(c.pk.st)) return;
+  if(!p.biuro){ c.pk.st="brak_biura"; caseLog(c,"Pakiet czeka: projekt nie ma przypisanego biura księgowego (System)"); return; }
+  c.pk.biuro=p.biuro;
+  if(p.mode==="auto"){ c.pk.st="gotowy"; transferOne(c,{who:"System"}); }
+  else { c.pk.st="gotowy"; caseLog(c,"Pakiet gotowy do przekazania – czeka na zatwierdzenie pracownika (System)"); } }
+// przekazanie jednego pakietu: warunkowe przejście (tylko z „Gotowy” albo „Błąd przekazania”) = brak duplikatów
+function transferOne(c,o){ o=o||{}; const pk=c.pk; if(!pk) return {c,res:"skip",why:"brak pakietu"};
+  if(!["gotowy","blad_prz"].includes(pk.st)) return {c,res:"skip",why:pk.st==="przekazany"||pk.st==="pobrany"?"już przekazany – pominięto, bez drugiej wysyłki":"pakiet nie jest gotowy ("+PK[pk.st].l+")"};
+  const b=orgById(pk.biuro||projById(c.proj).biuro); pk.st="przekazywanie"; pk.tries=(pk.tries||0)+1;
+  let err=""; if(!b) err="Projekt nie ma biura."; else if(!b.active) err=`Konto biura „${b.name}” jest wyłączone.`; else if(pk.failOnce){ pk.failOnce=false; err="Nie udało się zapisać pliku umowy. Spróbuj ponownie."; }
+  if(err){ pk.st="blad_prz"; pk.err=err; caseLog(c,"Błąd przekazania pakietu: "+err+(o.who==="System"?" (System)":` (${ME.name})`)); logEv({who:o.who,grp:"Rachunek i biuro",act:`${o.retry?"Ponowienie":"Przekazanie"} pakietu do ${b?b.name:"—"}`,cs:nrOf(c),proj:c.proj,res:"nieudane",det:err}); return {c,res:"fail",why:err}; }
+  pk.st="przekazany"; pk.at=stamp(); pk.biuro=b.id; pk.err=""; caseLog(c,`Pakiet przekazany do ${b.name}`+(o.who==="System"?" automatycznie (System)":` (${ME.name})`));
+  logEv({who:o.who,grp:"Rachunek i biuro",act:`${o.retry?"Ponowienie przekazania":"Przekazanie"} pakietu do ${b.name}`,cs:nrOf(c),proj:c.proj}); return {c,res:"ok"}; }
+/* ---------- CSV (robocze mapowanie z sekcji 11) ---------- */
+const CSV_COLS=["nr_zgloszenia","nr_umowy","projekt","nazwisko","imie","drugie_imie","pesel","data_urodzenia","obywatelstwo","ulica","nr_domu","nr_lokalu","kod_pocztowy","miejscowosc","gmina","powiat","wojewodztwo","urzad_skarbowy","nr_rachunku","rodzaj_umowy","data_od","data_do","wynagrodzenie_brutto","zus_student","zus_inny_tytul","chorobowe_dobrowolne","pit2","ppk_rezygnacja"];
+const RA_COLS=["nr_rachunku","kwota_brutto","data_rachunku"];
+function csvCell(v){ let s=String(v??""); if(/^[=+\-@]/.test(s)) s="'"+s; return '"'+s.replace(/"/g,'""')+'"'; } // zawsze tekst w cudzysłowie: zera wiodące zostają; formuły zablokowane
+function birthFromPesel(p){ p=nd(p); if(p.length!==11) return ""; let y=+p.slice(0,2), m=+p.slice(2,4); const c=Math.floor(m/20); m%=20; y+=[1900,2000,2100,2200,1800][c]; return `${y}-${pad(m)}-${p.slice(4,6)}`; }
+function splitAdres(a){ const m=String(a||"").match(/^(?:(?:ul|os|al|pl)\.\s*)?(.+?)\s+(\d+[A-Za-z]?)(?:\/(\w+))?,\s*(\d{2}-\d{3})\s+(.+)$/); return m?{ulica:m[1],nr:m[2],lok:m[3]||"",kod:m[4],miasto:m[5]}:{ulica:a||"",nr:"",lok:"",kod:"",miasto:""}; }
+function csvRow(c,withRa){ const a=splitAdres(c.c.adres), z=c.zus||{};
+  const r=[/^ZG/.test(c.nr)?c.nr:"",c.um?c.um.nr:"",projName(c.proj),c.c.nazwisko,c.c.imie,"",nd(c.c.pesel),birthFromPesel(c.c.pesel),"PL",a.ulica,a.nr,a.lok,a.kod,a.miasto,"","","","",nd(c.c.konto),c.kind==="dz"?"dzielo":"zlecenie",c.t.od,c.t.do,c.t.kwota,z.student?"T":"N",z.inny?"T":"N",z.chor?"T":"N",z.pit2?"T":"N",z.ppk?"T":"N"];
+  if(withRa) r.push(c.ra&&c.ra.nr||"",c.t.kwota,c.ra&&c.ra.at?c.ra.at.slice(0,10):""); return r; }
+const csvText=(rows,withRa)=>"﻿"+[CSV_COLS.concat(withRa?RA_COLS:[]).join(";")].concat(rows.map(r=>r.map(csvCell).join(";"))).join("\r\n")+"\r\n";
+function saveFile(name,data,type){ const b=data instanceof Blob?data:new Blob([data],{type}); const u=URL.createObjectURL(b); const a=document.createElement("a"); a.href=u; a.download=name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(u),4000); }
+const VERIFIED=["zwer","podpisy","podpisana"];
+let EXP=null;
+function exportModal(ids){
+  if(!guard("csv","Eksport CSV")) return;
+  const all=ids.map(caseById).filter(Boolean), ok=[], skip=[];
+  all.forEach(c=>{ if(!escVisible(c)) skip.push([c,"poza Twoim zakresem projektów"]); else if(!VERIFIED.includes(c.st)) skip.push([c,"nie jest jeszcze zweryfikowane"]); else ok.push(c); });
+  EXP={ids:ok.map(c=>c.id)}; const projs=[...new Set(ok.map(c=>projName(c.proj)))];
+  openModal("Eksport danych",`<dl class="rows"><dt>Projekt</dt><dd>${projs.length?esc(projs.join(", ")):"—"}</dd><dt>Liczba rekordów</dt><dd><b>${ok.length}</b></dd>
+    <dt>Szablon eksportu</dt><dd><select class="inp" id="expTpl"><option>Program kadrowy ESKANDERA, wersja robocza</option></select><span class="sub">Średnik jako separator, UTF-8 z BOM, PESEL, rachunek i kod pocztowy jako tekst (zera na początku zostają).</span></dd></dl>
+    ${skip.length?`<div class="callout warn"><b>${skip.length} ${pl(skip.length,"zgłoszenie pominięto","zgłoszenia pominięto","zgłoszeń pominięto")}:</b><ul>${skip.map(([c,w])=>`<li>${esc(cname(c))} (${esc(nrOf(c))}): ${esc(w)}</li>`).join("")}</ul></div>`:""}
+    <p class="mnote">Pobranie zapisze się w historii działań. Plik zawiera dane osobowe – przechowuj go tylko tak długo, jak to potrzebne.</p>
+    <div class="mbtns"><button class="btn ghost" type="button" data-act="closeDrawer">Anuluj</button><button class="btn action" type="button" data-act="doExport" ${ok.length?"":"disabled"} data-autofocus>Pobierz plik (${ok.length} ${pl(ok.length,"rekord","rekordy","rekordów")})</button></div>`); }
+function doExport(){
+  if(!guard("csv","Eksport CSV")) { closeDrawer(); return; } // ponowne sprawdzenie przy samym pobraniu („serwer”)
+  const list=(EXP&&EXP.ids||[]).map(caseById).filter(c=>c&&escVisible(c)&&VERIFIED.includes(c.st)); if(!list.length) return;
+  const projs=[...new Set(list.map(c=>c.proj))];
+  saveFile(`eksport_${projs.length===1?slug(projName(projs[0])):"wiele-projektow"}_${isoDay(new Date())}.csv`,csvText(list.map(c=>csvRow(c,false)),false),"text/csv;charset=utf-8");
+  logEv({grp:"Dane",act:`Eksport CSV · ${list.length} ${pl(list.length,"rekord","rekordy","rekordów")}`,proj:projs.length===1?projs[0]:"",cs:list.map(nrOf).join(", "),det:"Szablon: Program kadrowy ESKANDERA, wersja robocza"});
+  closeDrawer(); render(); toast(`Pobrano plik CSV (${list.length} ${pl(list.length,"rekord","rekordy","rekordów")}). Zapisano w historii.`); }
+const slug=s=>String(s).normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[łŁ]/g,m=>m==="ł"?"l":"L").replace(/[^A-Za-z0-9]+/g,"-").replace(/^-|-$/g,"");
+
+/* ---------- pakiet ZIP dla biura: foldery + manifest.csv z SHA-256 ---------- */
+function pdfBytes(title,lines){
+  const asc=s=>String(s).normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/ł/g,"l").replace(/Ł/g,"L").replace(/[^\x20-\x7e]/g,"?").replace(/[\\()]/g,m=>"\\"+m);
+  const all=["PODGLAD - dokument pokazowy, nie jest prawdziwa umowa ani rachunkiem","",title,""].concat(lines);
+  const content="BT /F1 11 Tf 50 790 Td 15 TL "+all.map((l,i)=>(i?"T* ":"")+"("+asc(l)+") Tj").join(" ")+" ET";
+  const objs=["<< /Type /Catalog /Pages 2 0 R >>","<< /Type /Pages /Kids [3 0 R] /Count 1 >>","<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>",`<< /Length ${content.length} >>\nstream\n${content}\nendstream`,"<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>"];
+  let out="%PDF-1.4\n"; const offs=[]; objs.forEach((o,i)=>{ offs.push(out.length); out+=`${i+1} 0 obj\n${o}\nendobj\n`; });
+  const x=out.length; out+=`xref\n0 ${objs.length+1}\n0000000000 65535 f \n`+offs.map(o=>String(o).padStart(10,"0")+" 00000 n \n").join("")+`trailer\n<< /Size ${objs.length+1} /Root 1 0 R >>\nstartxref\n${x}\n%%EOF\n`;
+  return new TextEncoder().encode(out); }
+async function sha256(bytes){ const h=await crypto.subtle.digest("SHA-256",bytes); return [...new Uint8Array(h)].map(b=>b.toString(16).padStart(2,"0")).join(""); }
+/* minimalny zapis ZIP (bez kompresji) – działa bez zewnętrznych bibliotek */
+const CRC_T=(()=>{ const t=new Uint32Array(256); for(let n=0;n<256;n++){ let c=n; for(let k=0;k<8;k++) c=c&1?0xEDB88320^(c>>>1):c>>>1; t[n]=c>>>0; } return t; })();
+const crc32=b=>{ let c=0xFFFFFFFF; for(let i=0;i<b.length;i++) c=CRC_T[(c^b[i])&255]^(c>>>8); return (c^0xFFFFFFFF)>>>0; };
+function MiniZip(){ this.f=[]; }
+MiniZip.prototype.file=function(name,data){ this.f.push([new TextEncoder().encode(name),typeof data==="string"?new TextEncoder().encode(data):data]); };
+MiniZip.prototype.blob=function(){ const parts=[], cen=[]; let off=0; const d=new Date(), dt=((d.getFullYear()-1980)<<9)|((d.getMonth()+1)<<5)|d.getDate(), tm=(d.getHours()<<11)|(d.getMinutes()<<5)|(d.getSeconds()>>1);
+  for(const [n,b] of this.f){ const crc=crc32(b), h=new DataView(new ArrayBuffer(30));
+    h.setUint32(0,0x04034b50,true); h.setUint16(4,20,true); h.setUint16(6,0x0800,true); h.setUint16(8,0,true); h.setUint16(10,tm,true); h.setUint16(12,dt,true); h.setUint32(14,crc,true); h.setUint32(18,b.length,true); h.setUint32(22,b.length,true); h.setUint16(26,n.length,true); h.setUint16(28,0,true);
+    parts.push(h,n,b); const c=new DataView(new ArrayBuffer(46));
+    c.setUint32(0,0x02014b50,true); c.setUint16(4,20,true); c.setUint16(6,20,true); c.setUint16(8,0x0800,true); c.setUint16(10,0,true); c.setUint16(12,tm,true); c.setUint16(14,dt,true); c.setUint32(16,crc,true); c.setUint32(20,b.length,true); c.setUint32(24,b.length,true); c.setUint16(28,n.length,true); c.setUint32(42,off,true);
+    cen.push(c,n); off+=30+n.length+b.length; }
+  const size=cen.reduce((a,x)=>a+(x.byteLength!==undefined?x.byteLength:x.length),0), e=new DataView(new ArrayBuffer(22));
+  e.setUint32(0,0x06054b50,true); e.setUint16(8,this.f.length,true); e.setUint16(10,this.f.length,true); e.setUint32(12,size,true); e.setUint32(16,off,true);
+  return new Blob([...parts,...cen,e],{type:"application/zip"}); };
+function packFiles(c){ const u=c.um.nr, r=c.ra.nr, an=slug(c.c.nazwisko)+"_"+slug(c.c.imie), dir=`${u.replace(/\//g,"-")}_${an}/`;
+  const umowa=pdfBytes(`UMOWA ${c.kind==="dz"?"O DZIELO":"ZLECENIA"} nr ${u} (wersja ${c.um.ver}) - podpisana`,[`Strony: ESKANDER oraz ${cname(c)}`,`Projekt: ${projName(c.proj)}`,`Zakres: ${c.t.zakres}`,`Okres: ${c.t.od} - ${c.t.do}`,`Wynagrodzenie brutto: ${c.t.kwota} zl`,`Podpisy: ${c.signed&&c.signed.client||""} / ${c.signed&&c.signed.firma||""}`]);
+  const rach=pdfBytes(`RACHUNEK nr ${r} do umowy ${u}`,[`Wystawia: ${cname(c)}`,`Dla: ESKANDER`,`Kwota brutto: ${c.t.kwota} zl`,`Data: ${(c.ra.at||"").slice(0,10)}`,`Wzor: ${c.ra.tpl||RA_TPL}`,"Kwoty netto, skladki i zaliczka wynikna z zatwierdzonego wzoru rachunku."]);
+  const csv=new TextEncoder().encode(csvText([csvRow(c,true)],true));
+  return {dir,files:[[`umowa_${u.replace(/\//g,"-")}_podpisana.pdf`,umowa],[`rachunek_${r.replace(/\//g,"-")}.pdf`,rach],[`dane_${u.replace(/\//g,"-")}.csv`,csv]]}; }
+async function downloadPacks(ids){
+  const list=ids.map(caseById).filter(c=>c&&c.pk&&c.pk.biuro===myOrgId()&&["przekazany","pobrany"].includes(c.pk.st));
+  if(!list.length){ toast("Nie znaleziono tych pakietów albo nie masz do nich dostępu."); return; }
+  const zip=new MiniZip(), man=[["nr_umowy","nr_rachunku","nazwisko","imie","projekt","kwota_brutto","data_podpisania","plik","sha256"]];
+  for(const c of list){ const p=packFiles(c); for(const [n,b] of p.files){ zip.file(p.dir+n,b); man.push([c.um.nr,c.ra.nr,c.c.nazwisko,c.c.imie,projName(c.proj),c.t.kwota,(c.signed&&(c.signed.client>c.signed.firma?c.signed.client:c.signed.firma)||"").slice(0,10),p.dir+n,await sha256(b)]); } }
+  zip.file("manifest.csv","﻿"+man.map((r,i)=>i?r.map(csvCell).join(";"):r.join(";")).join("\r\n")+"\r\n");
+  const projs=[...new Set(list.map(c=>c.proj))], name=`ESKANDER_${projs.length===1?slug(projName(projs[0])):"pakiety"}_${isoDay(new Date())}.zip`;
+  saveFile(name,zip.blob());
+  list.forEach(c=>{ if(c.pk.st==="przekazany"){ c.pk.st="pobrany"; c.pk.dl=stamp(); caseLog(c,`Pakiet pobrany przez biuro (${ME.name}, ${myOrg().name})`); } logEv({grp:"Rachunek i biuro",act:"Pobranie pakietu przez biuro",cs:c.um.nr,proj:c.proj}); });
+  render(); toast(`Pobrano ${list.length} ${pl(list.length,"pakiet","pakiety","pakietów")} (${name}).`); }
+
+/* ---------- zwrot do uzupełnienia ---------- */
+const RET_FIELDS=[["c.imie","Imię"],["c.nazwisko","Nazwisko"],["c.pesel","PESEL"],["c.adres","Adres zamieszkania"],["c.konto","Numer rachunku"],["c.email","E-mail"],["c.tel","Telefon"]];
+function returnModal(c,err){
+  const to=c.src&&c.src.org!=="esk"?orgById(c.src.org).name:cname(c)+" (e-mail z linkiem)";
+  openModal("Zwróć do uzupełnienia",`<form id="fRet" data-id="${c.id}" novalidate>${err?`<div class="auth-err" role="alert">${esc(err)}</div>`:""}
+    <p class="mlead">Zaznacz pola do poprawy i napisz krótko, co jest nie tak. Pozostałe dane zostaną bez zmian.</p>
+    <div class="retl">${RET_FIELDS.map(([k,l])=>`<div class="retf"><label class="chk"><input type="checkbox" name="rf" value="${k}"> ${esc(l)}</label><input class="inp" name="rc-${k}" placeholder="Komentarz, np. „Numer rachunku ma 25 cyfr”" aria-label="Komentarz do pola ${esc(l)}"></div>`).join("")}</div>
+    <p class="mnote"><b>Adresat:</b> ${esc(to)}. ${c.src&&c.src.org!=="esk"?"Sprawa wróci na listę „Do poprawy” kontrahenta.":'<span class="demo-tag">podgląd</span> E-mail do osoby NIE zostanie wysłany przez system.'}</p>
+    <div class="mbtns"><button class="btn ghost" type="button" data-act="closeDrawer">Anuluj</button><button class="btn action" type="submit">Zwróć do uzupełnienia</button></div></form>`); }
+function doReturn(f){ const c=caseById(f.dataset.id); if(!guard("forms","Zwrot do uzupełnienia")) return;
+  const ks=[...f.querySelectorAll("[name=rf]:checked")].map(x=>x.value); if(!ks.length) return returnModal(c,"Zaznacz co najmniej jedno pole do poprawy.");
+  const fields={}; for(const k of ks){ const v=f.querySelector(`[name="rc-${k}"]`).value.trim(); if(!v) return returnModal(c,"Dopisz komentarz przy każdym zaznaczonym polu."); fields[k]=v; }
+  c.ret={at:stamp(),by:ME.name,to:c.src&&c.src.org!=="esk"?c.src.org:"osoba",fields}; c.st="popr"; c.since=stamp(); c.changedWhat="Zwrócono do poprawy"; delete VD[c.id];
+  const names=ks.map(k=>RET_FIELDS.find(x=>x[0]===k)[1].toLowerCase()).join(", ");
+  caseLog(c,`Zwrócono do uzupełnienia: ${names} (${ME.name})`); logEv({grp:"Formularz",act:"Zwrot do uzupełnienia: "+names,cs:nrOf(c),proj:c.proj});
+  closeDrawer(); location.hash="sprawa-"+c.id; toast(c.ret.to==="osoba"?"Zwrócono do uzupełnienia. Podgląd: e-mail do osoby NIE został wysłany.":`Zwrócono do uzupełnienia. Sprawa jest na liście „Do poprawy” u: ${orgById(c.ret.to).name}.`); }
+
+/* ---------- przekazanie pakietów (pojedynczo i zbiorczo) ---------- */
+let LAST_TR=null;
+function transferModal(ids){
+  if(!guard("biuro","Przekazanie pakietów do biura")) return;
+  const list=ids.map(caseById).filter(c=>c&&c.pk&&escVisible(c)&&["gotowy","blad_prz"].includes(c.pk.st));
+  const noB=ids.map(caseById).filter(c=>c&&c.pk&&c.pk.st==="brak_biura");
+  if(!list.length){ toast(noB.length?"Zaznaczone pakiety nie mają biura – ustaw biuro w projekcie.":"Brak pakietów gotowych do przekazania."); return; }
+  const by={}; list.forEach(c=>{ const k=(projById(c.proj).biuro||"")+"|"+c.proj; (by[k]=by[k]||[]).push(c); });
+  openModal(`Przekaż ${list.length} ${pl(list.length,"pakiet","pakiety","pakietów")}`,`<ul class="trg">${Object.entries(by).map(([k,l])=>{ const [b,p]=k.split("|"); return `<li><b>${l.length} ${pl(l.length,"pakiet","pakiety","pakietów")}</b> do ${esc((orgById(b)||{}).name||"—")} · Projekt: ${esc(projName(p))}</li>`; }).join("")}</ul>
+    ${noB.length?`<div class="callout warn">${noB.length} ${pl(noB.length,"pakiet pominięto","pakiety pominięto","pakietów pominięto")}: projekt nie ma biura.</div>`:""}
+    <p class="mnote">Każdy pakiet to podpisana umowa, rachunek i dane w CSV. <span class="demo-tag">podgląd</span> Pakiet trafia na konto biura w tej makiecie; e-mail do biura nie jest wysyłany.</p>
+    <div class="mbtns"><button class="btn ghost" type="button" data-act="closeDrawer">Anuluj</button><button class="btn action" type="button" data-act="doTransfer" data-ids="${list.map(c=>c.id).join(",")}" data-autofocus>Przekaż ${list.length>1?`zaznaczone (${list.length})`:""}</button></div>`); }
+function doTransfer(ids,retry){
+  if(!guard("biuro","Przekazanie pakietów do biura")) return;
+  const res=ids.map(caseById).filter(Boolean).map(c=>transferOne(c,{retry})); LAST_TR=res;
+  const ok=res.filter(r=>r.res==="ok"), bad=res.filter(r=>r.res==="fail"), sk=res.filter(r=>r.res==="skip");
+  render(); openModal("Wynik przekazania",`<p class="mlead"><b>${ok.length} ${pl(ok.length,"przekazano","przekazano","przekazano")}${bad.length?`, ${bad.length} nie udało się`:""}${sk.length?`, ${sk.length} pominięto`:""}.</b></p>
+    <ul class="trres">${res.map(r=>`<li class="r-${r.res}">${sico(r.res==="ok"?"check":r.res==="fail"?"alert":"dot")}<span><b>${esc(cname(r.c))}</b> · ${esc(nrOf(r.c))}<small>${r.res==="ok"?"przekazano do "+esc(orgById(r.c.pk.biuro).name):esc(r.why)}</small></span></li>`).join("")}</ul>
+    <div class="mbtns">${bad.length?`<button class="btn" type="button" data-act="retryFailed" data-ids="${bad.map(r=>r.c.id).join(",")}">Ponów nieudane (${bad.length})</button>`:""}<button class="btn action" type="button" data-act="closeDrawer" data-autofocus>Zamknij</button></div>`); }
+
+/* ---------- wspólne kawałki widoków ---------- */
+const pageH=(t,p,btn)=>`<div class="page-h"><div><h1>${esc(t)}</h1>${p?`<p>${p}</p>`:""}</div>${btn||""}</div>`;
+const sel=(id,opts,v,lab)=>`<select class="inp" id="${id}" aria-label="${esc(lab)}">${opts.map(([k,l])=>`<option value="${esc(k)}" ${String(v)===String(k)?"selected":""}>${esc(l)}</option>`).join("")}</select>`;
+const vNotFound=()=>`<div class="empty nf" role="alert"><h1>Nie znaleziono</h1><p>Nie znaleziono tej sprawy albo nie masz do niej dostępu.</p><a class="btn" href="#${home()}">Wróć do listy</a></div>`;
+let SEL=new Set();
+const chk=(id,lab)=>`<input type="checkbox" class="rowchk" data-sel="${id}" ${SEL.has(id)?"checked":""} aria-label="Zaznacz: ${esc(lab)}">`;
+
+/* ---------- ESKANDER: do przekazania ---------- */
+let pkF={proj:"all",biuro:"all",st:"todo"};
+function vPrzekazanie(){
+  const all=CASES.filter(c=>c.pk&&escVisible(c));
+  const list=all.filter(c=>(pkF.proj==="all"||c.proj===pkF.proj)&&(pkF.biuro==="all"||(projById(c.proj).biuro||"")===pkF.biuro)&&(pkF.st==="all"||(pkF.st==="todo"?["gotowy","blad_prz","brak_biura","blad_ra"].includes(c.pk.st):c.pk.st===pkF.st)));
+  const ready=list.filter(c=>["gotowy","blad_prz"].includes(c.pk.st)&&SEL.has(c.id));
+  const biura=DB.orgs.filter(o=>o.biuro);
+  return pageH("Do przekazania","Pakiety po podpisaniu umowy: umowa, rachunek i dane w CSV. W projektach z trybem automatycznym pakiet trafia do biura sam; tu widać też błędy.")+`
+  <section class="card">
+    <div class="toolbar">${sel("pkProj",[["all","Każdy projekt"]].concat(DB.proj.filter(p=>inScope(p.id)).map(p=>[p.id,p.name])),pkF.proj,"Projekt")}
+      ${sel("pkBiuro",[["all","Każde biuro"]].concat(biura.map(b=>[b.id,b.name])),pkF.biuro,"Biuro")}
+      ${sel("pkSt",[["todo","Wymaga działania"],["all","Każdy stan"]].concat(Object.entries(PK).map(([k,v])=>[k,v.l])),pkF.st,"Stan")}</div>
+    <div class="bulkbar" aria-live="polite"><span>${ready.length?`Zaznaczone do przekazania: <b>${ready.length}</b>`:"Zaznacz pakiety, aby przekazać kilka naraz."}</span>
+      <button class="btn action sm" type="button" data-act="bulkTransfer" ${ready.length?"":"disabled"}>Przekaż zaznaczone (${ready.length})</button></div>
+    ${list.length?`<div class="tbl-wrap"><table class="ltable"><thead><tr><th class="cchk"><input type="checkbox" data-selall="pk" aria-label="Zaznacz wszystkie widoczne"></th><th>Osoba</th><th>Umowa · rachunek</th><th>Projekt · biuro</th><th>Stan</th><th></th></tr></thead><tbody>
+    ${list.map(c=>{ const p=projById(c.proj), b=orgById(p.biuro); return `<tr><td class="cchk">${["gotowy","blad_prz"].includes(c.pk.st)?chk(c.id,cname(c)):""}</td><td><a href="#sprawa-${c.id}"><b>${esc(cname(c))}</b></a><span class="sub">${esc(money(c.t.kwota))} brutto</span></td>
+      <td class="mono">${esc(c.um.nr)}<span class="sub mono">${esc(c.ra&&c.ra.nr||"—")}</span></td><td>${esc(p.name)}<span class="sub">${b?esc(b.name)+(b.active?"":" · konto wyłączone"):"brak biura"} · ${p.mode==="auto"?"automatycznie":"po zatwierdzeniu"}</span></td>
+      <td>${pkBadge(c.pk.st)}${c.pk.err||c.ra&&c.ra.err?`<span class="sub err-t">${esc(c.pk.err||c.ra.err)}</span>`:c.pk.at?`<span class="sub">${esc(dShort(c.pk.at))}, ${esc(hm(c.pk.at))}</span>`:""}</td>
+      <td class="uact">${pkActions(c,true)}</td></tr>`; }).join("")}</tbody></table></div>`:`<div class="empty"><p style="margin:0">Brak pakietów dla tych filtrów.</p></div>`}
+  </section>`; }
+function pkActions(c,sm){ const s=c.pk&&c.pk.st, k=sm?" sm":"";
+  if(s==="gotowy") return may("biuro")?`<button class="btn action${k}" type="button" data-act="transfer1" data-id="${c.id}">Przekaż</button>`:"";
+  if(s==="blad_prz") return may("biuro")?`<button class="btn${k}" type="button" data-act="transfer1" data-id="${c.id}">Ponów</button>`:"";
+  if(s==="blad_ra") return may("sign")?`<button class="btn${k}" type="button" data-act="regenRa" data-id="${c.id}">Wygeneruj ponownie</button>`:"";
+  if(s==="brak_biura") return may("proj")?`<a class="btn ghost${k}" href="#projekt-${c.proj}">Ustaw biuro w projekcie</a>`:"";
+  if(s==="przekazany"||s==="pobrany") return may("hist")?`<a class="btn ghost${k}" href="#historia" data-hq="${esc(c.um.nr)}">Zobacz w historii</a>`:"";
+  return ""; }
+
+/* ---------- ESKANDER: projekty, ustawienia i grupy ---------- */
+function vProjekty(){
+  const list=DB.proj.filter(p=>inScope(p.id));
+  return pageH("Projekty i grupy","Projekt decyduje o zasadach: wzory umowy i rachunku, biuro księgowe i tryb przekazania. Grupa tylko porządkuje zgłoszenia.",may("proj")?`<button class="btn action" type="button" data-act="newProj">+ Nowy projekt</button>`:"")+`
+  <div class="pgrid">${list.map(p=>{ const cs=CASES.filter(c=>c.proj===p.id&&escVisible(c)), b=orgById(p.biuro);
+    return `<a class="card pcard" href="#projekt-${p.id}"><h2>${esc(p.name)}</h2><dl class="rows"><dt>Biuro</dt><dd>${b?esc(b.name):'<span class="st st-warn">'+sico("alert")+"brak biura</span>"}</dd><dt>Przekazanie</dt><dd>${p.mode==="auto"?"automatycznie po podpisaniu":"po zatwierdzeniu przez pracownika"}</dd><dt>Wzór rachunku</dt><dd>${p.tplR?"zatwierdzony":'<span class="st st-err">'+sico("alert")+"brak</span>"}</dd><dt>Grupy</dt><dd>${p.groups.filter(g=>!g.arch).length}</dd><dt>Sprawy</dt><dd>${cs.length}</dd></dl></a>`; }).join("")}</div>`; }
+function vProjekt(r){
+  const p=projById(r.id); if(!p||!inScope(p.id)) return vNotFound();
+  const biura=DB.orgs.filter(o=>o.biuro), ed=may("proj"), eg=may("groups"), ks=DB.orgs.filter(o=>o.type==="k"&&!o.biuro);
+  return `<div class="vhead"><a class="btn ghost sm" href="#projekty">← Projekty</a><div><p class="eyebrow">Projekt</p><h1>${esc(p.name)}</h1></div></div>
+  <div class="set-grid">
+  <section class="card"><div class="card-h"><h2>Dokumenty i biuro</h2></div><form class="card-b fgrid" id="fProj" data-id="${p.id}">
+    <label class="lbl full">Wzór umowy<select class="inp" id="prU" ${ed?"":"disabled"}><option>${esc(p.tplU)}</option></select></label>
+    <label class="lbl full">Wzór rachunku<select class="inp" id="prR" ${ed?"":"disabled"}><option value="" ${p.tplR?"":"selected"}>— brak zatwierdzonego wzoru —</option><option value="${esc(RA_TPL)}" ${p.tplR?"selected":""}>${esc(RA_TPL)}</option></select></label>
+    <label class="lbl full">Biuro księgowe<small>Na liście są tylko kontrahenci oznaczeni jako biuro.</small><select class="inp" id="prB" ${ed?"":"disabled"}><option value="">— bez biura —</option>${biura.map(b=>`<option value="${b.id}" ${p.biuro===b.id?"selected":""}>${esc(b.name)}${b.active?"":" (konto wyłączone)"}</option>`).join("")}</select></label>
+    <fieldset class="full rad" ${ed?"":"disabled"}><legend>Sposób przekazania</legend>
+      <label class="chk"><input type="radio" name="prM" value="auto" ${p.mode==="auto"?"checked":""}> Automatycznie po podpisaniu umowy i wygenerowaniu rachunku</label>
+      <label class="chk"><input type="radio" name="prM" value="approve" ${p.mode==="approve"?"checked":""}> Po zatwierdzeniu przez pracownika</label></fieldset>
+    <p class="full muted-s" style="margin:0">Zmiana biura lub trybu dotyczy pakietów gotowych po zmianie. Pakiety już przekazane zostają u dotychczasowego biura.</p>
+    ${ed?`<div class="full"><button class="btn action" type="submit">Zapisz ustawienia</button></div>`:`<p class="full muted-s">Zmiana wymaga uprawnienia „Projekty i ustawienia”.</p>`}</form></section>
+  <section class="card"><div class="card-h"><h2>Grupy</h2></div><div class="card-b">
+    <ul class="glist">${p.groups.map(g=>{ const n=CASES.filter(c=>c.proj===p.id&&c.grp===g.id).length;
+      return `<li class="${g.arch?"arch":""}"><div class="gname">${eg&&!g.fixed?`<input class="inp" data-gren="${g.id}" value="${esc(g.n)}" aria-label="Nazwa grupy">`:`<b>${esc(g.n)}</b>`}<span class="sub">${n} ${pl(n,"zgłoszenie","zgłoszenia","zgłoszeń")}${g.fixed?" · grupa domyślna, nie można jej usunąć":""}${g.arch?" · zarchiwizowana":""}</span>
+        ${g.fixed?"":`<span class="gorgs">${ks.filter(k=>p.orgs.includes(k.id)).map(k=>`<label class="chk sm"><input type="checkbox" data-gorg="${g.id}:${k.id}" ${(g.orgs||p.orgs).includes(k.id)?"checked":""} ${eg?"":"disabled"}> ${esc(k.name)}</label>`).join("")}</span>`}</div>
+        ${eg&&!g.fixed?`<div class="uact">${g.arch?`<button class="btn ghost sm" type="button" data-act="gRestore" data-g="${p.id}:${g.id}">Przywróć</button>`:`<button class="btn ghost sm" type="button" data-act="gArch" data-g="${p.id}:${g.id}">Archiwizuj</button>`}${n?"":`<button class="btn ghost sm danger" type="button" data-act="gDel" data-g="${p.id}:${g.id}">Usuń</button>`}</div>`:""}</li>`; }).join("")}</ul>
+    ${eg?`<form class="gnew" id="fGroup" data-id="${p.id}"><input class="inp" id="gNew" placeholder="Nazwa nowej grupy, np. „Technika sceny”" aria-label="Nazwa nowej grupy"><button class="btn sm" type="submit">+ Nowa grupa</button></form>`:`<p class="muted-s">Zmiany grup wymagają uprawnienia „Zarządzanie grupami”.</p>`}
+    <p class="muted-s" style="margin:10px 0 0">Zaznaczeni kontrahenci mogą przekazywać zgłoszenia do grupy. Archiwizacja ukrywa grupę przy wyborze, zgłoszenia zostają. Usunąć można tylko pustą grupę.</p></div></section>
+  <section class="card"><div class="card-h"><h2>Kontrahenci w projekcie</h2></div><div class="card-b">${p.orgs.length?`<ul class="plain">${p.orgs.map(o=>`<li>${esc(orgById(o).name)}</li>`).join("")}</ul>`:'<p class="muted-s" style="margin:0">Tylko ESKANDER.</p>'}<p class="muted-s">Współpracę ustawiasz na karcie kontrahenta.</p></div></section>
+  </div>`; }
+function saveProj(f){ if(!guard("proj","Zmiana ustawień projektu")) return; const p=projById(f.dataset.id);
+  const nb=$("#prB").value||null, nm=(f.querySelector("[name=prM]:checked")||{}).value||p.mode, nr=$("#prR").value||null, ch=[];
+  if(nb!==p.biuro) ch.push(`biuro: ${(orgById(p.biuro)||{}).name||"brak"} → ${(orgById(nb)||{}).name||"brak"}`); if(nm!==p.mode) ch.push(`tryb: ${nm==="auto"?"automatycznie":"po zatwierdzeniu"}`); if(nr!==p.tplR) ch.push(`wzór rachunku: ${nr?"zatwierdzony":"brak"}`);
+  Object.assign(p,{biuro:nb,mode:nm,tplR:nr}); if(!ch.length){ toast("Nic się nie zmieniło."); return; }
+  logEv({grp:"Ustawienia",act:"Zmiana ustawień projektu: "+ch.join("; "),proj:p.id});
+  let moved=0; CASES.filter(c=>c.proj===p.id&&c.pk&&c.pk.st==="brak_biura").forEach(c=>{ routePack(c); moved++; });
+  render(); toast("Zapisano ustawienia projektu."+(moved?` ${moved} ${pl(moved,"pakiet przeszedł","pakiety przeszły","pakietów przeszło")} dalej zgodnie z trybem.`:"")); }
+
+/* ---------- ESKANDER: kontrahenci i zaproszenia ---------- */
+const invState=i=>i.st==="used"?"used":i.st==="revoked"?"revoked":(i.until<isoMs(nowMs())?"expired":"active");
+const INVL={active:"Aktywne",used:"Wykorzystane",expired:"Wygasłe",revoked:"Unieważnione"};
+const seatsOf=org=>{ const a=ACCOUNTS.filter(x=>x.org===org&&!x.main), act=a.filter(x=>x.st==="active").length, inv=a.filter(x=>x.st==="invited"&&(!x.until||x.until>=isoMs(nowMs()))).length; return {act,inv,used:act+inv}; };
+function vKontrahenci(){
+  const list=DB.orgs.filter(o=>o.type==="k");
+  return pageH("Kontrahenci","Każdy kontrahent widzi tylko ESKANDER i sprawy swojej organizacji. Biuro księgowe dostaje pakiety z przypisanych projektów.",may("kontr")?`<button class="btn action" type="button" data-act="addOrg">+ Dodaj kontrahenta</button>`:"")+`
+  <section class="card"><div class="tbl-wrap"><table class="ltable"><thead><tr><th>Organizacja</th><th>Rodzaj</th><th>Projekty</th><th>Konto</th><th>Subkonta</th></tr></thead><tbody>
+  ${list.map(o=>{ const main=ACCOUNTS.find(a=>a.org===o.id&&a.main), s=seatsOf(o.id), pr=o.biuro?DB.proj.filter(p=>p.biuro===o.id):o.projects.map(projById);
+    return `<tr data-href="#kontrahent-${o.id}" tabindex="0"><td><a href="#kontrahent-${o.id}"><b>${esc(o.name)}</b></a><span class="sub">${esc(o.contact||"")}</span></td><td>${o.biuro?"Biuro księgowe":"Kontrahent"}</td><td>${pr.length?pr.map(p=>esc(p.name)).join("<br>"):"—"}</td>
+    <td>${!o.active?`<span class="st st-err">${sico("x")}wyłączone</span>`:main&&main.st==="active"?`<span class="st st-ok">${sico("check")}aktywne</span>`:`<span class="st st-muted">${sico("clock")}czeka na założenie</span>`}</td><td>${s.used} z 5</td></tr>`; }).join("")}</tbody></table></div></section>`; }
+function vKontrahent(r){
+  const o=orgById(r.id); if(!o||o.type!=="k") return vNotFound();
+  const ed=may("kontr"), invs=DB.invites.filter(i=>i.org===o.id).slice().reverse(), accs=ACCOUNTS.filter(a=>a.org===o.id), s=seatsOf(o.id);
+  return `<div class="vhead"><a class="btn ghost sm" href="#kontrahenci">← Kontrahenci</a><div><p class="eyebrow">${o.biuro?"Biuro księgowe":"Kontrahent"}</p><h1>${esc(o.name)}</h1></div></div>
+  <div class="set-grid">
+  <section class="card"><div class="card-h"><h2>Współpraca</h2><span class="st st-${o.active?"ok":"err"}">${sico(o.active?"check":"x")}${o.active?"konto aktywne":"konto wyłączone"}</span></div><form class="card-b fgrid" id="fOrg" data-id="${o.id}">
+    ${o.biuro?`<p class="full" style="margin:0">Projekty z tym biurem: ${DB.proj.filter(p=>p.biuro===o.id).map(p=>`<a href="#projekt-${p.id}">${esc(p.name)}</a>`).join(", ")||"brak"}. Biuro przypisujesz w ustawieniach projektu.</p>`:
+    `<fieldset class="full rad" ${ed?"":"disabled"}><legend>Projekty, w których może przekazywać dane</legend>${DB.proj.filter(p=>p.id!=="p26").map(p=>`<label class="chk"><input type="checkbox" name="op" value="${p.id}" ${o.projects.includes(p.id)?"checked":""}> ${esc(p.name)}</label>`).join("")}</fieldset>
+    <label class="chk full"><input type="checkbox" id="oLinks" ${o.links?"checked":""} ${ed?"":"disabled"}> Może sam wysyłać formularze osobom (link)</label>
+    <label class="lbl">Współpraca do<input class="inp" type="date" id="oUntil" value="${esc(o.until||"")}" ${ed?"":"disabled"}></label>`}
+    <label class="chk full"><input type="checkbox" id="oBiuro" ${o.biuro?"checked":""} ${ed?"":"disabled"}> Biuro księgowe (dostaje pakiety z przypisanych projektów)</label>
+    ${ed?`<div class="full acc-btns"><button class="btn action sm" type="submit">Zapisz</button>${o.active?`<button class="btn ghost sm danger" type="button" data-act="orgOff" data-id="${o.id}">Wyłącz konto organizacji</button>`:`<button class="btn ghost sm" type="button" data-act="orgOn" data-id="${o.id}">Włącz konto organizacji</button>`}</div>`:""}
+  </form></section>
+  <section class="card"><div class="card-h"><h2>Zaproszenia i kody</h2>${ed?`<div class="acc-btns"><button class="btn sm" type="button" data-act="orgInvite" data-id="${o.id}" data-m="link">Wyślij zaproszenie e-mailem</button><button class="btn sm" type="button" data-act="orgInvite" data-id="${o.id}" data-m="code">Wygeneruj kod</button><button class="btn sm" type="button" data-act="orgInvite" data-id="${o.id}" data-m="temp">Hasło tymczasowe</button></div>`:""}</div>
+    ${invs.length?`<div class="tbl-wrap"><table class="ltable"><thead><tr><th>Sposób</th><th>Stan</th><th>Wystawił</th><th></th></tr></thead><tbody>${invs.map(i=>{ const st=invState(i);
+      return `<tr><td>${i.method==="code"?`Kod <span class="mono">${esc(i.code)}</span>`:i.method==="link"?`Link e-mail<span class="sub">${esc(i.email)}</span>`:`Hasło tymczasowe<span class="sub">${esc(i.email)}</span>`}</td>
+      <td><span class="st st-${st==="active"?"ok":st==="used"?"muted":"warn"}">${esc(INVL[st])}${st==="active"?" do "+esc(dShort(i.until)):""}</span></td><td>${esc(i.by)}<span class="sub">${esc(dShort(i.at))}</span></td>
+      <td class="uact">${st==="active"&&ed?`${i.method==="link"?`<a class="btn ghost sm" href="#zaproszenie-${esc(i.tok)}">Otwórz <span class="demo-tag">podgląd</span></a>`:""}<button class="btn ghost sm danger" type="button" data-act="invRevoke" data-i="${i.id}">Unieważnij</button>`:""}${(st==="expired"||st==="revoked")&&ed&&i.method!=="temp"?`<button class="btn ghost sm" type="button" data-act="orgInvite" data-id="${o.id}" data-m="${i.method}">Wyślij nowe</button>`:""}</td></tr>`; }).join("")}</tbody></table></div>`:`<p class="card-b muted-s">Brak zaproszeń.</p>`}
+    <p class="card-b muted-s" style="margin:0">Link i kod są ważne 7 dni i działają raz; nowe zaproszenie unieważnia poprzednie. Hasło tymczasowe działa 72 godziny i tylko do pierwszego logowania.</p></section>
+  <section class="card"><div class="card-h"><h2>Konta organizacji</h2><span class="sub">subkonta: ${s.used} z 5</span></div><div class="tbl-wrap"><table class="ltable"><tbody>
+    ${accs.map(a=>`<tr><td><b>${esc(a.name)}</b><span class="sub">${esc(a.email)}</span></td><td>${a.main?"Konto główne":"Subkonto"}</td><td>${accSt(a)}</td></tr>`).join("")||`<tr><td class="muted-s">Konto główne nie jest jeszcze założone.</td></tr>`}</tbody></table></div></section>
+  </div>`; }
+const accSt=a=>a.st==="active"?`<span class="st st-ok">${sico("check")}aktywne</span>`:a.st==="disabled"||a.st==="blocked"?`<span class="st st-err">${sico("x")}wyłączone</span>`:a.until&&a.until<isoMs(nowMs())?`<span class="st st-muted">${sico("clockx")}zaproszenie wygasło</span>`:`<span class="st st-muted">${sico("clock")}zaproszone${a.until?" do "+esc(dShort(a.until)):""}</span>`;
+const CODE_AL="ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; // bez 0/O i 1/l/I
+const rnd=(n,al)=>Array.from(crypto.getRandomValues(new Uint8Array(n)),b=>al[b%al.length]).join("");
+const newCode=()=>"ESK-"+rnd(4,CODE_AL)+"-"+rnd(4,CODE_AL);
+function addOrgModal(err,v){ v=v||{};
+  openModal("Dodaj kontrahenta",`<form id="fAddOrg" novalidate>${err?`<div class="auth-err" role="alert">${esc(err)}</div>`:""}
+    <div class="af"><label for="aoName">Nazwa organizacji</label><input class="inp" id="aoName" value="${esc(v.name||"")}" data-autofocus></div>
+    <label class="chk"><input type="checkbox" id="aoBiuro" ${v.biuro?"checked":""}> To biuro księgowe</label>
+    <fieldset class="rad"><legend>Projekty</legend>${DB.proj.filter(p=>p.id!=="p26").map(p=>`<label class="chk"><input type="checkbox" name="aoP" value="${p.id}" ${(v.projects||[]).includes(p.id)?"checked":""}> ${esc(p.name)}</label>`).join("")}</fieldset>
+    <fieldset class="rad"><legend>Jak uruchomić konto</legend>
+      <label class="chk"><input type="radio" name="aoM" value="link" ${!v.m||v.m==="link"?"checked":""}> Link z zaproszeniem e-mailem (7 dni, jednorazowy)</label>
+      <label class="chk"><input type="radio" name="aoM" value="code" ${v.m==="code"?"checked":""}> Kod zaproszenia (np. ESK-7KQ4-M2XP, 7 dni)</label>
+      <label class="chk"><input type="radio" name="aoM" value="temp" ${v.m==="temp"?"checked":""}> Konto z hasłem tymczasowym (72 godziny, pokazane jeden raz)</label></fieldset>
+    <div class="af"><label for="aoEmail">E-mail osoby zakładającej konto <small>(nie jest potrzebny przy kodzie)</small></label><input class="inp" id="aoEmail" type="email" value="${esc(v.email||"")}"></div>
+    <div class="mbtns"><button class="btn ghost" type="button" data-act="closeDrawer">Anuluj</button><button class="btn action" type="submit">Utwórz</button></div></form>`); }
+function issueInvite(org,m,email){ // nowe zaproszenie unieważnia poprzednie aktywne
+  DB.invites.filter(i=>i.org===org&&invState(i)==="active").forEach(i=>{ i.st="revoked"; });
+  const i={id:uid("inv"),org,method:m,email:email||"",by:ME.name,at:stamp(),until:isoMs(nowMs()+(m==="temp"?72*36e5:7*864e5)),st:"active"};
+  if(m==="code") i.code=newCode(); if(m==="link") i.tok="zapr-"+rnd(10,"abcdefghjkmnpqrstuvwxyz23456789");
+  let pw=""; if(m==="temp"){ pw=rnd(4,CODE_AL)+"-"+rnd(4,CODE_AL)+"-"+rnd(4,CODE_AL); const tok="temp-"+rnd(8,"abcdefghjkmnpqrstuvwxyz23456789"); i.tok=tok;
+    ACCOUNTS=ACCOUNTS.filter(a=>!(a.org===org&&a.main&&a.st!=="active")); ACCOUNTS.push({email,name:orgById(org).name+" – konto główne",first:"",org,main:true,st:"invited",tok,temp:fnv(pw),until:i.until,invited:stamp(),by:ME.name}); saveAcc(); }
+  DB.invites.push(i); logEv({grp:"Konta",act:`${m==="code"?"Wygenerowano kod zaproszenia":m==="link"?"Wysłano zaproszenie e-mailem (link)":"Utworzono konto z hasłem tymczasowym"} dla ${orgById(org).name}`});
+  return {i,pw}; }
+function inviteResult(o,r){ const {i,pw}=r, url=location.href.split("#")[0]+"#zaproszenie-"+(i.tok||""), jurl=location.href.split("#")[0]+"#dolacz";
+  render(); openModal(i.method==="temp"?"Hasło tymczasowe – pokazujemy je tylko raz":i.method==="code"?"Kod zaproszenia":"Zaproszenie przygotowane – e-mail nie został wysłany",
+   i.method==="temp"?`<dl class="rows"><dt>E-mail logowania</dt><dd>${esc(i.email)}</dd><dt>Hasło tymczasowe</dt><dd class="mono big-code">${esc(pw)}</dd></dl><div class="callout warn">Przekaż hasło innym kanałem niż e-mail, np. telefonicznie. Działa 72 godziny i tylko do pierwszego logowania – potem ${esc(o.name)} ustawi własne hasło i kod z aplikacji.</div><p class="mnote"><span class="demo-tag">podgląd</span> W makiecie możesz wylogować się i zalogować tym e-mailem i hasłem.</p><div class="mbtns"><button class="btn action" type="button" data-act="closeDrawer" data-autofocus>Zapisałem hasło</button></div>`
+   :i.method==="code"?`<p class="mlead">Kod dla: <b>${esc(o.name)}</b></p><p class="mono big-code">${esc(i.code)}</p><p class="mnote">Kontrahent wpisuje go na stronie „Dołącz do ESKANDERA”. Ważny do ${esc(dShort(i.until))}, działa raz; po 5 błędnych próbach z jednego adresu blokada na 15 minut.</p><div class="mbtns"><button class="btn ghost" type="button" data-act="copyLink" data-url="${esc(i.code)}">Kopiuj kod</button><a class="btn action" href="#dolacz" data-autofocus>Otwórz „Dołącz do ESKANDERA” <span class="demo-tag">podgląd</span></a></div><p class="sub">${esc(jurl)}</p>`
+   :`<p class="mlead">${esc(o.name)} (${esc(i.email)}): <b>system nie wysłał e-maila</b> (to wersja pokazowa).</p><div class="linkbox"><code>${esc(url)}</code></div><div class="mbtns"><button class="btn ghost" type="button" data-act="copyLink" data-url="${esc(url)}">Kopiuj link</button><a class="btn action" href="#zaproszenie-${esc(i.tok)}" data-autofocus>Otwórz jako kontrahent <span class="demo-tag">podgląd</span></a></div>`); }
+
+/* ---------- pracownicy: ESKANDER (uprawnienia) i kontrahent/biuro (limit 5 miejsc) ---------- */
+function vPracownicy(){ return isEsk()?vStaffEsk():vStaffK(); }
+function vStaffEsk(){
+  const list=ACCOUNTS.filter(a=>a.org==="esk");
+  return pageH("Pracownicy ESKANDERA","Uprawnienia sprawdza serwer przy każdej operacji; ukrycie przycisku to tylko wygoda.",may("staff")?`<button class="btn action" type="button" data-act="addStaff">+ Dodaj pracownika</button>`:"")+`
+  <section class="card"><div class="tbl-wrap"><table class="ltable"><thead><tr><th>Osoba</th><th>Uprawnienia</th><th>Projekty</th><th>Konto</th><th></th></tr></thead><tbody>
+  ${list.map(a=>`<tr><td><b>${esc(a.name)}</b>${a.email===ME.email?' <span class="sub" style="display:inline">(Ty)</span>':""}<span class="sub">${esc(a.email)}</span></td>
+    <td>${a.main?"Konto główne – wszystkie":esc(tplOfPerms(a.perms||[]))}<span class="sub">${a.main?"":esc((a.perms||[]).map(p=>PNAME[p]).join(", ")||"brak")}</span></td>
+    <td>${a.main||a.scope==="all"||!a.scope?"Wszystkie projekty":esc(a.scope.map(projName).join(", "))}</td><td>${accSt(a)}</td>
+    <td class="uact">${may("staff")&&!a.main?`<button class="btn ghost sm" type="button" data-act="editStaff" data-em="${esc(a.email)}">Zmień uprawnienia</button>${a.st==="active"?`<button class="btn ghost sm danger" type="button" data-act="staffOff" data-em="${esc(a.email)}">Wyłącz konto</button>`:a.st==="disabled"?`<button class="btn ghost sm" type="button" data-act="staffOn" data-em="${esc(a.email)}">Włącz ponownie</button>`:a.tok?`<a class="btn ghost sm" href="#ustaw-haslo-${esc(a.tok)}">Otwórz zaproszenie <span class="demo-tag">podgląd</span></a>`:""}`:""}</td></tr>`).join("")}</tbody></table></div>
+  <p class="card-b muted-s" style="margin:0;padding-top:12px">Zmiana uprawnień działa od razu, także w otwartych sesjach. Wyłączenie konta wylogowuje natychmiast; dane i historia zostają.</p></section>`; }
+function staffModal(a,err,v){ const me=meAcc(), mine=me.main?ALLP:(me.perms||[]); v=v||{}; const perms=v.perms||(a?a.perms||[]:PTPL.kadry.p), scope=v.scope||(a?a.scope:"all")||"all";
+  openModal(a?"Zmień uprawnienia: "+a.name:"Dodaj pracownika",`<form id="fStaff" data-em="${a?esc(a.email):""}" novalidate>${err?`<div class="auth-err" role="alert">${esc(err)}</div>`:""}
+    ${a?"":`<div class="af"><label for="sName">Imię i nazwisko</label><input class="inp" id="sName" value="${esc(v.name||"")}" data-autofocus></div><div class="af"><label for="sEmail">E-mail służbowy</label><input class="inp" id="sEmail" type="email" value="${esc(v.email||"")}"></div>`}
+    <div class="af"><label for="sTpl">Szablon uprawnień</label><select class="inp" id="sTpl"><option value="">Własny zestaw</option>${Object.entries(PTPL).map(([k,t])=>`<option value="${k}" ${tplOfPerms(perms)===t.l?"selected":""}>${esc(t.l)}</option>`).join("")}</select></div>
+    <div class="permgrid">${PERMS.map(([k,l,d])=>`<label class="chk"><input type="checkbox" name="sp" value="${k}" ${perms.includes(k)?"checked":""} ${mine.includes(k)?"":"disabled"}><span><b>${esc(l)}</b><small>${esc(d)}${mine.includes(k)?"":" · nie możesz nadać uprawnienia, którego sam nie masz"}</small></span></label>`).join("")}</div>
+    <fieldset class="rad"><legend>Zakres projektów</legend><label class="chk"><input type="radio" name="sScope" value="all" ${scope==="all"?"checked":""}> Wszystkie projekty</label>${DB.proj.map(p=>`<label class="chk"><input type="checkbox" name="sProj" value="${p.id}" ${Array.isArray(scope)&&scope.includes(p.id)?"checked":""}> ${esc(p.name)}</label>`).join("")}</fieldset>
+    <div class="mbtns"><button class="btn ghost" type="button" data-act="closeDrawer">Anuluj</button><button class="btn action" type="submit">${a?"Zapisz uprawnienia":"Zapisz i wyślij zaproszenie"}</button></div></form>`); }
+const staffAdmins=()=>ACCOUNTS.filter(a=>a.org==="esk"&&a.st==="active"&&(a.main||(a.perms||[]).includes("staff")));
+function vStaffK(){
+  const o=myOrg(), s=seatsOf(o.id), list=ACCOUNTS.filter(a=>a.org===o.id), full=s.used>=5;
+  return pageH("Pracownicy",`Konto główne ${esc(o.name)} i do 5 subkont.`,may("staff")?`<button class="btn action" type="button" data-act="addSub" ${full?'disabled aria-describedby="seatWhy"':""}>+ Dodaj pracownika</button>`:"")+`
+  <section class="card"><div class="card-b"><p class="seats"><b>Zajęte ${s.used} z 5 miejsc</b> (${s.act} ${pl(s.act,"aktywne konto","aktywne konta","aktywnych kont")}, ${s.inv} ${pl(s.inv,"zaproszenie czeka","zaproszenia czekają","zaproszeń czeka")})</p>
+    <div class="seatbar" aria-hidden="true">${[0,1,2,3,4].map(i=>`<span class="${i<s.act?"on":i<s.used?"half":""}"></span>`).join("")}</div>
+    ${full?`<p class="callout warn" id="seatWhy" style="margin:12px 0 0">Wykorzystano 5 z 5 miejsc. Wyłącz konto lub cofnij zaproszenie, aby zwolnić miejsce.</p>`:""}
+    ${may("staff")&&s.used===4?`<p class="muted-s" style="margin:12px 0 0"><span class="demo-tag">podgląd</span> <button class="linkbtn" type="button" data-act="raceSeat">Sprawdź: dwie osoby klikają „Dodaj” w tej samej chwili</button></p>`:""}</div>
+  <div class="tbl-wrap"><table class="ltable"><thead><tr><th>Osoba</th><th>Uprawnienia</th><th>Konto</th><th></th></tr></thead><tbody>
+  ${list.map(a=>`<tr><td><b>${esc(a.name)}</b>${a.email===ME.email?' <span class="sub" style="display:inline">(Ty)</span>':""}<span class="sub">${esc(a.email)}</span></td><td>${a.main?"Konto główne (nie zajmuje miejsca)":esc((a.kperms||[]).map(k=>KPERMS.find(x=>x[0]===k)[1]).join(", ")||"—")}</td><td>${accSt(a)}</td>
+    <td class="uact">${may("staff")&&!a.main?(a.st==="active"?`<button class="btn ghost sm danger" type="button" data-act="subOff" data-em="${esc(a.email)}">Wyłącz konto</button>`:a.st==="disabled"?`<button class="btn ghost sm" type="button" data-act="subOn" data-em="${esc(a.email)}">Włącz ponownie</button>`:a.st==="invited"?`<button class="btn ghost sm danger" type="button" data-act="subRevoke" data-em="${esc(a.email)}">Cofnij zaproszenie</button>`:""):""}</td></tr>`).join("")}</tbody></table></div>
+  <p class="card-b muted-s" style="margin:0;padding-top:12px">Miejsce zajmują aktywne subkonta i niewygasłe zaproszenia. Konta wyłączone i zaproszenia wygasłe lub cofnięte miejsca nie zajmują.</p></section>`; }
+// „transakcja”: odczyt świeżego stanu, sprawdzenie limitu i zapis w jednym kroku
+function reserveSeat(org,acc){ try{ const fresh=JSON.parse(localStorage.getItem(ACC_KEY)||"null"); if(Array.isArray(fresh)) ACCOUNTS=fresh; }catch(_){}
+  if(seatsOf(org).used>=5) return false; ACCOUNTS.push(acc); saveAcc(); return true; }
+function subModal(err,v){ v=v||{};
+  openModal("Dodaj pracownika",`<form id="fSub" novalidate>${err?`<div class="auth-err" role="alert">${esc(err)}</div>`:""}
+    <div class="af"><label for="kName">Imię i nazwisko</label><input class="inp" id="kName" value="${esc(v.name||"")}" data-autofocus></div>
+    <div class="af"><label for="kEmail">E-mail</label><input class="inp" id="kEmail" type="email" value="${esc(v.email||"")}"></div>
+    <fieldset class="rad"><legend>Uprawnienia</legend>${KPERMS.map(([k,l])=>`<label class="chk"><input type="checkbox" name="kp" value="${k}" ${(v.kp||["fill","fix","view"]).includes(k)?"checked":""}> ${esc(l)}</label>`).join("")}</fieldset>
+    <p class="mnote">Osoba dostanie link ważny 7 dni. <span class="demo-tag">podgląd</span> E-mail nie zostanie wysłany.</p>
+    <div class="mbtns"><button class="btn ghost" type="button" data-act="closeDrawer">Anuluj</button><button class="btn action" type="submit">Zaproś</button></div></form>`); }
+
+/* ---------- historia działań ---------- */
+let hF={q:"",who:"all",org:"all",proj:"all",grp:"all",res:"all",od:"",do:""};
+function histVisible(e){
+  if(isEsk()){ if(!may("hist")) return false; return meAcc().main||!e.proj||inScope(e.proj); }
+  const me=myOrgId(); if(isBiuro()) return e.org===me||(e.grp==="Rachunek i biuro"&&CASES.some(c=>c.pk&&c.pk.biuro===me&&nrOf(c)===e.cs));
+  return e.org===me||(e.cs&&CASES.some(c=>kVisible(c)&&(c.nr===e.cs||nrOf(c)===e.cs))&&["Formularz","Weryfikacja"].includes(e.grp)); }
+const whoShown=e=>isEsk()?`${e.who} (${(orgById(e.org)||{}).name||"—"})`:e.org===myOrgId()?e.who:(e.who==="System"?"System":"ESKANDER");
+function vHistoria(){
+  const all=DB.events.filter(histVisible), q=hF.q.trim().toLowerCase();
+  const list=all.filter(e=>(hF.who==="all"||e.who===hF.who)&&(hF.org==="all"||e.org===hF.org)&&(hF.proj==="all"||e.proj===hF.proj)&&(hF.grp==="all"||e.grp===hF.grp)&&(hF.res==="all"||e.res===hF.res)&&(!hF.od||e.at.slice(0,10)>=hF.od)&&(!hF.do||e.at.slice(0,10)<=hF.do)&&(!q||(e.cs+" "+e.act+" "+e.det).toLowerCase().includes(q))).sort((a,b)=>b.at.localeCompare(a.at)||b.id.localeCompare(a.id));
+  const uniq=f=>[...new Set(all.map(f).filter(Boolean))];
+  return pageH("Historia działań","Każda istotna operacja zapisuje zdarzenie, którego nikt nie może zmienić ani usunąć.")+`
+  <section class="card"><div class="toolbar hfil"><div class="search">${ico("search")}<input id="hQ" type="search" placeholder="Numer sprawy lub nazwisko" value="${esc(hF.q)}" aria-label="Szukaj w historii"></div>
+    ${isEsk()?sel("hWho",[["all","Każdy użytkownik"]].concat(uniq(e=>e.who).map(x=>[x,x])),hF.who,"Użytkownik")+sel("hOrg",[["all","Każda organizacja"]].concat(uniq(e=>e.org).map(x=>[x,(orgById(x)||{}).name||x])),hF.org,"Organizacja"):""}
+    ${sel("hProj",[["all","Każdy projekt"]].concat(uniq(e=>e.proj).map(x=>[x,projName(x)])),hF.proj,"Projekt")}
+    ${sel("hGrp",[["all","Każda czynność"]].concat(["Formularz","Weryfikacja","Umowa","Rachunek i biuro","Dane","Konta","Ustawienia"].map(x=>[x,x])),hF.grp,"Rodzaj czynności")}
+    ${sel("hRes",[["all","Każdy wynik"],["udane","udane"],["nieudane","nieudane"]],hF.res,"Wynik")}
+    <label class="lbl inl">od<input class="inp" type="date" id="hOd" value="${esc(hF.od)}"></label><label class="lbl inl">do<input class="inp" type="date" id="hDo" value="${esc(hF.do)}"></label></div>
+  ${list.length?`<ul class="evlist">${list.slice(0,200).map(e=>`<li class="${e.res==="nieudane"?"bad":""}"><span class="evt">${esc(fmtD(e.at))} ${esc(e.at.slice(11,16))}</span><span class="evm"><b>${esc(whoShown(e))}</b> · ${esc(e.act)}${e.proj?" · "+esc(projName(e.proj)):""}${e.cs?` · <span class="mono">${esc(e.cs)}</span>`:""} · <span class="st st-${e.res==="udane"?"ok":"err"}">${esc(e.res)}</span>${e.det?`<small>${esc(e.det)}${e.sens&&may("sens")&&isEsk()?` <button class="linkbtn" type="button" data-act="evReveal" data-ev="${e.id}">Pokaż pełne wartości</button>`:""}</small>`:""}</span></li>`).join("")}</ul>`:`<div class="empty"><p style="margin:0">Brak zdarzeń dla tych filtrów.</p></div>`}</section>`; }
+/* ---------- reguły pól (te same komunikaty co w formularzu osoby) ---------- */
+const FV={
+  name:v=>/^[\p{L}][\p{L} '’-]{0,59}$/u.test(v.trim())?"":"Wpisz imię literami, bez cyfr i znaków specjalnych.",
+  surname:v=>/^[\p{L}][\p{L} '’-]{0,59}$/u.test(v.trim())?"":"Wpisz nazwisko literami, bez cyfr i znaków specjalnych.",
+  pesel:v=>{ const d=v.replace(/\s/g,""); if(!/^\d+$/.test(d)) return "PESEL to same cyfry (11 cyfr)."; if(d.length!==11) return `PESEL ma 11 cyfr, a ten ma ${d.length}. Sprawdź, czy żadnej nie brakuje.`; return peselOk(d)?"":"Ten PESEL ma błędną cyfrę kontrolną. Sprawdź, czy nie zamieniłeś dwóch cyfr."; },
+  email:v=>!v.includes("@")?"W adresie brakuje znaku @. Wpisz pełny adres, np. jan@poczta.pl.":/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim())?"":"Adres e-mail jest niepełny. Wpisz go w formacie jan@poczta.pl.",
+  tel:v=>{ const d=v.replace(/\D/g,""); return v.trim().startsWith("+")?(d.length>=10?"":"Numer ma za mało cyfr. Wpisz numer z kierunkowym, np. +48 600 100 200."):d.length===9?"":d.length<9?"Numer ma za mało cyfr. Wpisz 9 cyfr, np. 600 100 200.":"Numer ma za dużo cyfr. Wpisz 9 cyfr, np. 600 100 200."; },
+  iban:v=>{ const d=v.replace(/\s/g,"").replace(/^PL/i,""); if(!/^\d+$/.test(d)) return "Numer rachunku to 26 cyfr (może zaczynać się od PL)."; if(d.length!==26) return `Numer rachunku ma 26 cyfr, a ten ma ${d.length}. Skopiuj go z aplikacji banku.`; return ibanOk(d)?"":"Numer rachunku ma błąd w cyfrach. Skopiuj go z aplikacji banku."; },
+  adres:v=>/\d/.test(v)&&/\d{2}-\d{3}/.test(v)?"":"Wpisz ulicę z numerem domu oraz kod pocztowy i miejscowość, np. ul. Długa 12/4, 31-147 Kraków.",
+};
+const KF=[["c.imie","Imię","Tak jak w dowodzie osobistym lub paszporcie.","name","Jan"],["c.nazwisko","Nazwisko","Tak jak w dowodzie osobistym lub paszporcie.","surname","Nowak-Kowalski"],
+  ["c.pesel","PESEL","11 cyfr z dowodu osobistego lub aplikacji mObywatel.","pesel","92061509875"],["c.adres","Adres zamieszkania","Ulica, numer, kod pocztowy i miejscowość.","adres","ul. Długa 12/4, 31-147 Kraków"],
+  ["c.email","E-mail","Na ten adres przyjdzie umowa do podpisu.","email","jan.nowak@poczta.pl"],["c.tel","Telefon","Na ten numer przyjdzie kod SMS do podpisania umowy.","tel","600 100 200"],
+  ["c.konto","Numer rachunku bankowego","26 cyfr, na ten rachunek przelejemy wynagrodzenie.","iban","61 1090 1014 0000 0712 1981 2874"]];
+function kErrors(d,only){ const e={}; KF.forEach(([k,l,,v])=>{ if(only&&!only.includes(k)) return; const x=String(getP(d,k)||"").trim(); if(!x) e[k]="To pole jest wymagane."; else { const m=FV[v](x); if(m) e[k]=m; } }); return e; }
+
+/* ---------- KONTRAHENT: lista zgłoszeń ---------- */
+const KTAB=[["popr","Do poprawy",c=>c.st==="popr"],["przyg","W przygotowaniu",c=>c.st==="przyg"||c.st==="dane"],["przek","Przekazane",c=>["weryf","ponw"].includes(c.st)],["zwer","Zweryfikowane",c=>["zwer","podpisy","podpisana"].includes(c.st)]];
+const kState=c=>c.st==="popr"?["Do poprawy","Ty"]:c.st==="przyg"?["W przygotowaniu","Ty"]:c.st==="dane"?["Czeka na dane od osoby","osoba"]:["weryf","ponw"].includes(c.st)?["Przekazany","ESKANDER"]:["Zweryfikowany","ESKANDER"];
+let kTab=null;
+function vKZgl(){
+  const mine=CASES.filter(kVisible), n=KTAB.map(([k,,f])=>mine.filter(f).length);
+  if(!kTab) kTab=n[0]?"popr":"przyg"; const tab=KTAB.find(t=>t[0]===kTab)||KTAB[1], list=mine.filter(tab[2]).sort((a,b)=>b.changed.localeCompare(a.changed));
+  return pageH("Zgłoszenia",`${esc(myOrg().name)} · współpraca z ESKANDEREM. Widzisz tylko zgłoszenia swojej organizacji.`,may("fill")?`<a class="btn action" href="#nowe-zgloszenie">+ Nowe zgłoszenie</a>`:"")+`
+  <section class="card"><div class="ltabs" role="group" aria-label="Stan zgłoszeń">${KTAB.filter((t,i)=>t[0]!=="popr"||n[0]).map((t)=>`<button type="button" class="ltab${t[0]==="popr"?" tab-alert":""}" data-ktab="${t[0]}" aria-pressed="${kTab===t[0]}">${esc(t[1])} <span class="n">${n[KTAB.indexOf(t)]}</span></button>`).join("")}</div>
+  ${list.length?`<div class="tbl-wrap"><table class="ltable"><thead><tr><th>Osoba</th><th>Projekt · grupa</th><th>Stan</th><th>Ruch</th></tr></thead><tbody>
+  ${list.map(c=>{ const [s,who]=kState(c); return `<tr data-href="#zgloszenie-${c.id}" tabindex="0"><td><a href="#zgloszenie-${c.id}"><b>${esc(cname(c))}</b></a><span class="sub mono">${esc(c.nr)}</span></td><td>${esc(projName(c.proj))}<span class="sub">${esc(grpName(c))}</span></td><td>${esc(s)}<span class="sub">${esc(when(c.changed))}</span></td><td><span class="st st-${who==="Ty"?"warn":"muted"}">Ruch: ${esc(who)}</span></td></tr>`; }).join("")}</tbody></table></div>`
+   :`<div class="empty"><p style="margin:0">Brak zgłoszeń w tej zakładce.</p></div>`}</section>`; }
+
+/* ---------- KONTRAHENT: formularz (nowe, szkic, poprawki) ---------- */
+let KD=null; // kopia robocza formularza kontrahenta
+function kDraft(c){ if(KD&&KD.id===(c?c.id:null)) return KD;
+  const o=myOrg(), p0=o.projects.find(pid=>projById(pid))||"";
+  KD=c?{id:c.id,proj:c.proj,grp:c.grp,kind:c.kind,c:{...c.c},t:{...c.t},err:{},touched:{}}:{id:null,proj:p0,grp:"",kind:"zl",c:{imie:"",nazwisko:"",pesel:"",adres:"",email:"",tel:"",konto:""},t:{zakres:"",kwota:"",od:"",do:"",miejsce:""},err:{},touched:{}}; return KD; }
+const kGroups=pid=>{ const p=projById(pid); return p?p.groups.filter(g=>!g.fixed&&!g.arch&&(g.orgs||p.orgs).includes(myOrgId())):[]; };
+function kFieldHTML(d,f,o){ o=o||{}; const [k,l,desc,,ex]=f, id="k-"+k.replace(".","-"), err=d.err[k], v=getP(d,k)||"", ro=o.ro;
+  return `<div class="vf wide${err?" bad":""}${o.ret?" fret":""}"><label for="${id}">${esc(l)}<span class="req" aria-hidden="true">*</span><span class="vh"> (wymagane)</span></label><p class="fdesc" id="${id}-d">${esc(desc)} <span class="fex">Przykład: ${esc(ex)}</span></p>
+    ${o.ret?`<p class="retc">${sico("pen")}<span><b>Komentarz ESKANDERA:</b> ${esc(o.ret)}</span></p>`:""}
+    ${ro?`<p class="rov mono">${esc(o.mask?tail(v):v||"—")}</p>`:`<input class="inp${["c.pesel","c.konto"].includes(k)?" mono":""}" id="${id}" data-kk="${k}" value="${esc(v)}" aria-describedby="${id}-d${err?" "+id+"-e":""}" ${err?'aria-invalid="true"':""} autocomplete="off">`}
+    <p class="ferr" id="${id}-e">${err?esc(err):""}</p></div>`; }
+function vKNew(r){
+  const c=r.id?caseById(r.id):null; if(r.id&&(!c||!kVisible(c)||c.st!=="przyg")) return vNotFound();
+  if(!may("fill")) return pageH("Nowe zgłoszenie","Nie masz uprawnienia „Wypełnianie i przekazywanie”. Poproś konto główne organizacji.");
+  const d=kDraft(c), o=myOrg(), projs=o.projects.map(projById).filter(Boolean), gs=kGroups(d.proj), errs=d.err, n=Object.keys(kErrors(d)).length;
+  const sum=Object.keys(errs).length?`<div class="vsum bad" role="alert" tabindex="-1" id="kSum"><b>Popraw ${Object.keys(errs).length===1?"1 pole":Object.keys(errs).length+" pola"}, aby wysłać:</b><ul>${Object.entries(errs).map(([k,m])=>`<li><a href="#k-${k.replace(".","-")}" data-jump="k-${k.replace(".","-")}">${esc(KF.find(f=>f[0]===k)[1])}</a>: ${esc(m)}</li>`).join("")}</ul></div>`:"";
+  return `<div class="vhead"><a class="btn ghost sm" href="#zgloszenia">← Zgłoszenia</a><div><p class="eyebrow">${c?"Szkic "+esc(c.nr):"Nowe zgłoszenie"} · ${esc(o.name)}</p><h1>${c?esc(cname(c)):"Dane osoby do umowy"}</h1><p class="lead">Wypełnij razem z osobą albo wyślij jej link. Dane trafią do ESKANDERA, który sprawdzi je przed umową.</p></div></div>
+  <form class="nform" id="kForm" novalidate>${sum}
+    <section class="card nsec"><h2>1. Projekt i grupa</h2><div class="fgrid">
+      <label class="lbl">Projekt${sel("kProj",projs.map(p=>[p.id,p.name]),d.proj,"Projekt")}</label>
+      <div><label class="lbl" for="kGrp">Grupa <span class="opt">(opcjonalnie)</span></label>${sel("kGrp",[["","— bez grupy —"]].concat(gs.map(g=>[g.id,g.n])),d.grp,"Grupa")}<p class="fdesc">Jeśli nie wybierzesz, zgłoszenie trafi do grupy Ogólne.</p>
+        ${d.grp?`<p class="muted-s"><span class="demo-tag">podgląd</span> <button class="linkbtn" type="button" data-act="simArch">Symuluj: ESKANDER archiwizuje tę grupę przed wysłaniem</button></p>`:""}</div></div></section>
+    <section class="card nsec"><h2>2. Dane osoby</h2><div class="vfields">${KF.map(f=>kFieldHTML(d,f)).join("")}</div>
+      <p class="muted-s">Formularz sprawdza tylko, czy dane są możliwe (format, cyfra kontrolna). Zgodność z osobą potwierdza ESKANDER przy weryfikacji i osoba, podpisując umowę.</p></section>
+    <section class="card nsec"><h2>3. Warunki, jeśli są znane <small class="muted-s">(opcjonalne – ustali ESKANDER)</small></h2><div class="fgrid">
+      <label class="lbl">Rodzaj umowy${sel("kKind",Object.entries(KIND),d.kind,"Rodzaj umowy")}</label><label class="lbl">Wynagrodzenie brutto (zł)<input class="inp" id="kKwota" type="number" min="0" step="50" value="${esc(d.t.kwota)}"></label>
+      <label class="lbl full">Zakres<input class="inp" id="kZakres" value="${esc(d.t.zakres)}"></label>
+      <label class="lbl">Od<input class="inp" id="kOd" type="date" value="${esc(d.t.od)}"></label><label class="lbl">Do<input class="inp" id="kDo" type="date" value="${esc(d.t.do)}"></label></div></section>
+    <div class="vbar"><p class="vdemo">${n?`Brakuje jeszcze ${n} ${pl(n,"pola","pól","pól")} – „Wyślij do ESKANDERA” będzie aktywne przy komplecie. Szkic możesz zapisać w każdej chwili.`:"Komplet danych. Po wysłaniu edycja będzie zablokowana, dopóki ESKANDER nie poprosi o poprawki."}</p>
+      <div class="vbtns">${o.links?`<button class="btn ghost" type="button" data-act="kLink">Wyślij link osobie <span class="demo-tag">podgląd</span></button>`:""}<button class="btn" type="button" data-act="kSave">Zapisz szkic</button><button class="btn action big" type="submit" id="kGo" ${n?"aria-disabled=\"true\"":""}>Wyślij do ESKANDERA</button></div></div>
+  </form>`; }
+function kSync(){ if(!KD||!$("#kForm")) return; const v=id=>($("#"+id)||{}).value??"";
+  KD.proj=v("kProj")||KD.proj; KD.grp=v("kGrp"); KD.kind=v("kKind")||KD.kind; Object.assign(KD.t,{kwota:v("kKwota"),zakres:v("kZakres"),od:v("kOd"),do:v("kDo")});
+  document.querySelectorAll("[data-kk]").forEach(i=>setP(KD,i.dataset.kk,i.value)); }
+function kSaveDraft(silent){ kSync(); const ts=stamp(); let c=KD.id&&caseById(KD.id);
+  if(!c){ DB.seq.zg++; c={id:"zg-2027-0"+DB.seq.zg,nr:"ZG/2027/0"+DB.seq.zg,src:{org:myOrgId(),user:ME.name},st:"przyg",p:"",log:[],since:ts}; CASES.unshift(c); KD.id=c.id; c.log.push([ts,`Utworzono szkic (${ME.name})`]); }
+  Object.assign(c,{proj:KD.proj,grp:KD.grp||("g-"+KD.proj+"-og"),kind:KD.kind,tpl:KD.kind==="dz"?"dz-std":"zl-std",c:{...KD.c},t:{...KD.t,miejsce:KD.t.miejsce||""},changed:ts,changedWhat:"Szkic"});
+  if(!silent){ render(); toast("Zapisano szkic · "+hm(ts)); } return c; }
+function kSubmit(){ kSync(); KD.err=kErrors(KD); if(Object.keys(KD.err).length){ const y=scrollY; render(); window.scrollTo(0,y); const s=$("#kSum"); s&&s.focus(); return; }
+  if(!guard("fill","Przekazanie zgłoszenia")) return;
+  const want=KD.grp; reloadDB(); // „serwer”: aktualny stan grup w chwili wysyłki
+  const p=projById(KD.proj), g=want&&p.groups.find(x=>x.id===want); let note="";
+  if(want&&(!g||g.arch||!(g.orgs||p.orgs).includes(myOrgId()))){ note=`Wybrana grupa „${g?g.n:"?"}” nie była już dostępna, więc zgłoszenie trafiło do grupy Ogólne.`; KD.grp=""; }
+  const c=kSaveDraft(true), ts=stamp(); Object.assign(c,{st:"weryf",since:ts,changed:ts,changedWhat:"Przekazane przez "+myOrg().name,grpNote:note||undefined});
+  caseLog(c,`Przekazano do ESKANDERA · grupa „${grpName(c)}”`+(note?" (wybrana grupa była niedostępna)":"")+` (${ME.name})`);
+  logEv({grp:"Formularz",act:"Przekazanie do ESKANDERA"+(note?" · grupa niedostępna, zapisano w „Ogólne”":""),cs:c.nr,proj:c.proj}); KD=null; kTab="przek";
+  location.hash="zgloszenie-"+c.id; setTimeout(()=>openModal("Przekazano do ESKANDERA",`<p class="mlead">${note?esc("Przekazano do ESKANDERA. "+note.replace("Wybrana grupa","Grupa").replace("nie była już dostępna, więc","nie jest już dostępna, więc")):`Zgłoszenie ${esc(c.nr)} jest w grupie „${esc(grpName(c))}”. ESKANDER sprawdzi dane i w razie potrzeby poprosi o poprawki.`}</p><div class="mbtns"><button class="btn action" type="button" data-act="closeDrawer" data-autofocus>OK</button></div>`),60); }
+
+/* ---------- KONTRAHENT: karta zgłoszenia ---------- */
+function vKCase(r){
+  const c=caseById(r.id);
+  if(!c||!kVisible(c)){ if(!vKCase.logged||vKCase.logged!==r.id){ vKCase.logged=r.id; logEv({grp:"Dane",act:"Próba otwarcia sprawy spoza organizacji – odmowa (Nie znaleziono)",res:"nieudane",det:"identyfikator: "+r.id}); } return vNotFound(); }
+  if(c.st==="przyg") return vKNew(r);
+  const [s,who]=kState(c), ret=c.st==="popr"&&c.ret?c.ret.fields:null;
+  if(ret){ const d=kDraft(c);
+    return `<div class="vhead"><a class="btn ghost sm" href="#zgloszenia">← Zgłoszenia</a><div><p class="eyebrow">${esc(c.nr)} · ${esc(projName(c.proj))} · ${esc(grpName(c))}</p><h1>${esc(cname(c))}</h1></div></div>
+    <div class="callout warn banner-ret" role="alert"><b>ESKANDER prosi o poprawienie ${Object.keys(ret).length} ${pl(Object.keys(ret).length,"pola","pól","pól")}.</b> Pola do poprawy są podświetlone, reszta zostaje bez zmian.</div>
+    <form class="nform" id="kFix" data-id="${c.id}" novalidate><section class="card nsec"><div class="vfields">${KF.map(f=>kFieldHTML(d,f,ret[f[0]]?{ret:ret[f[0]]}:{ro:true,mask:["c.pesel","c.konto"].includes(f[0])})).join("")}</div></section>
+    <div class="vbar"><div class="vbtns"><button class="btn action big" type="submit" ${may("fix")?"":"disabled"}>Prześlij poprawki</button></div>${may("fix")?"":`<p class="vwhy">Nie masz uprawnienia „Poprawianie zwróconych”.</p>`}</div></form>`; }
+  return `<div class="vhead"><a class="btn ghost sm" href="#zgloszenia">← Zgłoszenia</a><div><p class="eyebrow">${esc(c.nr)}</p><h1>${esc(cname(c))}</h1></div></div>
+  ${c.grpNote?`<div class="callout warn">${esc(c.grpNote)}</div>`:""}
+  <section class="card"><div class="card-b"><dl class="rows"><dt>Stan</dt><dd><b>${esc(s)}</b> · ruch: ${esc(who)}</dd><dt>Projekt</dt><dd>${esc(projName(c.proj))}</dd><dt>Grupa</dt><dd>${esc(grpName(c))}</dd><dt>Przekazał(a)</dt><dd>${esc(c.src.user||"—")}</dd><dt>Ostatnia zmiana</dt><dd>${esc(when(c.changed))} · ${esc(c.changedWhat)}</dd></dl>
+  <p class="muted-s">Po przekazaniu dane osobowe (PESEL, rachunek, adres) nie są już widoczne w Twoim koncie. ESKANDER pokaże je ponownie tylko w polach, które zwróci do poprawy.</p></div></section>
+  <section class="card"><div class="card-h"><h2>Historia</h2></div><ul class="timeline card-b">${c.log.filter(x=>!/\((Igor|Anna|Marek)|Odsłon|ostrzeże/.test(x[1])).slice().reverse().map(([d,t])=>`<li>${esc(t.replace(/\s*\((Igor T\.|Anna K\.|Marek W\.)\)/g,""))}<small>${esc(dShort(d))}, ${esc(hm(d))}</small></li>`).join("")}</ul></section>`; }
+function kFix(f){ if(!guard("fix","Przesłanie poprawek")) return; const c=caseById(f.dataset.id); kSync(); const ks=Object.keys(c.ret.fields);
+  KD.err=kErrors(KD,ks); if(Object.keys(KD.err).length){ render(); const x=$("#kFix [aria-invalid=true]"); x&&x.focus(); return; }
+  const changed=ks.filter(k=>String(getP(KD,k)||"")!==String(getP(c,k)||"")); ks.forEach(k=>setP(c,k,getP(KD,k)));
+  const names=ks.map(k=>KF.find(x=>x[0]===k)[1].toLowerCase()).join(", "), ts=stamp();
+  Object.assign(c,{st:"weryf",since:ts,changed:ts,changedWhat:"Poprawiono: "+names,fixed:names,ret:null}); KD=null;
+  caseLog(c,`Ponownie przekazano z poprawkami: ${names}${changed.length?"":" (bez zmian wartości)"} (${ME.name})`); logEv({grp:"Formularz",act:"Ponowne przekazanie z poprawkami: "+names,cs:c.nr,proj:c.proj});
+  kTab="przek"; location.hash="zgloszenie-"+c.id; toast("Przesłano poprawki do ESKANDERA."); }
+
+/* ---------- BIURO KSIĘGOWE: pakiety ---------- */
+let bF={proj:"all",st:"all",od:""};
+function vPakiety(){
+  const me=myOrgId(), all=CASES.filter(c=>c.pk&&c.pk.biuro===me&&["przekazany","pobrany"].includes(c.pk.st));
+  const list=all.filter(c=>(bF.proj==="all"||c.proj===bF.proj)&&(bF.st==="all"||(bF.st==="nowy"?c.pk.st==="przekazany":c.pk.st==="pobrany"))&&(!bF.od||(c.pk.at||"").slice(0,10)>=bF.od)).sort((a,b)=>(b.pk.at||"").localeCompare(a.pk.at||""));
+  const n=all.filter(c=>c.pk.st==="przekazany").length, selN=list.filter(c=>SEL.has(c.id)).length;
+  return pageH("Pakiety",`${esc(myOrg().name)} · ${n} ${pl(n,"nowy pakiet","nowe pakiety","nowych pakietów")} od ESKANDERA. Widzisz tylko pakiety z projektów, do których jesteś przypisane.`)+`
+  <section class="card"><div class="toolbar">${sel("bProj",[["all","Każdy projekt"]].concat([...new Set(all.map(c=>c.proj))].map(p=>[p,projName(p)])),bF.proj,"Projekt")}${sel("bSt",[["all","Każdy stan"],["nowy","Nowe"],["pobrany","Pobrane"]],bF.st,"Stan")}<label class="lbl inl">przekazane od<input class="inp" type="date" id="bOd" value="${esc(bF.od)}"></label></div>
+  <div class="bulkbar"><span>${selN?`Zaznaczone: <b>${selN}</b>`:"Zaznacz pakiety, aby pobrać je w jednym pliku ZIP."}</span><button class="btn action sm" type="button" data-act="dlSel" ${selN?"":"disabled"}>Pobierz zaznaczone (${selN})</button></div>
+  ${list.length?`<div class="tbl-wrap"><table class="ltable"><thead><tr><th class="cchk"><input type="checkbox" data-selall="b" aria-label="Zaznacz wszystkie"></th><th>Osoba</th><th>Umowa</th><th>Rachunek</th><th>Kwota brutto</th><th>Podpisano</th><th>Stan</th><th></th></tr></thead><tbody>
+  ${list.map(c=>`<tr><td class="cchk">${chk(c.id,cname(c))}</td><td><b>${esc(c.c.nazwisko)} ${esc(c.c.imie)}</b><span class="sub">${esc(projName(c.proj))}</span></td><td class="mono">${esc(c.um.nr)}</td><td class="mono">${esc(c.ra.nr)}</td><td>${esc(money(c.t.kwota))}</td><td>${esc(dShort(c.signed&&c.signed.client||c.since))}</td><td>${c.pk.st==="przekazany"?`<span class="st st-warn">${sico("dot")}nowy</span>`:`<span class="st st-ok">${sico("check")}pobrany</span>`}</td><td class="uact"><button class="btn sm" type="button" data-act="dl1" data-id="${c.id}">${ico("dl")}Pobierz</button></td></tr>`).join("")}</tbody></table></div>`:`<div class="empty"><p style="margin:0">Brak pakietów dla tych filtrów.</p></div>`}
+  <p class="card-b muted-s" style="margin:0;padding-top:12px">ZIP: folder na każdą umowę (podpisana umowa, rachunek, dane CSV) i manifest.csv z sumami kontrolnymi SHA-256. <span class="demo-tag">podgląd</span> PDF-y w paczce są pokazowe.</p></section>`; }
+
+/* ---------- dołączanie: kod i link z zaproszenia ---------- */
+const TRY_KEY="pakto-demo-proby";
+const tries=()=>{ try{ return (JSON.parse(localStorage.getItem(TRY_KEY)||"[]")||[]).filter(t=>t>nowMs()-15*6e4); }catch(_){ return []; } };
+let J={step:"code",inv:null,err:""};
+function invMsg(i){ const st=i?invState(i):"unknown";
+  if(st==="expired") return {t:`To zaproszenie wygasło ${dLong(i.until)}. Poproś ESKANDER o nowe.`,b:`<a class="btn" href="mailto:igor@eskander.example">Napisz do ESKANDERA</a>`};
+  if(st==="used") return {t:"To zaproszenie zostało już użyte. Jeśli to Ty zakładałeś konto, zaloguj się.",b:`<a class="btn action" href="#logowanie">Zaloguj się</a>`};
+  if(st==="revoked") return {t:"To zaproszenie zostało unieważnione przez ESKANDER.",b:`<a class="btn" href="mailto:igor@eskander.example">Napisz do ESKANDERA</a>`};
+  if(st==="unknown") return {t:"Nie znaleźliśmy takiego zaproszenia. Sprawdź, czy link jest pełny.",b:""}; return null; }
+function vDolacz(){
+  if(J.step==="confirm"&&J.inv) return authShell(`<h1>Dołącz do ESKANDERA</h1><p class="auth-lead">Kod dla: <b>${esc(orgById(J.inv.org).name)}</b></p>${errBox()}
+    <form class="aform" id="fJoin2" novalidate><div class="af"><label for="jName">Imię i nazwisko</label><input class="inp" id="jName" autocomplete="name"></div><div class="af"><label for="jEmail">E-mail służbowy (login)</label><input class="inp" id="jEmail" type="email" autocomplete="email"></div>
+    <button class="btn action big" type="submit">Potwierdzam i zakładam konto</button><button class="btn ghost" type="button" data-act="joinBack">To nie moja organizacja</button></form>`);
+  const t=tries(), blocked=t.length>=5;
+  return authShell(`<h1>Dołącz do ESKANDERA</h1><p class="auth-lead">Wpisz kod zaproszenia, który dostałeś od ESKANDERA.</p>${errBox()}
+    <form class="aform" id="fJoin" novalidate><div class="af"><label for="jCode">Kod zaproszenia</label><input class="inp mono" id="jCode" placeholder="ESK-XXXX-XXXX" autocomplete="off" autocapitalize="characters" ${blocked?"disabled":""}></div>
+    <button class="btn action big" type="submit" ${blocked?"disabled":""}>Dalej</button>${blocked?`<p class="auth-err" role="alert">Za dużo błędnych prób. Spróbuj ponownie za 15 minut.</p>`:""}</form>
+    <p class="auth-tip"><span class="demo-tag">podgląd</span> Kody pokazowe: ESK-7KQ4-M2XP (działa), ESK-W9RT-3HZD (wygasły), ESK-PQ8N-4FJC (użyty), ESK-HX3V-6TYB (unieważniony).</p><p class="auth-tip"><a href="#logowanie">← Logowanie</a></p>`); }
+function vZapr(r){ const i=DB.invites.find(x=>x.tok===r.tok&&x.method==="link"), m=invMsg(i);
+  if(m) return authShell(`<h1>Zaproszenie</h1><div class="auth-err" role="alert">${esc(m.t)}</div><div class="mbtns">${m.b}</div>`);
+  return authShell(`<h1>Załóż konto</h1><p class="auth-lead">Zaproszenie dla: <b>${esc(orgById(i.org).name)}</b> · ważne do ${esc(dShort(i.until))}</p>${errBox()}
+    <form class="aform" id="fZapr" data-tok="${esc(i.tok)}" novalidate><div class="af"><label for="jName">Imię i nazwisko</label><input class="inp" id="jName" autocomplete="name"></div><div class="af"><label>E-mail (login)</label><p class="rov">${esc(i.email)}</p></div>
+    <button class="btn action big" type="submit">Dalej: ustaw hasło</button></form>`); }
+function joinCreate(i,name,email){ const tok="set-"+rnd(10,"abcdefghjkmnpqrstuvwxyz23456789"), o=orgById(i.org), hasMain=ACCOUNTS.some(a=>a.org===o.id&&a.main&&a.st==="active");
+  ACCOUNTS=ACCOUNTS.filter(a=>a.email!==email); ACCOUNTS.push({email,name,first:name.split(" ")[0],org:o.id,main:!hasMain,st:"invited",tok,invited:stamp(),by:i.by}); saveAcc();
+  i.st="used"; i.usedAt=stamp(); logEv({who:name,org:o.id,grp:"Konta",act:`Użyto zaproszenia (${i.method==="code"?"kod":"link"}) i rozpoczęto zakładanie konta`}); A.err=""; location.hash="ustaw-haslo-"+tok; }
+
+/* ---------- widoki: mapa i strona startowa wg roli ---------- */
+const home=()=>!SESSION?"logowanie":isEsk()?"pulpit":isBiuro()?"pakiety":"zgloszenia";
+function vMojeKonto(){ return pageH("Moje konto",esc(myOrg().name))+`<div class="set-grid">${myAccountHTML()}${demoCard()}</div>`; }
+const demoCard=()=>`<section class="card"><div class="card-h"><h2>Dane pokazowe</h2></div><div class="card-b"><p style="margin:0 0 10px">Wszystkie zmiany w makiecie (sprawy, konta, historia) są zapisane w tej przeglądarce.</p><button class="btn ghost sm danger" type="button" data-act="resetDemo">Przywróć dane pokazowe</button></div></section>`;
+const VIEWFN={pulpit:vPulpit,umowy:vUmowy,weryfikacja:vWeryf,nowa:vNowa,kartoteka:vPeople,kreator:vBuilder,ustawienia:r=>isEsk()?vSettings(r):vMojeKonto(),
+  przekazanie:vPrzekazanie,projekty:vProjekty,projekt:vProjekt,kontrahenci:vKontrahenci,kontrahent:vKontrahent,pracownicy:vPracownicy,historia:vHistoria,
+  zgloszenia:vKZgl,kcase:vKCase,knew:vKNew,pakiety:vPakiety,nf:vNotFound};
+
+/* render: zakres projektów pracownika działa także na listach, licznikach i wyszukiwaniu */
+const render0=render;
+render=function(){ const all=CASES; if(SESSION&&isEsk()) CASES=all.filter(escVisible); else if(SESSION) CASES=all.filter(c=>isBiuro()?c.pk&&c.pk.biuro===myOrgId():kVisible(c));
+  try{ render0(); } finally { CASES=all; } saveDB();
+  document.querySelectorAll("[data-selall]").forEach(x=>{ const r=[...document.querySelectorAll("[data-sel]")]; x.checked=r.length>0&&r.every(y=>y.checked); x.indeterminate=!x.checked&&r.some(y=>y.checked); }); };
+
+/* ---------- zdarzenia ---------- */
+document.addEventListener("click",e=>{
+  const t=e.target;
+  const kt=t.closest("[data-ktab]"); if(kt){ kTab=kt.dataset.ktab; render(); const b=$(`[data-ktab="${kTab}"]`); b&&b.focus(); return; }
+  const tr=t.closest("tr[data-href]"); if(tr&&!t.closest("a,button,input,select")){ location.hash=tr.dataset.href.slice(1); return; }
+  const hq=t.closest("[data-hq]"); if(hq){ hF={...hF,q:hq.dataset.hq}; }
+  const a=t.closest("[data-act]"); if(!a) return; const act=a.dataset.act, c=a.dataset.id&&caseById(a.dataset.id);
+  switch(act){
+    case "demoLogin": { const acc=accBy(a.dataset.em); if(!acc||acc.st!=="active"){ toast("To konto nie jest aktywne."); return; } A.pending=acc.email; SEL.clear(); kTab=null; KD=null; selId=null; finishLogin(); return; }
+    case "resetDemo": openModal("Przywrócić dane pokazowe?",`<p class="mlead">Usuniemy wszystkie zmiany zrobione w tej przeglądarce (sprawy, konta, zaproszenia, historia) i wylogujemy Cię.</p><div class="mbtns"><button class="btn ghost" type="button" data-act="closeDrawer">Anuluj</button><button class="btn action" type="button" data-act="resetDemoGo" data-autofocus>Przywróć</button></div>`); return;
+    case "resetDemoGo": sDel(SESS_KEY); resetDemo(); return;
+    case "generate": generateContract(c); return;
+    case "signClient": simSign(c,"client"); return;
+    case "signFirma": simSign(c,"firma"); return;
+    case "renotify": onAllSigned(c,false); render(); return;
+    case "regenRa": if(!guard("sign","Ponowne generowanie rachunku")) return; { const had=c.ra&&c.ra.nr; makeInvoice(c); render(); toast(c.ra.nr?(had?`Rachunek ${c.ra.nr} już istnieje – bez kopii.`:`Wygenerowano rachunek ${c.ra.nr}.`):"Nadal nie można wygenerować rachunku: "+c.ra.err); } return;
+    case "returnForm": if(guard("forms","Zwrot do uzupełnienia")) returnModal(c); return;
+    case "csv1": exportModal([c.id]); return;
+    case "bulkCsv": exportModal([...SEL]); return;
+    case "doExport": doExport(); return;
+    case "transfer1": transferModal([c.id]); return;
+    case "bulkTransfer": transferModal([...SEL]); return;
+    case "doTransfer": closeDrawer(); doTransfer(a.dataset.ids.split(","),false); SEL.clear(); render(); return;
+    case "retryFailed": closeDrawer(); doTransfer(a.dataset.ids.split(","),true); return;
+    case "bulkMove": { if(!guard("forms","Przeniesienie do grupy")) return; const g=$("#bulkGrp").value; if(!g) return; const [pid,gid]=g.split("|"); let n=0;
+      [...SEL].map(caseById).filter(x=>x&&x.proj===pid&&x.grp!==gid).forEach(x=>{ x.grp=gid; caseLog(x,`Przeniesiono do grupy „${grpById(pid,gid).n}” (${ME.name})`); logEv({grp:"Formularz",act:`Zmiana grupy na „${grpById(pid,gid).n}”`,cs:nrOf(x),proj:pid}); n++; });
+      SEL.clear(); render(); toast(n?`Przeniesiono ${n} ${pl(n,"zgłoszenie","zgłoszenia","zgłoszeń")}.`:"Zaznacz zgłoszenia z tego samego projektu."); return; }
+    case "wOk": { const k=a.dataset.w, inp=$("#wr-"+k), why=inp&&inp.value.trim(); if(!guard("verify","Rozpatrzenie ostrzeżenia")) return; if(!why){ inp.setAttribute("aria-invalid","true"); inp.focus(); toast("Dopisz krótkie uzasadnienie."); return; }
+      c.wres=c.wres||{}; c.wres[k]={by:ME.name,at:stamp(),how:"Sprawdziłem",why}; caseLog(c,`Rozpatrzono ostrzeżenie: „Sprawdziłem” – ${why} (${ME.name})`); logEv({grp:"Weryfikacja",act:"Rozpatrzenie ostrzeżenia: "+why,cs:nrOf(c),proj:c.proj}); render(); return; }
+    case "wMerge": { if(!guard("verify","Połączenie z kartoteką")) return; c.p=a.dataset.pid; c.wres=c.wres||{}; c.wres["dup-kart"]={by:ME.name,at:stamp(),how:"To ta sama osoba – połączono z kartoteką"}; caseLog(c,`Połączono z kartoteką: ${person(c.p).n} (${ME.name})`); logEv({grp:"Weryfikacja",act:"Połączenie zgłoszenia z kartoteką",cs:nrOf(c),proj:c.proj}); render(); return; }
+    case "wKeep": { if(!guard("verify","Rozpatrzenie duplikatu")) return; c.wres=c.wres||{}; c.wres[a.dataset.w]={by:ME.name,at:stamp(),how:"To osobne zgłoszenie – zostawiono oba"}; caseLog(c,`Duplikat: zostawiono oba zgłoszenia (${ME.name})`); logEv({grp:"Weryfikacja",act:"Rozpatrzenie duplikatu: osobne zgłoszenie",cs:nrOf(c),proj:c.proj}); render(); return; }
+    case "wCancel": { if(!guard("verify","Anulowanie zgłoszenia")) return; c.st="anul"; c.since=stamp(); c.changedWhat="Anulowano jako duplikat"; caseLog(c,`Anulowano zgłoszenie jako duplikat (${ME.name})`); logEv({grp:"Weryfikacja",act:"Anulowanie zgłoszenia (duplikat)",cs:nrOf(c),proj:c.proj}); location.hash="pulpit"; return; }
+    case "saveReverify": saveReverify(c); return;
+    case "changeGrp": { if(!guard("forms","Zmiana grupy")) return; const g=$("#dGrp").value; if(g===c.grp) return; c.grp=g; caseLog(c,`Przeniesiono do grupy „${grpName(c)}” (${ME.name})`); logEv({grp:"Formularz",act:`Zmiana grupy na „${grpName(c)}”`,cs:nrOf(c),proj:c.proj}); render(); toast("Przeniesiono do grupy „"+grpName(c)+"”."); return; }
+    case "gArch": case "gRestore": case "gDel": { if(!guard("groups","Zmiana grup")) return; const [pid,gid]=a.dataset.g.split(":"), p=projById(pid), g=grpById(pid,gid);
+      if(act==="gDel"){ if(CASES.some(x=>x.proj===pid&&x.grp===gid)){ toast("Usunąć można tylko pustą grupę. Zarchiwizuj ją."); return; } p.groups=p.groups.filter(x=>x.id!==gid); }
+      else g.arch=act==="gArch"; logEv({grp:"Ustawienia",act:`${act==="gDel"?"Usunięcie":act==="gArch"?"Archiwizacja":"Przywrócenie"} grupy „${g.n}”`,proj:pid}); render(); return; }
+    case "newProj": { if(!guard("proj","Utworzenie projektu")) return; const id="pr"+Date.now().toString(36); DB.proj.push({id,name:"Nowy projekt "+(DB.proj.length+1),biuro:null,mode:"approve",tplU:"Umowa zlecenia – standard, wersja 2",tplR:null,orgs:[],groups:[{id:"g-"+id+"-og",n:"Ogólne",fixed:true}]}); logEv({grp:"Ustawienia",act:"Utworzenie projektu",proj:id}); location.hash="projekt-"+id; return; }
+    case "addOrg": if(guard("kontr","Dodanie kontrahenta")) addOrgModal(); return;
+    case "orgInvite": { if(!guard("kontr","Zaproszenie kontrahenta")) return; const o=orgById(a.dataset.id), m=a.dataset.m; let em="";
+      if(m!=="code"){ em=prompt(m==="temp"?"E-mail logowania dla konta z hasłem tymczasowym:":"E-mail osoby, która założy konto:",(ACCOUNTS.find(x=>x.org===o.id&&x.main)||{}).email||""); if(!em) return; if(!EMAIL_RE.test(em.trim())){ toast("To nie jest poprawny adres e-mail."); return; } em=em.trim(); }
+      inviteResult(o,issueInvite(o.id,m,em)); return; }
+    case "invRevoke": { if(!guard("kontr","Unieważnienie zaproszenia")) return; const i=DB.invites.find(x=>x.id===a.dataset.i); i.st="revoked"; if(i.method==="temp") ACCOUNTS=ACCOUNTS.filter(x=>x.tok!==i.tok),saveAcc(); logEv({grp:"Konta",act:`Unieważnienie zaproszenia (${i.method==="code"?"kod "+i.code:i.method==="link"?"link":"hasło tymczasowe"}) dla ${orgById(i.org).name}`}); render(); toast("Unieważniono. Link lub kod przestał działać."); return; }
+    case "orgOff": case "orgOn": { if(!guard("kontr","Zmiana stanu konta organizacji")) return; const o=orgById(a.dataset.id); o.active=act==="orgOn"; ACCOUNTS.filter(x=>x.org===o.id&&x.main).forEach(x=>{ x.st=o.active?"active":"disabled"; }); saveAcc(); logEv({grp:"Konta",act:`${o.active?"Włączenie":"Wyłączenie"} konta organizacji ${o.name}`}); render(); toast(o.active?"Włączono konto organizacji.":"Wyłączono konto organizacji. Nowe zgłoszenia i pakiety są zablokowane."); return; }
+    case "addStaff": if(guard("staff","Dodanie pracownika")) staffModal(null); return;
+    case "editStaff": if(guard("staff","Zmiana uprawnień")) staffModal(accBy(a.dataset.em)); return;
+    case "staffOff": { if(!guard("staff","Wyłączenie konta")) return; const x=accBy(a.dataset.em); if((x.perms||[]).includes("staff")&&staffAdmins().length<=1){ openModal("Nie można wyłączyć konta",`<p class="mlead">To jedyne konto, które może zarządzać pracownikami. Najpierw nadaj to uprawnienie innej osobie.</p><div class="mbtns"><button class="btn action" type="button" data-act="closeDrawer" data-autofocus>OK</button></div>`); return; }
+      x.st="disabled"; saveAcc(); logEv({grp:"Konta",act:"Wyłączenie konta: "+x.name}); render(); toast(`Wyłączono konto: ${x.name}. Wylogowano z otwartych sesji.`); return; }
+    case "staffOn": { if(!guard("staff","Włączenie konta")) return; const x=accBy(a.dataset.em); x.st="active"; saveAcc(); logEv({grp:"Konta",act:"Włączenie konta: "+x.name}); render(); return; }
+    case "addSub": if(guard("staff","Dodanie pracownika")){ if(seatsOf(myOrgId()).used>=5){ toast("Wykorzystano 5 z 5 miejsc. Wyłącz konto lub cofnij zaproszenie, aby zwolnić miejsce."); return; } subModal(); } return;
+    case "raceSeat": { if(!guard("staff","Dodanie pracownika")) return; const mk=n=>({email:`proba${n}.${Date.now()}@${myOrgId()}.example`,name:"Próba "+n,org:myOrgId(),st:"invited",kperms:["fill"],until:isoMs(nowMs()+7*864e5),invited:stamp(),by:ME.name,tok:"sub-"+rnd(8,"abcdefghjkmnpqrstuvwxyz23456789")});
+      const r1=reserveSeat(myOrgId(),mk(1)), r2=reserveSeat(myOrgId(),mk(2)); logEv({grp:"Konta",act:`Dwie równoczesne próby zajęcia miejsca: ${[r1,r2].filter(Boolean).length} udana, ${[r1,r2].filter(x=>!x).length} odrzucona`,res:r1&&r2?"udane":"nieudane"}); render();
+      openModal("Dwie próby naraz",`<ul class="trres"><li class="r-${r1?"ok":"fail"}">${sico(r1?"check":"alert")}<span><b>Próba 1</b><small>${r1?"zaproszenie utworzone (5. miejsce zajęte)":"Ktoś właśnie zajął ostatnie wolne miejsce. Odśwież listę pracowników."}</small></span></li><li class="r-${r2?"ok":"fail"}">${sico(r2?"check":"alert")}<span><b>Próba 2</b><small>${r2?"zaproszenie utworzone":"Ktoś właśnie zajął ostatnie wolne miejsce. Odśwież listę pracowników."}</small></span></li></ul><p class="mnote">W wersji docelowej serwer sprawdza limit i zapisuje konto w jednej transakcji z blokadą rekordu organizacji.</p><div class="mbtns"><button class="btn action" type="button" data-act="closeDrawer" data-autofocus>OK</button></div>`); return; }
+    case "subOff": case "subOn": case "subRevoke": { if(!guard("staff","Zmiana konta pracownika")) return; const x=accBy(a.dataset.em);
+      if(act==="subOn"){ try{ const fr=JSON.parse(localStorage.getItem(ACC_KEY)||"null"); if(Array.isArray(fr)) ACCOUNTS=fr; }catch(_){} if(seatsOf(myOrgId()).used>=5){ toast("Brak wolnego miejsca. Wyłącz inne konto lub cofnij zaproszenie."); return; } accBy(a.dataset.em).st="active"; }
+      else if(act==="subOff") x.st="disabled"; else ACCOUNTS=ACCOUNTS.filter(y=>y.email!==x.email);
+      saveAcc(); logEv({grp:"Konta",act:`${act==="subOn"?"Włączenie konta":act==="subOff"?"Wyłączenie konta":"Cofnięcie zaproszenia"}: ${x.name}`}); render(); return; }
+    case "evReveal": { if(!guard("sens","Odsłonięcie danych w historii")) return; const ev=DB.events.find(x=>x.id===a.dataset.ev); logEv({grp:"Dane",act:"Odsłonięcie pełnych wartości w historii",cs:ev.cs,proj:ev.proj}); openModal("Pełne wartości",`<p class="mono">${esc(ev.sens)}</p><p class="mnote">Odsłonięcie zapisano w historii działań.</p><div class="mbtns"><button class="btn action" type="button" data-act="closeDrawer" data-autofocus>Zamknij</button></div>`); render(); return; }
+    case "kSave": kSaveDraft(false); return;
+    case "kLink": { const cc=kSaveDraft(true); cc.st="dane"; cc.invUntil=isoDay(new Date(nowMs()+14*864e5)); cc.demoInv=true; caseLog(cc,`Przygotowano link do formularza dla osoby (${ME.name}). Podgląd: e-mail NIE został wysłany.`); logEv({grp:"Formularz",act:"Wysłanie formularza do osoby (podgląd – bez e-maila)",cs:cc.nr,proj:cc.proj}); KD=null; location.hash="zgloszenia"; kTab="przyg"; setTimeout(()=>openModal("Link przygotowany – e-mail nie został wysłany",`<p class="mlead">Osoba uzupełni dane sama. <b>System nie wysłał e-maila</b> (wersja pokazowa).</p><div class="linkbox"><code>${esc(formLink(cc))}</code></div><div class="mbtns"><button class="btn action" type="button" data-act="copyLink" data-url="${esc(formLink(cc))}" data-autofocus>Kopiuj link</button></div>`),60); return; }
+    case "simArch": { kSync(); const p=projById(KD.proj), g=grpById(KD.proj,KD.grp); if(g){ g.arch=true; logEv({who:"Igor T.",org:"esk",grp:"Ustawienia",act:`Archiwizacja grupy „${g.n}” (symulacja w trakcie wypełniania)`,proj:p.id}); saveDB(); toast(`Symulacja: ESKANDER zarchiwizował grupę „${g.n}”. Formularz nadal ją pokazuje – wyślij, aby zobaczyć efekt.`); } return; }
+    case "joinBack": J={step:"code",inv:null}; A.err=""; render(); return;
+    case "dl1": downloadPacks([a.dataset.id]); return;
+    case "dlSel": downloadPacks([...SEL]); SEL.clear(); return;
+  }
+});
+document.addEventListener("change",e=>{ const el=e.target, id=el.id;
+  if(el.dataset.sel){ el.checked?SEL.add(el.dataset.sel):SEL.delete(el.dataset.sel); const y=scrollY; render(); window.scrollTo(0,y); const x=document.querySelector(`[data-sel="${el.dataset.sel}"]`); x&&x.focus(); return; }
+  if(el.dataset.selall){ document.querySelectorAll("[data-sel]").forEach(x=>el.checked?SEL.add(x.dataset.sel):SEL.delete(x.dataset.sel)); const y=scrollY; render(); window.scrollTo(0,y); return; }
+  if(el.dataset.gorg){ if(!guard("groups","Dostęp do grupy")) return render(); const [gid,oid]=el.dataset.gorg.split(":"), p=DB.proj.find(x=>x.groups.some(g=>g.id===gid)), g=p.groups.find(x=>x.id===gid); g.orgs=(g.orgs||p.orgs.slice()).filter(x=>x!==oid).concat(el.checked?[oid]:[]); logEv({grp:"Ustawienia",act:`Dostęp do grupy „${g.n}”: ${orgById(oid).name} ${el.checked?"może":"nie może"} przekazywać`,proj:p.id}); render(); return; }
+  if(el.dataset.gren){ if(!guard("groups","Zmiana nazwy grupy")) return render(); const v=el.value.trim(), p=DB.proj.find(x=>x.groups.some(g=>g.id===el.dataset.gren)), g=p.groups.find(x=>x.id===el.dataset.gren); if(v&&v!==g.n){ logEv({grp:"Ustawienia",act:`Zmiana nazwy grupy „${g.n}” → „${v}”`,proj:p.id}); g.n=v; toast("Zmieniono nazwę grupy."); } render(); return; }
+  const map={pkProj:["proj",pkF],pkBiuro:["biuro",pkF],pkSt:["st",pkF],hWho:["who",hF],hOrg:["org",hF],hProj:["proj",hF],hGrp:["grp",hF],hRes:["res",hF],hOd:["od",hF],hDo:["do",hF],bProj:["proj",bF],bSt:["st",bF],bOd:["od",bF],lProj:["proj",listF],lGrp:["grpf",listF]};
+  if(map[id]){ map[id][1][map[id][0]]=el.value; if(id==="lProj") listF.grpf="all"; render(); const x=$("#"+id); x&&x.focus(); return; }
+  if(id==="kProj"||id==="kGrp"||id==="kKind"){ kSync(); if(id==="kProj") KD.grp=""; const y=scrollY; render(); window.scrollTo(0,y); $("#"+id).focus(); return; }
+  if(id==="sTpl"&&el.value){ const p=PTPL[el.value].p; document.querySelectorAll("[name=sp]").forEach(x=>{ if(!x.disabled) x.checked=p.includes(x.value); }); return; }
+  if(el.name==="sp"){ $("#sTpl").value=""; return; }
+  if(el.name==="sProj"&&el.checked){ const r=document.querySelector("[name=sScope]"); r&&(r.checked=false); return; }
+  if(el.name==="sScope"&&el.checked){ document.querySelectorAll("[name=sProj]").forEach(x=>x.checked=false); return; }
+});
+document.addEventListener("focusout",e=>{ const el=e.target; if(!el.dataset||!el.dataset.kk||!KD) return; // sprawdzanie przy opuszczeniu pola
+  setP(KD,el.dataset.kk,el.value); const f=KF.find(x=>x[0]===el.dataset.kk), v=el.value.trim(), m=v?FV[f[3]](v):(KD.touched[f[0]]?"To pole jest wymagane.":"");
+  KD.touched[f[0]]=true; if(m) KD.err[f[0]]=m; else delete KD.err[f[0]]; const w=el.closest(".vf"); w.classList.toggle("bad",!!m); w.querySelector(".ferr").textContent=m||"";
+  if(m){ el.setAttribute("aria-invalid","true"); } else el.removeAttribute("aria-invalid"); });
+document.addEventListener("input",e=>{ const el=e.target;
+  if(el.id==="hQ"){ hF.q=el.value; const p=el.selectionStart; render(); const i=$("#hQ"); i.focus(); i.setSelectionRange(p,p); return; }
+  if(el.dataset&&el.dataset.kk&&KD){ setP(KD,el.dataset.kk,el.value); const n=Object.keys(kErrors(KD)).length, b=$("#kGo"); if(b){ n?b.setAttribute("aria-disabled","true"):b.removeAttribute("aria-disabled"); } if(KD.err[el.dataset.kk]&&!FV[KF.find(x=>x[0]===el.dataset.kk)[3]](el.value.trim())){ delete KD.err[el.dataset.kk]; const w=el.closest(".vf"); w.classList.remove("bad"); w.querySelector(".ferr").textContent=""; el.removeAttribute("aria-invalid"); } }
+  if(el.id==="wReason"&&route().v==="weryfikacja"){ const d=VD[route().id]; if(d){ d.reason=el.value; refreshVerify(route().id); } }
+});
+document.addEventListener("submit",e=>{ const f=e.target, id=f.id;
+  if(!["kForm","kFix","fRet","fProj","fGroup","fOrg","fAddOrg","fStaff","fSub","fJoin","fJoin2","fZapr"].includes(id)) return; e.preventDefault();
+  if(id==="kForm") return kSubmit(); if(id==="kFix") return kFix(f); if(id==="fRet") return doReturn(f); if(id==="fProj") return saveProj(f);
+  if(id==="fGroup"){ if(!guard("groups","Nowa grupa")) return; const v=$("#gNew").value.trim(); if(!v){ $("#gNew").focus(); return; } const p=projById(f.dataset.id); if(p.groups.some(g=>g.n.toLowerCase()===v.toLowerCase())){ toast("Taka grupa już jest w tym projekcie."); return; } p.groups.push({id:"g-"+p.id+"-"+Date.now().toString(36),n:v,orgs:p.orgs.slice()}); logEv({grp:"Ustawienia",act:`Utworzenie grupy „${v}”`,proj:p.id}); render(); toast("Dodano grupę „"+v+"”."); return; }
+  if(id==="fOrg"){ if(!guard("kontr","Zmiana współpracy")) return; const o=orgById(f.dataset.id); const pr=[...f.querySelectorAll("[name=op]:checked")].map(x=>x.value);
+    if(!o.biuro){ o.projects=pr; DB.proj.forEach(p=>{ p.orgs=p.orgs.filter(x=>x!==o.id); if(pr.includes(p.id)) p.orgs.push(o.id); }); o.links=$("#oLinks").checked; o.until=$("#oUntil").value; }
+    o.biuro=$("#oBiuro").checked; logEv({grp:"Konta",act:`Zmiana współpracy z ${o.name}`}); render(); toast("Zapisano współpracę."); return; }
+  if(id==="fAddOrg"){ const v={name:$("#aoName").value.trim(),biuro:$("#aoBiuro").checked,projects:[...f.querySelectorAll("[name=aoP]:checked")].map(x=>x.value),m:(f.querySelector("[name=aoM]:checked")||{}).value,email:$("#aoEmail").value.trim()};
+    if(!v.name) return addOrgModal("Wpisz nazwę organizacji.",v); if(DB.orgs.some(o=>o.name.toLowerCase()===v.name.toLowerCase())) return addOrgModal("Taka organizacja już jest na liście.",v);
+    if(v.m!=="code"&&!EMAIL_RE.test(v.email)) return addOrgModal("Wpisz poprawny e-mail osoby, która założy konto.",v); if(v.email&&accBy(v.email)) return addOrgModal("Ten e-mail ma już konto.",v);
+    const o={id:"o"+Date.now().toString(36),name:v.name,type:"k",biuro:v.biuro,projects:v.biuro?[]:v.projects,links:false,until:"",active:true,contact:"",since:stamp().slice(0,10)}; DB.orgs.push(o);
+    DB.proj.forEach(p=>{ if(o.projects.includes(p.id)) p.orgs.push(o.id); }); logEv({grp:"Konta",act:`Dodanie kontrahenta ${o.name}${o.biuro?" (biuro księgowe)":""}`});
+    inviteResult(o,issueInvite(o.id,v.m,v.email)); return; }
+  if(id==="fStaff"){ const em=f.dataset.em, a=em&&accBy(em), me=meAcc(), mine=me.main?ALLP:(me.perms||[]);
+    const perms=[...f.querySelectorAll("[name=sp]:checked")].map(x=>x.value).filter(p=>mine.includes(p)), pr=[...f.querySelectorAll("[name=sProj]:checked")].map(x=>x.value), scope=pr.length?pr:"all";
+    if(!a){ const v={name:$("#sName").value.trim(),email:$("#sEmail").value.trim(),perms,scope}; if(!v.name) return staffModal(null,"Wpisz imię i nazwisko.",v); if(!EMAIL_RE.test(v.email)) return staffModal(null,"Wpisz poprawny e-mail służbowy.",v); if(accBy(v.email)) return staffModal(null,"Ta osoba ma już konto albo zaproszenie.",v);
+      const tok="zapr-"+rnd(8,"abcdefghjkmnpqrstuvwxyz23456789"); ACCOUNTS.push({email:v.email,name:v.name,first:v.name.split(" ")[0],org:"esk",perms,scope,st:"invited",tfa:false,invited:stamp(),by:ME.name,tok,until:isoMs(nowMs()+72*36e5)}); saveAcc();
+      logEv({grp:"Konta",act:`Utworzenie konta pracownika ${v.name} (${tplOfPerms(perms)})`}); render(); openModal("Zaproszenie przygotowane – e-mail nie został wysłany",`<p class="mlead">${esc(v.name)} jest na liście jako „Zaproszone”. <b>System nie wysłał e-maila</b> (wersja pokazowa).</p><div class="mbtns"><a class="btn action" href="#ustaw-haslo-${tok}" data-autofocus>Otwórz zaproszenie jako ta osoba</a></div>`); return; }
+    if(a.email===ME.email&&!perms.includes("staff")&&staffAdmins().length<=1) return staffModal(a,"To jedyne konto, które może zarządzać pracownikami. Najpierw nadaj to uprawnienie innej osobie.");
+    if((a.perms||[]).includes("staff")&&!perms.includes("staff")&&staffAdmins().length<=1) return staffModal(a,"To jedyne konto, które może zarządzać pracownikami. Najpierw nadaj to uprawnienie innej osobie.");
+    const was=tplOfPerms(a.perms||[]); a.perms=perms; a.scope=scope; saveAcc(); logEv({grp:"Konta",act:`Zmiana uprawnień: ${a.name} (${was} → ${tplOfPerms(perms)})`}); closeDrawer(); render(); toast("Zapisano. Zmiana działa od razu, także w otwartych sesjach."); return; }
+  if(id==="fSub"){ const v={name:$("#kName").value.trim(),email:$("#kEmail").value.trim(),kp:[...f.querySelectorAll("[name=kp]:checked")].map(x=>x.value)};
+    if(!v.name) return subModal("Wpisz imię i nazwisko.",v); if(!EMAIL_RE.test(v.email)) return subModal("Wpisz poprawny e-mail.",v); if(accBy(v.email)) return subModal("Ta osoba ma już konto albo zaproszenie.",v);
+    const tok="sub-"+rnd(8,"abcdefghjkmnpqrstuvwxyz23456789"); const ok=reserveSeat(myOrgId(),{email:v.email,name:v.name,first:v.name.split(" ")[0],org:myOrgId(),kperms:v.kp,st:"invited",tok,until:isoMs(nowMs()+7*864e5),invited:stamp(),by:ME.name});
+    if(!ok){ logEv({grp:"Konta",act:"Próba dodania pracownika przy komplecie miejsc",res:"nieudane"}); return subModal("Ktoś właśnie zajął ostatnie wolne miejsce. Odśwież listę pracowników.",v); }
+    logEv({grp:"Konta",act:"Zaproszenie pracownika: "+v.name}); render(); openModal("Zaproszenie przygotowane – e-mail nie został wysłany",`<p class="mlead">${esc(v.name)} zajmuje miejsce jako „zaproszone”. <b>System nie wysłał e-maila.</b></p><div class="mbtns"><a class="btn action" href="#ustaw-haslo-${tok}" data-autofocus>Otwórz zaproszenie jako ta osoba</a></div>`); return; }
+  if(id==="fJoin"){ const t=tries(); if(t.length>=5) return render(); const code=$("#jCode").value.trim().toUpperCase().replace(/\s/g,""); const i=DB.invites.find(x=>x.method==="code"&&x.code===code);
+    if(!i){ t.push(nowMs()); try{ localStorage.setItem(TRY_KEY,JSON.stringify(t)); }catch(_){} logEv({who:"(niezalogowany)",org:"esk",grp:"Konta",act:"Błędny kod zaproszenia",res:"nieudane",det:"próba "+t.length+" z 5"}); return setErr(t.length>=5?"Za dużo błędnych prób. Spróbuj ponownie za 15 minut.":`Nie znaleźliśmy takiego kodu. Sprawdź, czy wpisałeś go dokładnie. Zostało prób: ${5-t.length}.`); }
+    const m=invMsg(i); if(m) return setErr(m.t); J={step:"confirm",inv:i}; A.err=""; render(); return; }
+  if(id==="fJoin2"){ const n=$("#jName").value.trim(), em=$("#jEmail").value.trim(); if(!n) return setErr("Wpisz imię i nazwisko."); if(!EMAIL_RE.test(em)) return setErr("Wpisz poprawny e-mail."); if(accBy(em)&&accBy(em).st==="active") return setErr("Ten e-mail ma już konto. Zaloguj się.");
+    const i=DB.invites.find(x=>x.id===J.inv.id); const m=invMsg(i); if(m) return setErr(m.t); joinCreate(i,n,em); J={step:"code",inv:null}; return; }
+  if(id==="fZapr"){ const i=DB.invites.find(x=>x.tok===f.dataset.tok&&x.method==="link"), m=invMsg(i); if(m) return render(); const n=$("#jName").value.trim(); if(!n) return setErr("Wpisz imię i nazwisko."); joinCreate(i,n,i.email); return; }
+});
+window.addEventListener("storage",e=>{ if(e.key===DB_KEY||e.key===ACC_KEY){ if(e.key===ACC_KEY){ try{ const x=JSON.parse(e.newValue||"null"); if(Array.isArray(x)) ACCOUNTS=x; }catch(_){} } else reloadDB();
+  if(SESSION&&meAcc().st!=="active"){ logout(false); return; } if(!$("#drawerRoot").innerHTML&&!document.activeElement.matches("input,textarea,select")) render(); } });
+
 loadDemo();
 window.addEventListener("storage",e=>{ if(e.key===DEMO_KEY||e.key===INV_KEY){ loadDemo(); render(); toast("Nowe dane z formularza – sprawa czeka na weryfikację"); } });
+if(SESSION&&!location.hash) location.replace("#"+home());
 render(); maybeTour();
 })();
 
